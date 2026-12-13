@@ -1,0 +1,34 @@
+{{/* 首頁：在 header 下方列出最新的 blog 文章（樣式沿用 Hextra 的 blog/list.html） */}}
+{{ define "main" }}
+  {{- $readMore := (T "readMore") | default "Read more →" -}}
+  {{- $limit := 10 -}}
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+    <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--navbar-height))] hx:min-w-0 hx:justify-center hx:pb-8">
+      <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-4 hx:md:px-12">
+        {{ with .Title }}<h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">{{ . }}</h1>{{ end }}
+        {{ with .Content }}<div class="content">{{ . }}</div>{{ end }}
+        {{- with site.GetPage "/blog" }}
+          {{- $posts := .RegularPages.ByDate.Reverse }}
+          <section aria-labelledby="blog-heading">
+            <h2 id="blog-heading" class="hx:mt-8 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">
+              <a style="color: inherit; text-decoration: none;" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            </h2>
+            {{- range first $limit $posts }}
+              <div class="hx:mb-10">
+                <h3><a style="color: inherit; text-decoration: none;" class="hx:block hx:font-semibold hx:mt-8 hx:text-2xl" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                <p class="hx:opacity-80 hx:mt-4 hx:leading-7">{{- partial "utils/page-description" . -}}</p>
+                <p class="hx:opacity-80 hx:mt-1 hx:leading-7">
+                  <a class="hx:text-[color:hsl(var(--primary-hue),100%,50%)] hx:underline hx:underline-offset-2 hx:decoration-from-font" href="{{ .RelPermalink }}" aria-label="{{ printf "%s %s" $readMore .Title }}">
+                    {{- $readMore -}}
+                  </a>
+                </p>
+                <p class="hx:opacity-50 hx:text-sm hx:mt-4 hx:leading-7">{{ partial "utils/format-date" .Date }}</p>
+              </div>
+            {{- end }}
+          </section>
+        {{- end }}
+      </main>
+    </article>
+  </div>
+{{ end }}
