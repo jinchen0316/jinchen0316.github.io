@@ -1,0 +1,7 @@
+# Generated site (separate repo: jinchen0316.github.io)
+/public/
+
+# Hugo
+/resources/_gen/
+.hugo_build.lock
+hugo_stats.json

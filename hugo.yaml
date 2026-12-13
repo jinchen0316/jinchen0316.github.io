@@ -1,0 +1,6 @@
+baseURL: https://jinchen0316.github.io/
+locale: en-us
+title: My New Hugo Project
+module:
+  imports:
+    - path: github.com/imfing/hextra
