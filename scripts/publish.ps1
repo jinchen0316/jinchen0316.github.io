@@ -21,6 +21,11 @@ if ((git -C $public branch --show-current) -ne "master") {
     Write-Host "FAILED: the site repo is not on branch 'master'"; exit 1
 }
 
+# Publish files byte for byte. Pages carry checksums of their scripts, and browsers block
+# a script whose line endings git has converted.
+git -C $public config core.autocrlf false
+Assert-Ok "git config"
+
 # Build first, so a broken post stops here and nothing is pushed.
 hugo --source $root
 Assert-Ok "hugo build"
