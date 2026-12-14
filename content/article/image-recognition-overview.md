@@ -10,11 +10,11 @@ title: '影像辨識技術綜論：從手工特徵到視覺基礎模型'
 
 ## 二、問題定義與任務分類
 
-一張 RGB 影像可表示為張量 X ∈ ℝ^(H×W×3)，影像辨識即是學習一個映射函數 f\_θ: X → Y，其中 Y 的形式取決於任務類型：
+一張 RGB 影像可表示為張量 \(X \in \mathbb{R}^{H \times W \times 3}\)，影像辨識即是學習一個映射函數 \(f_\theta \colon X \to Y\)，其中 \(Y\) 的形式取決於任務類型：
 
-  - 影像分類（Image Classification）：輸出單一或多個類別標籤，Y ∈ {1, …, K}。
-  - 物件偵測（Object Detection）：輸出一組邊界框 (x, y, w, h) 及其對應類別與信心分數。
-  - 語意分割（Semantic Segmentation）：對每個像素指定類別，Y ∈ {1, …, K}^(H×W)。
+  - 影像分類（Image Classification）：輸出單一或多個類別標籤，\(Y \in \{1, \dots, K\}\)。
+  - 物件偵測（Object Detection）：輸出一組邊界框 \((x, y, w, h)\) 及其對應類別與信心分數。
+  - 語意分割（Semantic Segmentation）：對每個像素指定類別，\(Y \in \{1, \dots, K\}^{H \times W}\)。
   - 實例分割（Instance Segmentation）：在語意分割基礎上區分同類別的不同個體，如 Mask R-CNN。
   - 全景分割（Panoptic Segmentation）：統一處理可數物件（things）與不可數背景（stuff）。
 
@@ -35,15 +35,15 @@ title: '影像辨識技術綜論：從手工特徵到視覺基礎模型'
 
 ### 4.1 卷積運算與歸納偏置
 
-CNN 的核心是離散卷積運算。對輸入特徵圖 X 與卷積核 W，輸出特徵圖第 (i, j) 位置、第 c 個通道的值為：
+CNN 的核心是離散卷積運算。對輸入特徵圖 \(X\) 與卷積核 \(W\)，輸出特徵圖第 \((i, j)\) 位置、第 \(c\) 個通道的值為：
 
-Y(i, j, c) = Σ\_m Σ\_n Σ\_k W(m, n, k, c) · X(i+m, j+n, k) + b\_c
+$$Y(i, j, c) = \sum_m \sum_n \sum_k W(m, n, k, c) \cdot X(i+m, j+n, k) + b_c$$
 
 卷積層內建兩項關鍵的歸納偏置（inductive bias）：局部連接性（locality），即每個神經元只關注局部鄰域；以及權重共享（weight sharing），使模型具備平移等變性（translation equivariance）。相較於全連接層，參數量大幅降低。輸出空間尺寸可由下式計算：
 
-H\_out = ⌊(H\_in + 2P − K) / S⌋ + 1
+$$H_{\text{out}} = \left\lfloor \frac{H_{\text{in}} + 2P - K}{S} \right\rfloor + 1$$
 
-其中 K 為卷積核大小、P 為填補（padding）、S 為步幅（stride）。隨著網路加深，感受野（receptive field）逐層擴大，淺層學習邊緣、紋理等低階特徵，深層則組合出物件部件與整體語意，形成階層式特徵表示。
+其中 \(K\) 為卷積核大小、\(P\) 為填補（padding）、\(S\) 為步幅（stride）。隨著網路加深，感受野（receptive field）逐層擴大，淺層學習邊緣、紋理等低階特徵，深層則組合出物件部件與整體語意，形成階層式特徵表示。
 
 ### 4.2 代表性架構演進
 
@@ -63,14 +63,14 @@ H\_out = ⌊(H\_in + 2P − K) / S⌋ + 1
 
 He 等人（2015）發現，單純加深網路會出現訓練誤差反而上升的「退化問題」，這並非過擬合，而是最佳化困難所致。ResNet 引入恆等捷徑連接（identity shortcut），讓網路學習殘差映射：
 
-y = F(x, {W\_i}) + x
+$$y = F(x, \{W_i\}) + x$$
 
-在反向傳播時，梯度可經由捷徑直接回傳，∂y/∂x = ∂F/∂x + I，有效緩解梯度消失，使訓練上百層甚至上千層的網路成為可能。另一項關鍵技術是批次正規化（Batch Normalization），將每層輸入標準化為零均值、單位變異數後，再以可學習參數 γ、β 進行仿射變換，可加速收斂並允許使用較大學習率。
+在反向傳播時，梯度可經由捷徑直接回傳，\(\partial y / \partial x = \partial F / \partial x + I\)，有效緩解梯度消失，使訓練上百層甚至上千層的網路成為可能。另一項關鍵技術是批次正規化（Batch Normalization），將每層輸入標準化為零均值、單位變異數後，再以可學習參數 \(\gamma\)、\(\beta\) 進行仿射變換，可加速收斂並允許使用較大學習率。
 
 ### 4.4 物件偵測與分割架構
 
   - 兩階段偵測器：R-CNN → Fast R-CNN → Faster R-CNN，以區域提議網路（RPN）產生候選框，再進行 RoI Pooling/RoI Align 與分類回歸，精度高但速度較慢。
-  - 單階段偵測器：YOLO 系列與 SSD 將偵測視為密集回歸問題，一次前向傳播即可輸出結果；RetinaNet 提出 Focal Loss，FL(p\_t) = −α\_t (1 − p\_t)^γ log(p\_t)，以降低大量簡單負樣本對損失的主導。
+  - 單階段偵測器：YOLO 系列與 SSD 將偵測視為密集回歸問題，一次前向傳播即可輸出結果；RetinaNet 提出 Focal Loss，\(\mathrm{FL}(p_t) = -\alpha_t (1 - p_t)^\gamma \log(p_t)\)，以降低大量簡單負樣本對損失的主導。
   - 特徵金字塔網路（FPN）：以由上而下路徑與橫向連接融合多尺度特徵，顯著改善小物件偵測。
   - 語意分割：FCN 以全卷積取代全連接層；U-Net 採用編碼器－解碼器加跳躍連接；DeepLab 引入空洞卷積（atrous convolution）與 ASPP 模組以擴大感受野而不損失解析度。
 
@@ -78,11 +78,11 @@ y = F(x, {W\_i}) + x
 
 ### 5.1 從序列到影像
 
-Dosovitskiy 等人（2020）提出的 ViT 將影像切分為 N 個大小為 P×P 的 patch（N = HW/P²），每個 patch 攤平後經線性投影成 D 維嵌入向量，加上位置編碼（positional embedding）與一個可學習的 \[CLS\] token，再送入標準 Transformer 編碼器。其核心為縮放點積自注意力（Scaled Dot-Product Self-Attention）：
+Dosovitskiy 等人（2020）提出的 ViT 將影像切分為 \(N\) 個大小為 \(P \times P\) 的 patch（\(N = HW/P^2\)），每個 patch 攤平後經線性投影成 \(D\) 維嵌入向量，加上位置編碼（positional embedding）與一個可學習的 \[CLS\] token，再送入標準 Transformer 編碼器。其核心為縮放點積自注意力（Scaled Dot-Product Self-Attention）：
 
-Attention(Q, K, V) = softmax(QKᵀ / √d\_k) · V
+$$\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left( \frac{QK^\top}{\sqrt{d_k}} \right) \cdot V$$
 
-其中 Q = XW\_Q、K = XW\_K、V = XW\_V。自注意力讓每個 patch 從第一層起就能與全圖所有 patch 交互，具備全域感受野。
+其中 \(Q = XW_Q\)、\(K = XW_K\)、\(V = XW_V\)。自注意力讓每個 patch 從第一層起就能與全圖所有 patch 交互，具備全域感受野。
 
 ### 5.2 歸納偏置與資料需求的權衡
 
@@ -90,7 +90,7 @@ Attention(Q, K, V) = softmax(QKᵀ / √d\_k) · V
 
 ### 5.3 計算複雜度與階層式設計
 
-自注意力的計算複雜度為 O(N²·D)，對高解析度影像（如偵測、分割任務）代價高昂。Swin Transformer 提出在不重疊的局部視窗內計算注意力，並以移位視窗（shifted window）實現跨視窗資訊交換，將複雜度降至與影像大小呈線性關係，同時建立類似 CNN 的階層式特徵金字塔，使其可直接作為各類下游任務的骨幹網路。
+自注意力的計算複雜度為 \(O(N^2 \cdot D)\)，對高解析度影像（如偵測、分割任務）代價高昂。Swin Transformer 提出在不重疊的局部視窗內計算注意力，並以移位視窗（shifted window）實現跨視窗資訊交換，將複雜度降至與影像大小呈線性關係，同時建立類似 CNN 的階層式特徵金字塔，使其可直接作為各類下游任務的骨幹網路。
 
 ## 六、訓練策略與最佳化
 
@@ -98,9 +98,11 @@ Attention(Q, K, V) = softmax(QKᵀ / √d\_k) · V
 
 分類任務最常見的損失為交叉熵（Cross-Entropy）：
 
-L\_CE = − Σ\_k y\_k · log(ŷ\_k)，其中 ŷ = softmax(z)
+$$L_{\mathrm{CE}} = - \sum_k y_k \cdot \log(\hat{y}_k)$$
 
-實務上常搭配標籤平滑（Label Smoothing），將 one-hot 標籤改為 (1 − ε) 與 ε/K 的混合，以抑制模型過度自信、提升校準度與泛化能力。
+其中 \(\hat{y} = \mathrm{softmax}(z)\)
+
+實務上常搭配標籤平滑（Label Smoothing），將 one-hot 標籤改為 \((1 - \varepsilon)\) 與 \(\varepsilon / K\) 的混合，以抑制模型過度自信、提升校準度與泛化能力。
 
 ### 6.2 最佳化器與學習率排程
 
@@ -112,7 +114,7 @@ L\_CE = − Σ\_k y\_k · log(ŷ\_k)，其中 ŷ = softmax(z)
 
   - 幾何與色彩變換：隨機裁切、水平翻轉、色彩抖動等基本增強。
   - 自動化增強策略：AutoAugment、RandAugment 透過搜尋或隨機組合增強操作。
-  - 樣本混合：Mixup 以 x̃ = λx\_i + (1 − λ)x\_j 線性內插影像與標籤；CutMix 則將一張影像的區塊貼至另一張，並依面積比例混合標籤。
+  - 樣本混合：Mixup 以 \(\tilde{x} = \lambda x_i + (1 - \lambda) x_j\) 線性內插影像與標籤；CutMix 則將一張影像的區塊貼至另一張，並依面積比例混合標籤。
   - 隨機深度（Stochastic Depth）與 Dropout：在訓練時隨機略過殘差分支或神經元，降低過擬合。
 
 ### 6.4 遷移學習
@@ -125,9 +127,9 @@ L\_CE = − Σ\_k y\_k · log(ŷ\_k)，其中 ŷ = softmax(z)
 
 標註成本是影像辨識的主要瓶頸。自監督學習（Self-Supervised Learning）透過設計前置任務（pretext task）從無標註資料中學習表徵。SimCLR、MoCo 等對比學習方法將同一影像的兩個增強視圖視為正樣本對，其他影像為負樣本，最佳化 InfoNCE 損失：
 
-L = − log \[ exp(sim(z\_i, z\_j)/τ) / Σ\_k exp(sim(z\_i, z\_k)/τ) \]
+$$L = - \log \left[ \frac{\exp(\mathrm{sim}(z_i, z_j) / \tau)}{\sum_k \exp(\mathrm{sim}(z_i, z_k) / \tau)} \right]$$
 
-其中 sim 為餘弦相似度，τ 為溫度參數。BYOL 與 DINO 則進一步證明，透過教師－學生架構與動量更新，不需負樣本也能避免表徵崩塌（representation collapse）。
+其中 \(\mathrm{sim}\) 為餘弦相似度，\(\tau\) 為溫度參數。BYOL 與 DINO 則進一步證明，透過教師－學生架構與動量更新，不需負樣本也能避免表徵崩塌（representation collapse）。
 
 ### 7.2 遮罩影像建模
 
@@ -140,7 +142,7 @@ CLIP 以約 4 億組網路蒐集的影像－文字配對進行對比式預訓練
 ## 八、評估指標
 
   - Top-1 / Top-5 準確率：預測機率最高的 1 個或前 5 個類別中包含正確答案的比例，為分類任務標準指標。
-  - IoU（Intersection over Union）：IoU = |A ∩ B| / |A ∪ B|，衡量預測框或遮罩與真值的重疊程度。
+  - IoU（Intersection over Union）：\(\mathrm{IoU} = \lvert A \cap B \rvert / \lvert A \cup B \rvert\)，衡量預測框或遮罩與真值的重疊程度。
   - mAP（mean Average Precision）：對每個類別依信心分數繪製 Precision-Recall 曲線並計算曲線下面積（AP），再對所有類別取平均。COCO 基準另以 IoU 閾值 0.50 至 0.95（間隔 0.05）的平均值作為主要指標，更嚴格地評估定位精度。
   - mIoU：語意分割中各類別 IoU 的平均值。
   - 效率指標：參數量（Params）、浮點運算量（FLOPs）、推論延遲（latency）與吞吐量（throughput），在實際部署中與精度同等重要。
@@ -151,8 +153,8 @@ CLIP 以約 4 億組網路蒐集的影像－文字配對進行對比式預訓練
 
   - 量化（Quantization）：將 FP32 權重與激活值轉換為 FP16、INT8 甚至更低位元，可分為訓練後量化（PTQ）與量化感知訓練（QAT）。INT8 量化通常可帶來 2 至 4 倍的加速與 4 倍的模型體積縮減。
   - 剪枝（Pruning）：移除冗餘權重（非結構化剪枝）或整個通道、卷積核（結構化剪枝）；後者較易在一般硬體上取得實際加速。
-  - 知識蒸餾（Knowledge Distillation）：以大型教師模型的軟標籤（soft label）指導小型學生模型學習，損失中常包含以溫度 T 軟化的 KL 散度項。
-  - 高效架構設計：MobileNet 的深度可分離卷積（depthwise separable convolution）將標準卷積拆解為逐通道卷積與 1×1 逐點卷積，計算量約降為原本的 1/N + 1/K²；ShuffleNet、EfficientNet-Lite 亦屬此類。
+  - 知識蒸餾（Knowledge Distillation）：以大型教師模型的軟標籤（soft label）指導小型學生模型學習，損失中常包含以溫度 \(T\) 軟化的 KL 散度項。
+  - 高效架構設計：MobileNet 的深度可分離卷積（depthwise separable convolution）將標準卷積拆解為逐通道卷積與 1×1 逐點卷積，計算量約降為原本的 \(1/N + 1/K^2\)；ShuffleNet、EfficientNet-Lite 亦屬此類。
   - 推論框架：ONNX 作為跨框架中介格式，再透過 TensorRT、OpenVINO、TFLite、Core ML 等引擎進行運算子融合（operator fusion）與硬體特定最佳化。
 
 ## 十、挑戰與未來展望
