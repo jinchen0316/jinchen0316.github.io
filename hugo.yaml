@@ -18,3 +18,17 @@ menus:
       weight: 3
       params:
         type: theme-toggle
+# 數學公式：行內用 \( … \)，獨立一行用 $$ … $$
+markup:
+  goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block: [["$$", "$$"]]
+          inline: [['\(', '\)']]
+params:
+  math:
+    katex:
+      # 樣式版本要和 Hugo 內建的 KaTeX 一致（Hugo 0.166.0 為 0.18.4）
+      base: https://cdn.jsdelivr.net/npm/katex@0.18.4/dist

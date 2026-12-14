@@ -104,3 +104,6 @@
   .home-main { padding-top: 32px; }
   .home-hero h1 { font-size: 32px; }
 }
+
+/* 太長的公式在窄螢幕上可以橫向捲動 */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 4px; }

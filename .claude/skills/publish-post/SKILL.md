@@ -24,6 +24,11 @@ repository are both public).
 3. **Write the post.** Copy the author's words exactly; never rewrite, trim or
    "fix" them. Mention suspected typos in the reply instead.
 
+   Plain-text formulas (`H_out = ...`) become LaTeX: `\( ... \)` inline, `$$ ... $$`
+   on its own line. Change only the notation. When updating a post, keep the LaTeX
+   it already has; a formula that differs from the document only in notation has
+   not changed.
+
    ```yaml
    ---
    date: '<today>T00:00:00+08:00'
