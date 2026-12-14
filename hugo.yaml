@@ -1,6 +1,6 @@
 baseURL: https://jinchen0316.github.io/
 locale: en-us
-title: My New Hugo Project
+title: Jin Chen
 # 讓中文文章的自動摘要與字數計算正確
 hasCJKLanguage: true
 module:
@@ -11,3 +11,7 @@ menus:
     - name: Blog
       pageRef: /blog
       weight: 1
+    - name: Theme
+      weight: 2
+      params:
+        type: theme-toggle

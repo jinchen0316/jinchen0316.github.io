@@ -1,0 +1,98 @@
+{{- /* 首頁的一個區塊。參數：section（data/profile.yaml 的一組 sections）、id */ -}}
+{{- $s := .section -}}
+{{- $id := .id -}}
+{{- $preview := hugo.IsServer -}}
+
+{{- /* 正式網站只保留有填 title 的項目；本機預覽全部顯示 */ -}}
+{{- $items := slice -}}
+{{- range $s.items -}}
+  {{- if or .title $preview }}{{ $items = $items | append (slice .) }}{{ end -}}
+{{- end -}}
+
+{{- $paragraphs := slice -}}
+{{- range $s.paragraphs }}{{ with . }}{{ $paragraphs = $paragraphs | append . }}{{ end }}{{ end -}}
+{{- $blog := site.GetPage "/blog" -}}
+{{- $show := gt (len $items) 0 -}}
+{{- if eq $s.layout "about" }}{{ $show = or (gt (len $paragraphs) 0) $preview }}{{ end -}}
+{{- if eq $s.layout "posts" }}{{ $show = and $blog (gt (len $blog.RegularPages) 0) }}{{ end -}}
+
+{{- if $show }}
+<section aria-labelledby="{{ $id }}">
+  <div class="home-section-head">
+    <h2 id="{{ $id }}">{{ $s.title }}</h2>
+    {{ if eq $s.layout "posts" }}<a href="{{ $blog.RelPermalink }}">全部 {{ len $blog.RegularPages }} 篇 <span aria-hidden="true">→</span></a>{{ end }}
+  </div>
+
+  {{ if eq $s.layout "about" }}
+    <div class="home-about">
+      {{ range $paragraphs }}<p>{{ partial "home/field.html" (dict "value" .) }}</p>{{ else }}<p>{{ partial "home/field.html" (dict "hint" "自我介紹") }}</p>{{ end }}
+    </div>
+
+  {{ else if eq $s.layout "posts" }}
+    {{ range first ($s.count | default 5) $blog.RegularPages.ByDate.Reverse }}
+      <article class="home-entry home-post">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p>{{ partial "utils/page-description" . }}</p>
+      </article>
+    {{ end }}
+
+  {{ else if eq $s.layout "papers" }}
+    {{ range $items }}
+      <article class="home-entry">
+        {{ if or .label $preview }}<p class="home-label">{{ partial "home/field.html" (dict "value" .label "hint" "期刊或研討會") }}</p>{{ end }}
+        <h3>{{ template "home-title" (dict "item" . "hint" "論文名稱") }}</h3>
+        {{ if or .authors $preview }}<p>{{ partial "home/field.html" (dict "value" .authors "hint" "作者") }}</p>{{ end }}
+        {{ if or .description $preview }}<p>{{ partial "home/field.html" (dict "value" .description "hint" "一句話重點") }}</p>{{ end }}
+      </article>
+    {{ end }}
+
+  {{ else if eq $s.layout "cards" }}
+    <div class="home-cards">
+      {{ range $items }}
+        <article class="home-card">
+          {{ if or .label $preview }}<p class="home-label">{{ partial "home/field.html" (dict "value" .label "hint" "分類") }}</p>{{ end }}
+          <h3>{{ template "home-title" (dict "item" . "hint" "專案名稱") }}</h3>
+          {{ if or .description $preview }}<p>{{ partial "home/field.html" (dict "value" .description "hint" "說明") }}</p>{{ end }}
+        </article>
+      {{ end }}
+    </div>
+
+  {{ else if eq $s.layout "timeline" }}
+    <ol class="home-timeline">
+      {{ range $items }}
+        <li>
+          {{ if or .period $preview }}<p class="home-period">{{ partial "home/field.html" (dict "value" .period "hint" "期間") }}</p>{{ end }}
+          <h3>{{ template "home-title" (dict "item" . "hint" "職稱或學位") }}</h3>
+          {{ if or .organization $preview }}<p class="home-org">{{ partial "home/field.html" (dict "value" .organization "hint" "公司或學校") }}</p>{{ end }}
+          {{ if or .description $preview }}<p>{{ partial "home/field.html" (dict "value" .description "hint" "說明") }}</p>{{ end }}
+          {{ with .points }}<ul class="home-points">{{ range . }}<li>{{ partial "home/field.html" (dict "value" .) }}</li>{{ end }}</ul>{{ end }}
+        </li>
+      {{ end }}
+    </ol>
+
+  {{ else if eq $s.layout "list" }}
+    {{ range $items }}
+      <article class="home-entry home-row">
+        <p class="home-year">{{ partial "home/field.html" (dict "value" .year "hint" "年份") }}</p>
+        <div>
+          <h3>{{ template "home-title" (dict "item" . "hint" "名稱") }}</h3>
+          {{ if or .description $preview }}<p>{{ partial "home/field.html" (dict "value" .description "hint" "說明") }}</p>{{ end }}
+        </div>
+      </article>
+    {{ end }}
+
+  {{ else }}
+    {{ errorf "data/profile.yaml：區塊「%s」的 layout「%v」不存在，可用 about、posts、papers、cards、timeline、list" $s.title $s.layout }}
+  {{ end }}
+</section>
+{{- end -}}
+
+{{- define "home-title" -}}
+  {{- $label := partial "home/field.html" (dict "value" .item.title "hint" .hint) -}}
+  {{- if and .item.title .item.url -}}
+    <a href="{{ .item.url | relURL }}">{{ $label }}</a>
+  {{- else -}}
+    {{ $label }}
+  {{- end -}}
+{{- end -}}

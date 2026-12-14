@@ -43,7 +43,7 @@ repository are both public).
    powershell -ExecutionPolicy Bypass -File scripts/publish.ps1 -Message "Add post: <slug>"
    ```
 
-   It builds, then commits and pushes `content/` and `static/` (branch `source`)
+   It builds, then commits and pushes `content/`, `static/` and `data/` (branch `source`)
    and the generated site in `public/` (branch `master`). On `FAILED`, fix the
    cause; never force-push. Add the attribution lines the session asks for to the
    message.

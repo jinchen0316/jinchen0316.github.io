@@ -1,0 +1,6 @@
+{{- /* 顯示欄位內容（可用行內 Markdown）；沒填時只在本機預覽顯示「待填」。參數：value、hint */ -}}
+{{- if .value -}}
+  {{- site.Home.RenderString (dict "display" "inline") (string .value) -}}
+{{- else if hugo.IsServer -}}
+  <span class="home-todo">{{ .hint }}</span>
+{{- end -}}

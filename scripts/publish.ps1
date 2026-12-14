@@ -25,9 +25,9 @@ if ((git -C $public branch --show-current) -ne "master") {
 hugo --source $root
 Assert-Ok "hugo build"
 
-# Only posts and their images are committed; other source changes are left alone.
+# Only posts, images and the home page data are committed; other source changes are left alone.
 $targets = @(
-    @{ Dir = $root;   Branch = "source"; Paths = @("content", "static") },
+    @{ Dir = $root;   Branch = "source"; Paths = @("content", "static", "data") },
     @{ Dir = $public; Branch = "master"; Paths = @(".") }
 )
 foreach ($t in $targets) {

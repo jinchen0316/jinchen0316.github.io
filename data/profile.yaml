@@ -1,0 +1,140 @@
+# ───────────────────────────────────────────────
+#  首頁內容：只要改這個檔案，把字填進 "" 裡面就好
+# ───────────────────────────────────────────────
+#  - 沒填的地方：本機預覽會顯示「待填」，正式網站會自動隱藏。
+#  - 要多一筆：複製一整組「- title: ... 」貼在下面。不要的可以整組刪掉。
+#  - 區塊的 title 可以改名，整段區塊可以上下搬動或刪除。
+#  - 縮排請用空格，不要用 Tab。文字裡有 " 的話，外面改用 ' ' 包起來。
+#  - 這個網站是公開的，不想公開的資料請留空。
+
+# ── 左側欄 ──────────────────────────────────────
+name: "Jin Chen"   # 顯示的名字
+role: "臺大工商管理學系學生"   # 一句話身分
+avatar: ""            # 照片放到 static/images/，這裡填 images/avatar.jpg
+location: "台北，台灣"   # 所在地
+organization: "國立臺灣大學"   # 公司或學校
+email: ""             # 填了就會公開在網站上
+
+# icon 可用：github、linkedin、instagram、facebook、youtube、x-twitter、mail
+links:
+  - name: "GitHub"
+    icon: "github"
+    url: "https://github.com/jinchen0316"
+
+# ── 右側最上方 ──────────────────────────────────
+headline: ""          # 大標題，留空就用上面的 name
+tagline: "主修商管，用 Python 和資料做投資研究。目前是 WorldQuant 研究顧問，也是臺大工管系學會會長。"   # 大標題下面的一兩句介紹
+topics: ["量化研究", "資料分析", "產業研究", "審計"]   # 主題標籤，例如：["寫作", "學習", "AI"]
+
+# ── 右側各區塊（由上到下的順序就是網頁上的順序）──────
+sections:
+
+  - title: "關於"
+    layout: about
+    paragraphs:           # 一行一段，要多一段就多加一行 - ""
+      - "我是 Jin Chen，就讀臺大工商管理學系。目前在 WorldQuant 擔任研究顧問，用 Python 把投資訊號的產生與測試自動化；也曾在 KPMG 和 Good Finance Securities 實習，接觸過審計、產業研究與個股研究。"
+      - "課外時間，我擔任臺大工管系學會會長，也是系男排的副隊長。"
+
+  - title: "最新文章"
+    layout: posts     # 自動列出最新的部落格文章，不用填
+    count: 5
+
+  - title: "精選論文"
+    layout: papers
+    items:
+      - title: ""         # 論文名稱
+        label: ""         # 期刊或研討會，例如：COLM 2026
+        authors: ""       # 作者
+        description: ""   # 一句話重點
+        url: ""           # 連結
+
+  - title: "精選專案"
+    layout: cards
+    items:
+      - title: ""         # 專案名稱
+        label: ""         # 分類
+        description: ""   # 一兩句說明
+        url: ""           # 連結
+      - title: ""
+        label: ""
+        description: ""
+        url: ""
+      - title: ""
+        label: ""
+        description: ""
+        url: ""
+
+  - title: "工作經歷"
+    layout: timeline
+    items:
+      - title: "研究顧問"
+        period: "2026.05 – 現在"
+        organization: "WorldQuant, LLC · 台北"
+        description: ""
+        points:
+          - "以 Python 開發程式，運用財報、市場價格與分析師資料，自動產生並測試 1,000 多個投資訊號"
+          - "從 1,000 多個測試過的想法中，交付 30 多個通過公司品質與績效標準的投資訊號"
+      - title: "審計暑期實習生"
+        period: "2026.06 – 2026.07"
+        organization: "KPMG · 台北"
+        description: ""
+        points:
+          - "以 Excel 處理近百萬筆電子支付交易紀錄，用樞紐分析表為兩家金融服務業客戶進行資料清理、彙總、分群與分析"
+          - "運用抽樣方法找出交易資料的差異，並核對支付公司與保管銀行的信託帳戶紀錄，確認餘額一致"
+      - title: "財務顧問暑期實習生"
+        period: "2025.07 – 2025.08"
+        organization: "Good Finance Securities · 台北"
+        description: ""
+        points:
+          - "深入研究台灣策略性產業並撰寫分析報告，另完成三份個股研究"
+          - "以 VBA 打造自動化 Excel 報表工具，消除人工錯誤，每季減少超過 10 小時的工作量"
+
+  - title: "學歷"
+    layout: timeline
+    items:
+      - title: "工商管理學士"
+        period: "2024.09 – 2028.06（預計）"
+        organization: "國立臺灣大學"
+        description: ""
+
+  - title: "課外活動"
+    layout: timeline
+    items:
+      - title: "會長"
+        period: "2026.07 – 現在"
+        organization: "臺大工管系學會"
+        description: ""
+        points:
+          - "帶領 50 人的組織，重整各部門的工作流程，活動參與度提升 50%"
+          - "代表學生與系辦溝通課程與活動事務，並與 5 個學生會合作建立校友平台，分享求職經驗"
+      - title: "副隊長"
+        period: "2026.07 – 現在"
+        organization: "臺大工管系男子排球隊"
+        description: ""
+        points:
+          - "舉辦 5 場凝聚球隊的活動，包括迎新與校友回娘家友誼賽，拉近在隊球員與校友的關係"
+          - "與其他大學球隊協調，舉辦 10 多場友誼賽，以及 4 校聯合暑訓"
+
+  - title: "技能"
+    layout: list          # 這一區的 year 用來放類別
+    items:
+      - title: "英文（流利，TOEIC 960）、中文（母語）、日文（基礎）"
+        year: "語言"
+      - title: "Excel、Python、SQL"
+        year: "資料分析"
+
+  - title: "獲獎與競賽"
+    layout: list
+    items:
+      - title: ""         # 獎項或比賽名稱
+        year: ""          # 年份
+        description: ""
+        url: ""
+
+  - title: "演講與工作坊"
+    layout: list
+    items:
+      - title: ""         # 主題
+        year: ""
+        description: ""
+        url: ""

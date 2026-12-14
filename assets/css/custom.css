@@ -1,0 +1,106 @@
+/* 首頁版面（layouts/home.html）。全部限定在 .home 內，不影響文章頁。 */
+.home {
+  --ink: #17191f;
+  --muted: #565c69;
+  --line: #e3e5ea;
+  --soft: #f1f3f6;
+  --accent: hsl(212 100% 40%);
+  display: grid;
+  grid-template-columns: 220px minmax(0, 760px);
+  gap: 0 88px;
+  margin: 0 auto;
+  padding: 0 24px 72px;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.75;
+}
+.dark .home {
+  --ink: #eceef2;
+  --muted: #a4abb8;
+  --line: #2b2f37;
+  --soft: #1f2329;
+  --accent: hsl(212 100% 72%);
+}
+.home ul, .home ol { list-style: none; margin: 0; padding: 0; }
+.home a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* 左側欄 */
+.home-side { position: sticky; top: 64px; align-self: start; padding-top: 56px; }
+.home-avatar { width: 136px; height: 136px; border-radius: 50%; object-fit: cover; margin-bottom: 16px; }
+.home-avatar-letter {
+  display: grid; place-items: center;
+  background: var(--soft); color: var(--accent);
+  font-size: 56px; font-weight: 700; line-height: 1;
+}
+.home-name { font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
+.home-role, .home-meta { color: var(--muted); font-size: 15px; }
+.home .home-meta { margin-top: 12px; overflow-wrap: anywhere; }
+.home-meta li { padding: 2px 0; }
+.home .home-links { margin-top: 20px; }
+.home-links a { display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 15px; font-weight: 600; }
+.home-links a:hover, .home-meta a:hover { color: var(--accent); }
+
+/* 右側主欄 */
+.home-main { min-width: 0; padding-top: 48px; }
+.home-hero h1 { font-size: 40px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.home-tagline { margin-top: 10px; max-width: 32em; color: var(--muted); font-size: 18px; }
+.home .home-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.home-topics li { padding: 3px 12px; border-radius: 8px; background: var(--soft); color: var(--muted); font-size: 14px; }
+
+.home-main section { margin-top: 52px; }
+.home-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); }
+.home-main h2 { padding-bottom: 10px; font-size: 21px; font-weight: 800; }
+.home-section-head a { color: var(--accent); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.home-section-head a:hover { text-decoration: underline; }
+.home-main h3 { font-size: 18px; font-weight: 700; line-height: 1.5; }
+.home-main h3 a:hover { color: var(--accent); }
+.home-label, .home-period { color: var(--accent); font-size: 14px; font-weight: 600; }
+
+/* 關於 */
+.home-about { margin-top: 18px; }
+.home-about p + p { margin-top: 14px; }
+.home-about a, .home-main p a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 文章、論文、獲獎、演講 */
+.home-entry { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.home-entry p:not(.home-label) { margin-top: 4px; color: var(--muted); font-size: 15px; }
+.home-post time { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.home-post p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.home-row { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 0 12px; padding: 16px 0; }
+.home-row h3 { font-size: 16px; }
+.home-row .home-year { margin-top: 0; line-height: 24px; font-weight: 600; }
+
+/* 專案 */
+.home-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+.home-card { padding: 18px; border: 1px solid var(--line); border-radius: 14px; }
+.home-card h3 { margin-top: 4px; }
+.home-card p:not(.home-label) { margin-top: 8px; color: var(--muted); font-size: 15px; }
+
+/* 工作經歷、學歷 */
+.home .home-timeline { margin: 22px 0 0 6px; border-left: 2px solid var(--line); }
+.home-timeline > li { position: relative; padding: 0 0 28px 26px; }
+.home-timeline > li:last-child { padding-bottom: 0; }
+.home-timeline > li::before {
+  content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px;
+  border: 2px solid var(--accent); border-radius: 50%; background: #fff;
+}
+.dark .home-timeline > li::before { background: #111; }
+.home-timeline p:not(.home-period), .home-points { color: var(--muted); font-size: 15px; }
+.home-timeline .home-org { font-weight: 600; }
+.home .home-points { margin-top: 8px; padding-left: 18px; list-style: disc; }
+
+/* 只在本機預覽出現的「待填」提示 */
+.home-todo { border: 1px dashed currentColor; border-radius: 6px; padding: 1px 8px; color: var(--muted); font-size: 14px; font-weight: 400; }
+.home-todo::before { content: "待填："; }
+
+@media (max-width: 900px) {
+  .home { display: block; }
+  .home-side { position: static; padding-top: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .home-id { display: flex; align-items: center; gap: 16px; }
+  .home-avatar { flex: none; width: 76px; height: 76px; margin: 0; }
+  .home-avatar-letter { font-size: 32px; }
+  .home .home-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .home .home-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; }
+  .home-main { padding-top: 32px; }
+  .home-hero h1 { font-size: 32px; }
+}
