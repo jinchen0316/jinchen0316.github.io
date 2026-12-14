@@ -1,22 +1,26 @@
 ---
 name: publish-post
-description: Turn a finished document into a blog post (or update an existing post) and publish it to jinchen0316.github.io. Use when the user gives a Google Docs link, a Word/Markdown file or pasted text and wants it on the blog, or says things like「發佈這篇」「幫我放上部落格」「文件有更新，更新文章」「push 上去」.
+description: Turn a finished document into a Blog or Article post (or update an existing post) and publish it to jinchen0316.github.io. Use when the user gives a Google Docs link, a Word/Markdown file or pasted text and wants it on the site, or says things like「發佈這篇」「幫我放上部落格」「放到 article」「文件有更新，更新文章」「push 上去」.
 ---
 
-# Publish a blog post
+# Publish a post
+
+The site has two sections for different kinds of writing: `content/blog/` and
+`content/article/`. Below, `<section>` is `blog` or `article`.
 
 Asking to publish a document is the go-ahead to push it live; do not ask again.
-Stop and ask only if it is unclear which post to update, the document looks
+Stop and ask only if it is unclear which post to update, the user has not said
+which section a new post belongs in (never guess), the document looks
 unfinished, or it contains something that seems private (the site and its
 repository are both public).
 
 1. **Read the document.** Google Docs link: the Google Drive connector's
    `read_file_content`. Otherwise read the file or the pasted text.
 2. **Find the post.** Look up the document's ID in
-   `.claude/post-sources.local.json` (document ID -> filename), else match the
-   title in `content/blog/`. Found: update it, keeping its filename
+   `.claude/post-sources.local.json` (document ID -> `<section>/<filename>`), else
+   match the title in both sections. Found: update it, keeping its filename
    (it is the URL) and `date`. Not found: create
-   `content/blog/<short-english-slug>.md`.
+   `content/<section>/<short-english-slug>.md`.
 3. **Write the post.** Copy the author's words exactly; never rewrite, trim or
    "fix" them. Mention suspected typos in the reply instead.
 
@@ -51,4 +55,4 @@ repository are both public).
    (usually under two minutes), then reply with the link.
 
 Hugo does not delete old output. When a post is removed or renamed, also delete
-its old folder under `public/blog/` before publishing.
+its old folder under `public/<section>/` before publishing.

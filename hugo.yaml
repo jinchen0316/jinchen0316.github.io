@@ -11,7 +11,10 @@ menus:
     - name: Blog
       pageRef: /blog
       weight: 1
-    - name: Theme
+    - name: Article
+      pageRef: /article
       weight: 2
+    - name: Theme
+      weight: 3
       params:
         type: theme-toggle
