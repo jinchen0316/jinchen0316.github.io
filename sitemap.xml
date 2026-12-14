@@ -2,7 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://jinchen0316.github.io/article/</loc>
+    <lastmod>2026-12-14T00:00:00+08:00</lastmod>
+  </url><url>
     <loc>https://jinchen0316.github.io/blog/</loc>
+    <lastmod>2026-12-14T00:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://jinchen0316.github.io/article/image-recognition-overview/</loc>
     <lastmod>2026-12-14T00:00:00+08:00</lastmod>
   </url><url>
     <loc>https://jinchen0316.github.io/blog/knowledge-and-output/</loc>

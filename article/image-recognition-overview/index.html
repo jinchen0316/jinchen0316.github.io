@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/site.webmanifest" rel="manifest" />
+<title>影像辨識技術綜論：從手工特徵到視覺基礎模型 – Jin Chen</title>
+  <meta name="description" content="一、前言 影像辨識（Image Recognition）是電腦視覺（Computer Vision）的核心任務，目標是讓機器從像素矩陣中萃取語意資訊，判斷影像中「有什麼」、「在哪裡」以及「長什麼樣子」。自 2012 年 AlexNet 在 ImageNet 大規模視覺辨識挑戰賽（ILSVRC）中以大幅差距奪冠以來，深度學習徹底改變了此領域的研究典範。本文將從問題定義出發，依序探討傳統特徵工程、卷積神經網路、Vision Transformer、訓練策略、自監督與多模態學習、評估指標，以及模型部署最佳化等技術面向。" /><link rel="canonical" href="https://jinchen0316.github.io/article/image-recognition-overview/" itemprop="url" />
+
+<meta property="og:title" content="影像辨識技術綜論：從手工特徵到視覺基礎模型">
+<meta
+  property="og:description"
+  content="
+    
+      一、前言
+    影像辨識（Image Recognition）是電腦視覺（Computer Vision）的核心任務，目標是讓機器從像素矩陣中萃取語意資訊，判斷影像中「有什麼」、「在哪裡」以及「長什麼樣子」。自 2012 年 AlexNet 在 ImageNet 大規模視覺辨識挑戰賽（ILSVRC）中以大幅差距奪冠以來，深度學習徹底改變了此領域的研究典範。本文將從問題定義出發，依序探討傳統特徵工程、卷積神經網路、Vision Transformer、訓練策略、自監督與多模態學習、評估指標，以及模型部署最佳化等技術面向。
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://jinchen0316.github.io/article/image-recognition-overview/"><meta property="article:section" content="article">
+
+<meta
+  property="article:published_time"
+  content="2026-12-14T00:00:00+08:00">
+
+
+<meta
+  property="article:modified_time"
+  content="2026-12-14T00:00:00+08:00">
+
+
+
+	<meta itemprop="name" content="影像辨識技術綜論：從手工特徵到視覺基礎模型">
+	<meta itemprop="description" content="一、前言 影像辨識（Image Recognition）是電腦視覺（Computer Vision）的核心任務，目標是讓機器從像素矩陣中萃取語意資訊，判斷影像中「有什麼」、「在哪裡」以及「長什麼樣子」。自 2012 年 AlexNet 在 ImageNet 大規模視覺辨識挑戰賽（ILSVRC）中以大幅差距奪冠以來，深度學習徹底改變了此領域的研究典範。本文將從問題定義出發，依序探討傳統特徵工程、卷積神經網路、Vision Transformer、訓練策略、自監督與多模態學習、評估指標，以及模型部署最佳化等技術面向。">
+	<meta itemprop="datePublished" content="2026-12-14T00:00:00+08:00">
+	<meta itemprop="dateModified" content="2026-12-14T00:00:00+08:00">
+	<meta itemprop="wordCount" content="5422">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="影像辨識技術綜論：從手工特徵到視覺基礎模型">
+	<meta name="twitter:description" content="一、前言 影像辨識（Image Recognition）是電腦視覺（Computer Vision）的核心任務，目標是讓機器從像素矩陣中萃取語意資訊，判斷影像中「有什麼」、「在哪裡」以及「長什麼樣子」。自 2012 年 AlexNet 在 ImageNet 大規模視覺辨識挑戰賽（ILSVRC）中以大幅差距奪冠以來，深度學習徹底改變了此領域的研究典範。本文將從問題定義出發，依序探討傳統特徵工程、卷積神經網路、Vision Transformer、訓練策略、自監督與多模態學習、評估指標，以及模型部署最佳化等技術面向。">
+
+    <link rel="preload" href="/css/compiled/main.min.9cab143a8e000dadec20b19c91d52fa5de3e449b8ce6d7dc26e7091260acaeab.css" as="style" integrity="sha256-nKsUOo4ADa3sILGckdUvpd4&#43;RJuM5tfcJucJEmCsrqs=" />
+    <link href="/css/compiled/main.min.9cab143a8e000dadec20b19c91d52fa5de3e449b8ce6d7dc26e7091260acaeab.css" rel="stylesheet" integrity="sha256-nKsUOo4ADa3sILGckdUvpd4&#43;RJuM5tfcJucJEmCsrqs=" />
+
+  
+
+
+
+
+
+
+<script src="/js/main-head.min.94da6f95b126542222dab3a6e07ffefe1aaf63ec3ca555e827b58b80e7d3f0b7.js" integrity="sha256-lNpvlbEmVCIi2rOm4H/&#43;/hqvY&#43;w8pVXoJ7WLgOfT8Lc="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-2 hx:h-16 hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/">
+    <img class="hx:mr-2 hx:block hx:dark:hidden" src="/images/logo.svg" alt="Logo" height="20" width="20" />
+    <img class="hx:mr-2 hx:hidden hx:dark:block" src="/images/logo.svg" alt="Dark Logo" height="20" width="20" />
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">Jin Chen</span>
+</a>
+<a
+  title=""
+  href="/blog"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Blog</span>
+</a><a
+  title=""
+  href="/article"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Article</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-2 hx:rounded-sm hx:p-2 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    <aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-16 hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] hx:md:hidden hx:xl:block">
+    <div class="hx:px-4 hx:pt-4 hx:md:hidden">
+      <div class="hextra-search-wrapper hx:relative hx:md:w-64">
+  <div class="hx:relative hx:flex hx:items-center hx:text-gray-900 hx:contrast-more:text-gray-800 hx:dark:text-gray-300 hx:contrast-more:dark:text-gray-300">
+    <input
+      placeholder="Search..."
+      aria-label="Search..."
+      class="hextra-search-input hx:hextra-focus-visible hx:block hx:w-full hx:appearance-none hx:rounded-lg hx:px-3 hx:py-2 hx:transition-colors hx:text-base hx:leading-tight hx:md:text-sm hx:bg-black/[.05] hx:dark:bg-gray-50/10 hx:focus-visible:bg-white hx:dark:focus-visible:bg-dark hx:placeholder:text-gray-500 hx:dark:placeholder:text-gray-400 hx:contrast-more:border hx:contrast-more:border-current"
+      type="search"
+      autocomplete="off"
+      value=""
+      spellcheck="false"
+    />
+    <kbd
+      class="hx:absolute hx:my-1.5 hx:select-none hx:ltr:right-1.5 hx:rtl:left-1.5 hx:h-5 hx:rounded-sm hx:bg-white hx:px-1.5 hx:font-mono hx:text-[10px] hx:font-medium hx:text-gray-500 hx:border hx:border-gray-200 hx:dark:border-gray-100/20 hx:dark:bg-dark/50 hx:contrast-more:border-current hx:contrast-more:text-current hx:contrast-more:dark:border-current hx:items-center hx:gap-1 hx:transition-opacity hx:pointer-events-none hx:hidden hx:sm:flex"
+    >
+      CTRL K
+    </kbd>
+  </div>
+
+  <div>
+    <ul
+      class="hextra-search-results hextra-scrollbar hx:hidden hx:border hx:border-gray-200 hx:bg-white hx:text-gray-100 hx:dark:border-neutral-800 hx:dark:bg-neutral-900 hx:absolute hx:top-full hx:z-20 hx:mt-2 hx:overflow-auto hx:overscroll-contain hx:rounded-xl hx:py-2.5 hx:shadow-xl hx:max-h-[min(calc(50vh-11rem-env(safe-area-inset-bottom)),400px)] hx:md:max-h-[min(calc(100vh-5rem-env(safe-area-inset-bottom)),400px)] hx:inset-x-0 hx:ltr:md:left-auto hx:rtl:md:right-auto hx:contrast-more:border hx:contrast-more:border-gray-900 hx:contrast-more:dark:border-gray-50 hx:w-screen hx:min-h-[100px] hx:max-w-[min(calc(100vw-2rem),calc(100%+20rem))]"
+      aria-label="Search results"
+      style="transition: max-height 0.2s ease 0s;"
+    ></ul>
+    <div class="hextra-search-status hx:sr-only" aria-live="polite" role="status"></div>
+  </div>
+</div>
+
+    </div><div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--navbar-height)-var(--menu-height))]">
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
+      
+      
+              <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/blog/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Blog</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div><div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/blog/knowledge-and-output/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">知識與輸出：從「知道」到「做到」的距離</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/blog/asking-at-the-edge-of-the-known/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">在已知的邊緣提問：論產生問題與認知邊界</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div></li>
+              <li class="open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Article</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="true"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div><div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="true">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hextra-sidebar-active-item hx:bg-primary-100 hx:font-semibold hx:text-primary-800 hx:contrast-more:border hx:contrast-more:border-primary-500 hx:dark:bg-primary-400/10 hx:dark:text-primary-600 hx:contrast-more:dark:border-primary-500"
+      href="/article/image-recognition-overview/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">影像辨識技術綜論：從手工特徵到視覺基礎模型</span>
+    </a>
+  </div>
+  
+    <ul class='hx:flex hx:flex-col hx:gap-1 hx:relative hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:dark:before:bg-neutral-800 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:pr-3 hx:rtl:before:right-0 hx:ltr:ml-3 hx:rtl:mr-3'><li>
+              <a
+                href="#%e4%b8%80%e5%89%8d%e8%a8%80"
+                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
+              >一、前言</a>
+            </li>
+          <li>
+              <a
+                href="#%e4%ba%8c%e5%95%8f%e9%a1%8c%e5%ae%9a%e7%be%a9%e8%88%87%e4%bb%bb%e5%8b%99%e5%88%86%e9%a1%9e"
+                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
+              >二、問題定義與任務分類</a>
+            </li>
+          <li>
+              <a
+                href="#%e4%b8%89%e5%82%b3%e7%b5%b1%e6%96%b9%e6%b3%95%e6%89%8b%e5%b7%a5%e7%89%b9%e5%be%b5%e5%b7%a5%e7%a8%8b"
+                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
+              >三、傳統方法：手工特徵工程</a>
+            </li>
+          <li>
+              <a
+                href="#%e5%9b%9b%e5%8d%b7%e7%a9%8d%e7%a5%9e%e7%b6%93%e7%b6%b2%e8%b7%afcnn"
+                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
+              >四、卷積神經網路（CNN）</a>
+            </li>
+          <li>
+              <a
+                href="#%e4%ba%94vision-transformer-%e8%88%87%e6%b3%a8%e6%84%8f%e5%8a%9b%e6%a9%9f%e5%88%b6"
+                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
+              >五、Vision Transformer 與注意力機制</a>
+            </li>
+          <li>
+              <a
+                href="#%e5%85%ad%e8%a8%93%e7%b7%b4%e7%ad%96%e7%95%a5%e8%88%87%e6%9c%80%e4%bd%b3%e5%8c%96"
+                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
+              >六、訓練策略與最佳化</a>
+            </li>
+          <li>
+              <a
+                href="#%e4%b8%83%e8%87%aa%e7%9b%a3%e7%9d%a3%e5%ad%b8%e7%bf%92%e8%88%87%e5%a4%9a%e6%a8%a1%e6%85%8b%e6%a8%a1%e5%9e%8b"
+                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
+              >七、自監督學習與多模態模型</a>
+            </li>
+          <li>
+              <a
+                href="#%e5%85%ab%e8%a9%95%e4%bc%b0%e6%8c%87%e6%a8%99"
+                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
+              >八、評估指標</a>
+            </li>
+          <li>
+              <a
+                href="#%e4%b9%9d%e6%a8%a1%e5%9e%8b%e5%a3%93%e7%b8%ae%e8%88%87%e9%83%a8%e7%bd%b2"
+                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
+              >九、模型壓縮與部署</a>
+            </li>
+          <li>
+              <a
+                href="#%e5%8d%81%e6%8c%91%e6%88%b0%e8%88%87%e6%9c%aa%e4%be%86%e5%b1%95%e6%9c%9b"
+                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
+              >十、挑戰與未來展望</a>
+            </li>
+          <li>
+              <a
+                href="#%e5%8d%81%e4%b8%80%e7%b5%90%e8%ab%96"
+                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
+              >十一、結論</a>
+            </li>
+          <li>
+              <a
+                href="#%e5%8f%83%e8%80%83%e6%96%87%e7%8d%bb"
+                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
+              >參考文獻</a>
+            </li>
+          </ul>
+  
+              
+            </li></ul>
+      </div></li>
+    </ul>
+
+    <div class="hx:max-xl:hidden hx:h-0 hx:w-64 hx:shrink-0"></div></div>
+  
+  
+    <div class="hx:md:hidden  hx:sticky hx:bottom-0 hx:max-h-(--menu-height) hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-4 hx:shadow-[0_-12px_16px_#fff] hx:flex hx:items-center hx:gap-2 hx:border-gray-200 hx:dark:border-neutral-800 hx:dark:shadow-[0_-12px_16px_#111] hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:shadow-none hx:border-t" data-toggle-animation="show"><div class="hx:flex hx:grow hx:flex-col"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div></div></aside>
+    
+<nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
+    <div class="hextra-scrollbar hx:sticky hx:top-16 hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#%e4%b8%80%e5%89%8d%e8%a8%80">一、前言
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#%e4%ba%8c%e5%95%8f%e9%a1%8c%e5%ae%9a%e7%be%a9%e8%88%87%e4%bb%bb%e5%8b%99%e5%88%86%e9%a1%9e">二、問題定義與任務分類
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#%e4%b8%89%e5%82%b3%e7%b5%b1%e6%96%b9%e6%b3%95%e6%89%8b%e5%b7%a5%e7%89%b9%e5%be%b5%e5%b7%a5%e7%a8%8b">三、傳統方法：手工特徵工程
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#%e5%9b%9b%e5%8d%b7%e7%a9%8d%e7%a5%9e%e7%b6%93%e7%b6%b2%e8%b7%afcnn">四、卷積神經網路（CNN）
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#41-%e5%8d%b7%e7%a9%8d%e9%81%8b%e7%ae%97%e8%88%87%e6%ad%b8%e7%b4%8d%e5%81%8f%e7%bd%ae">4.1 卷積運算與歸納偏置
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#42-%e4%bb%a3%e8%a1%a8%e6%80%a7%e6%9e%b6%e6%a7%8b%e6%bc%94%e9%80%b2">4.2 代表性架構演進
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#43-%e6%ae%98%e5%b7%ae%e5%ad%b8%e7%bf%92%e8%88%87%e6%ad%a3%e8%a6%8f%e5%8c%96">4.3 殘差學習與正規化
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#44-%e7%89%a9%e4%bb%b6%e5%81%b5%e6%b8%ac%e8%88%87%e5%88%86%e5%89%b2%e6%9e%b6%e6%a7%8b">4.4 物件偵測與分割架構
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#%e4%ba%94vision-transformer-%e8%88%87%e6%b3%a8%e6%84%8f%e5%8a%9b%e6%a9%9f%e5%88%b6">五、Vision Transformer 與注意力機制
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#51-%e5%be%9e%e5%ba%8f%e5%88%97%e5%88%b0%e5%bd%b1%e5%83%8f">5.1 從序列到影像
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#52-%e6%ad%b8%e7%b4%8d%e5%81%8f%e7%bd%ae%e8%88%87%e8%b3%87%e6%96%99%e9%9c%80%e6%b1%82%e7%9a%84%e6%ac%8a%e8%a1%a1">5.2 歸納偏置與資料需求的權衡
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#53-%e8%a8%88%e7%ae%97%e8%a4%87%e9%9b%9c%e5%ba%a6%e8%88%87%e9%9a%8e%e5%b1%a4%e5%bc%8f%e8%a8%ad%e8%a8%88">5.3 計算複雜度與階層式設計
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#%e5%85%ad%e8%a8%93%e7%b7%b4%e7%ad%96%e7%95%a5%e8%88%87%e6%9c%80%e4%bd%b3%e5%8c%96">六、訓練策略與最佳化
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#61-%e6%90%8d%e5%a4%b1%e5%87%bd%e6%95%b8">6.1 損失函數
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#62-%e6%9c%80%e4%bd%b3%e5%8c%96%e5%99%a8%e8%88%87%e5%ad%b8%e7%bf%92%e7%8e%87%e6%8e%92%e7%a8%8b">6.2 最佳化器與學習率排程
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#63-%e8%b3%87%e6%96%99%e5%a2%9e%e5%bc%b7%e8%88%87%e6%ad%a3%e5%89%87%e5%8c%96">6.3 資料增強與正則化
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#64-%e9%81%b7%e7%a7%bb%e5%ad%b8%e7%bf%92">6.4 遷移學習
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#%e4%b8%83%e8%87%aa%e7%9b%a3%e7%9d%a3%e5%ad%b8%e7%bf%92%e8%88%87%e5%a4%9a%e6%a8%a1%e6%85%8b%e6%a8%a1%e5%9e%8b">七、自監督學習與多模態模型
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#71-%e5%b0%8d%e6%af%94%e5%ad%b8%e7%bf%92">7.1 對比學習
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#72-%e9%81%ae%e7%bd%a9%e5%bd%b1%e5%83%8f%e5%bb%ba%e6%a8%a1">7.2 遮罩影像建模
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#73-%e8%a6%96%e8%a6%ba%e8%aa%9e%e8%a8%80%e6%a8%a1%e5%9e%8b">7.3 視覺－語言模型
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#%e5%85%ab%e8%a9%95%e4%bc%b0%e6%8c%87%e6%a8%99">八、評估指標
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#%e4%b9%9d%e6%a8%a1%e5%9e%8b%e5%a3%93%e7%b8%ae%e8%88%87%e9%83%a8%e7%bd%b2">九、模型壓縮與部署
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#%e5%8d%81%e6%8c%91%e6%88%b0%e8%88%87%e6%9c%aa%e4%be%86%e5%b1%95%e6%9c%9b">十、挑戰與未來展望
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#%e5%8d%81%e4%b8%80%e7%b5%90%e8%ab%96">十一、結論
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#%e5%8f%83%e8%80%83%e6%96%87%e7%8d%bb">參考文獻
+        </a>
+      </li></ul>
+      <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
+        <button id="backToTop" tabindex="-1" class="hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0 hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50">
+          <span>Scroll to top</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:inline hx:ltr:ml-1 hx:rtl:mr-1 hx:h-3.5 hx:w-3.5 hx:rounded-full hx:border hx:border-gray-500 hx:hover:border-gray-900 hx:dark:border-gray-400 hx:dark:hover:border-gray-100 hx:contrast-more:border-gray-800 hx:contrast-more:dark:border-gray-50">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+    <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--navbar-height))] hx:min-w-0 hx:justify-center hx:pb-8 hx:pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+      <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-4 hx:md:px-12">
+        <div class="hx:mt-1.5 hx:flex hx:items-center hx:gap-1 hx:overflow-hidden hx:text-sm hx:text-gray-500 hx:dark:text-gray-400 hx:contrast-more:text-current">
+        <div class="hx:whitespace-nowrap hx:transition-colors hx:min-w-[24px] hx:overflow-hidden hx:text-ellipsis hx:hover:text-gray-900 hx:dark:hover:text-gray-100">
+          <a href="/article/" class="hx:inline-block hx:rounded-sm hx:hextra-focus-visible-inset">Article</a>
+        </div><svg class="hx:w-3.5 hx:shrink-0 hx:rtl:-rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg><div class="hx:whitespace-nowrap hx:transition-colors hx:font-medium hx:text-gray-700 hx:contrast-more:font-bold hx:contrast-more:text-current hx:dark:text-gray-100 hx:contrast-more:dark:text-current">影像辨識技術綜論：從手工特徵到視覺基礎模型</div>
+  </div>
+
+        
+        <div class="hx:flex hx:flex-col hx:sm:flex-row hx:items-start hx:sm:items-center hx:sm:justify-between hx:gap-4 hx:mt-2">
+          <h1 class="hx:mb-0 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">影像辨識技術綜論：從手工特徵到視覺基礎模型</h1>
+          
+        </div>
+        
+        <div class="hx:mt-4 hx:mb-16 hx:text-gray-500 hx:dark:text-gray-400 hx:text-sm hx:flex hx:items-center hx:flex-wrap hx:gap-y-2"><span class="hx:mr-1">December 14, 2026</span></div>
+        <div class="content">
+          <h2>一、前言<span class="hx:absolute hx:-mt-20" id="一前言"></span>
+    <a href="#%e4%b8%80%e5%89%8d%e8%a8%80" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>影像辨識（Image Recognition）是電腦視覺（Computer Vision）的核心任務，目標是讓機器從像素矩陣中萃取語意資訊，判斷影像中「有什麼」、「在哪裡」以及「長什麼樣子」。自 2012 年 AlexNet 在 ImageNet 大規模視覺辨識挑戰賽（ILSVRC）中以大幅差距奪冠以來，深度學習徹底改變了此領域的研究典範。本文將從問題定義出發，依序探討傳統特徵工程、卷積神經網路、Vision Transformer、訓練策略、自監督與多模態學習、評估指標，以及模型部署最佳化等技術面向。</p>
+<h2>二、問題定義與任務分類<span class="hx:absolute hx:-mt-20" id="二問題定義與任務分類"></span>
+    <a href="#%e4%ba%8c%e5%95%8f%e9%a1%8c%e5%ae%9a%e7%be%a9%e8%88%87%e4%bb%bb%e5%8b%99%e5%88%86%e9%a1%9e" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>一張 RGB 影像可表示為張量 X ∈ ℝ^(H×W×3)，影像辨識即是學習一個映射函數 f_θ: X → Y，其中 Y 的形式取決於任務類型：</p>
+<ul>
+<li>影像分類（Image Classification）：輸出單一或多個類別標籤，Y ∈ {1, …, K}。</li>
+<li>物件偵測（Object Detection）：輸出一組邊界框 (x, y, w, h) 及其對應類別與信心分數。</li>
+<li>語意分割（Semantic Segmentation）：對每個像素指定類別，Y ∈ {1, …, K}^(H×W)。</li>
+<li>實例分割（Instance Segmentation）：在語意分割基礎上區分同類別的不同個體，如 Mask R-CNN。</li>
+<li>全景分割（Panoptic Segmentation）：統一處理可數物件（things）與不可數背景（stuff）。</li>
+</ul>
+<p>這些任務在難度上逐層遞進：分類只需全域語意，偵測需要空間定位，分割則要求像素級的精細預測。</p>
+<h2>三、傳統方法：手工特徵工程<span class="hx:absolute hx:-mt-20" id="三傳統方法手工特徵工程"></span>
+    <a href="#%e4%b8%89%e5%82%b3%e7%b5%b1%e6%96%b9%e6%b3%95%e6%89%8b%e5%b7%a5%e7%89%b9%e5%be%b5%e5%b7%a5%e7%a8%8b" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>深度學習興起前，影像辨識主要採用「特徵擷取 + 分類器」的兩階段流程。研究者依據領域知識設計具備不變性（invariance）的區域描述子：</p>
+<ul>
+<li>SIFT（Scale-Invariant Feature Transform）：透過高斯差分（DoG）金字塔偵測尺度空間極值點，並以 4×4 區塊、每區 8 方向的梯度直方圖構成 128 維描述子，對尺度與旋轉具不變性。</li>
+<li>HOG（Histogram of Oriented Gradients）：將影像切分為 cell，統計梯度方向直方圖並以 block 進行正規化，搭配線性 SVM 在行人偵測上表現優異。</li>
+<li>Haar-like 特徵：結合積分影像（Integral Image）與 AdaBoost 級聯分類器，即經典的 Viola-Jones 人臉偵測器。</li>
+<li>視覺詞袋模型（Bag of Visual Words）：以 k-means 將局部描述子量化為「視覺詞彙」，再以直方圖表示整張影像，後續發展出 Fisher Vector、VLAD 等編碼方式。</li>
+</ul>
+<p>手工特徵的根本限制在於其表達能力受限於設計者的先驗知識，難以捕捉高階語意，且不同任務往往需要重新設計特徵。</p>
+<h2>四、卷積神經網路（CNN）<span class="hx:absolute hx:-mt-20" id="四卷積神經網路cnn"></span>
+    <a href="#%e5%9b%9b%e5%8d%b7%e7%a9%8d%e7%a5%9e%e7%b6%93%e7%b6%b2%e8%b7%afcnn" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3>4.1 卷積運算與歸納偏置<span class="hx:absolute hx:-mt-20" id="41-卷積運算與歸納偏置"></span>
+    <a href="#41-%e5%8d%b7%e7%a9%8d%e9%81%8b%e7%ae%97%e8%88%87%e6%ad%b8%e7%b4%8d%e5%81%8f%e7%bd%ae" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>CNN 的核心是離散卷積運算。對輸入特徵圖 X 與卷積核 W，輸出特徵圖第 (i, j) 位置、第 c 個通道的值為：</p>
+<p>Y(i, j, c) = Σ_m Σ_n Σ_k W(m, n, k, c) · X(i+m, j+n, k) + b_c</p>
+<p>卷積層內建兩項關鍵的歸納偏置（inductive bias）：局部連接性（locality），即每個神經元只關注局部鄰域；以及權重共享（weight sharing），使模型具備平移等變性（translation equivariance）。相較於全連接層，參數量大幅降低。輸出空間尺寸可由下式計算：</p>
+<p>H_out = ⌊(H_in + 2P − K) / S⌋ + 1</p>
+<p>其中 K 為卷積核大小、P 為填補（padding）、S 為步幅（stride）。隨著網路加深，感受野（receptive field）逐層擴大，淺層學習邊緣、紋理等低階特徵，深層則組合出物件部件與整體語意，形成階層式特徵表示。</p>
+<h3>4.2 代表性架構演進<span class="hx:absolute hx:-mt-20" id="42-代表性架構演進"></span>
+    <a href="#42-%e4%bb%a3%e8%a1%a8%e6%80%a7%e6%9e%b6%e6%a7%8b%e6%bc%94%e9%80%b2" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>下表整理具代表性的影像分類架構（ImageNet-1K Top-1 準確率為各原始論文報告之約略數值，部分模型使用額外預訓練資料）：</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: center">架構</th>
+					<th style="text-align: center">年份</th>
+					<th style="text-align: center">核心技術貢獻</th>
+					<th style="text-align: center">Top-1 準確率（約）</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: center">AlexNet</td>
+					<td style="text-align: center">2012</td>
+					<td style="text-align: center">ReLU、Dropout、GPU 平行訓練</td>
+					<td style="text-align: center">57%</td>
+			</tr>
+			<tr>
+					<td style="text-align: center">VGG-16</td>
+					<td style="text-align: center">2014</td>
+					<td style="text-align: center">堆疊 3×3 小卷積核以加深網路</td>
+					<td style="text-align: center">71.5%</td>
+			</tr>
+			<tr>
+					<td style="text-align: center">GoogLeNet</td>
+					<td style="text-align: center">2014</td>
+					<td style="text-align: center">Inception 模組、多尺度平行分支</td>
+					<td style="text-align: center">69.8%</td>
+			</tr>
+			<tr>
+					<td style="text-align: center">ResNet-50</td>
+					<td style="text-align: center">2015</td>
+					<td style="text-align: center">殘差連接解決深層退化問題</td>
+					<td style="text-align: center">76%</td>
+			</tr>
+			<tr>
+					<td style="text-align: center">EfficientNet-B7</td>
+					<td style="text-align: center">2019</td>
+					<td style="text-align: center">深度、寬度、解析度複合縮放</td>
+					<td style="text-align: center">84.3%</td>
+			</tr>
+			<tr>
+					<td style="text-align: center">ViT-L/16</td>
+					<td style="text-align: center">2020</td>
+					<td style="text-align: center">影像切塊 + 純 Transformer</td>
+					<td style="text-align: center">87.8%（JFT-300M 預訓練）</td>
+			</tr>
+			<tr>
+					<td style="text-align: center">ConvNeXt-XL</td>
+					<td style="text-align: center">2022</td>
+					<td style="text-align: center">以 Transformer 設計原則現代化 CNN</td>
+					<td style="text-align: center">87.8%（ImageNet-22K 預訓練）</td>
+			</tr>
+	</tbody>
+</table>
+<h3>4.3 殘差學習與正規化<span class="hx:absolute hx:-mt-20" id="43-殘差學習與正規化"></span>
+    <a href="#43-%e6%ae%98%e5%b7%ae%e5%ad%b8%e7%bf%92%e8%88%87%e6%ad%a3%e8%a6%8f%e5%8c%96" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>He 等人（2015）發現，單純加深網路會出現訓練誤差反而上升的「退化問題」，這並非過擬合，而是最佳化困難所致。ResNet 引入恆等捷徑連接（identity shortcut），讓網路學習殘差映射：</p>
+<p>y = F(x, {W_i}) + x</p>
+<p>在反向傳播時，梯度可經由捷徑直接回傳，∂y/∂x = ∂F/∂x + I，有效緩解梯度消失，使訓練上百層甚至上千層的網路成為可能。另一項關鍵技術是批次正規化（Batch Normalization），將每層輸入標準化為零均值、單位變異數後，再以可學習參數 γ、β 進行仿射變換，可加速收斂並允許使用較大學習率。</p>
+<h3>4.4 物件偵測與分割架構<span class="hx:absolute hx:-mt-20" id="44-物件偵測與分割架構"></span>
+    <a href="#44-%e7%89%a9%e4%bb%b6%e5%81%b5%e6%b8%ac%e8%88%87%e5%88%86%e5%89%b2%e6%9e%b6%e6%a7%8b" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li>兩階段偵測器：R-CNN → Fast R-CNN → Faster R-CNN，以區域提議網路（RPN）產生候選框，再進行 RoI Pooling/RoI Align 與分類回歸，精度高但速度較慢。</li>
+<li>單階段偵測器：YOLO 系列與 SSD 將偵測視為密集回歸問題，一次前向傳播即可輸出結果；RetinaNet 提出 Focal Loss，FL(p_t) = −α_t (1 − p_t)^γ log(p_t)，以降低大量簡單負樣本對損失的主導。</li>
+<li>特徵金字塔網路（FPN）：以由上而下路徑與橫向連接融合多尺度特徵，顯著改善小物件偵測。</li>
+<li>語意分割：FCN 以全卷積取代全連接層；U-Net 採用編碼器－解碼器加跳躍連接；DeepLab 引入空洞卷積（atrous convolution）與 ASPP 模組以擴大感受野而不損失解析度。</li>
+</ul>
+<h2>五、Vision Transformer 與注意力機制<span class="hx:absolute hx:-mt-20" id="五vision-transformer-與注意力機制"></span>
+    <a href="#%e4%ba%94vision-transformer-%e8%88%87%e6%b3%a8%e6%84%8f%e5%8a%9b%e6%a9%9f%e5%88%b6" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3>5.1 從序列到影像<span class="hx:absolute hx:-mt-20" id="51-從序列到影像"></span>
+    <a href="#51-%e5%be%9e%e5%ba%8f%e5%88%97%e5%88%b0%e5%bd%b1%e5%83%8f" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Dosovitskiy 等人（2020）提出的 ViT 將影像切分為 N 個大小為 P×P 的 patch（N = HW/P²），每個 patch 攤平後經線性投影成 D 維嵌入向量，加上位置編碼（positional embedding）與一個可學習的 [CLS] token，再送入標準 Transformer 編碼器。其核心為縮放點積自注意力（Scaled Dot-Product Self-Attention）：</p>
+<p>Attention(Q, K, V) = softmax(QKᵀ / √d_k) · V</p>
+<p>其中 Q = XW_Q、K = XW_K、V = XW_V。自注意力讓每個 patch 從第一層起就能與全圖所有 patch 交互，具備全域感受野。</p>
+<h3>5.2 歸納偏置與資料需求的權衡<span class="hx:absolute hx:-mt-20" id="52-歸納偏置與資料需求的權衡"></span>
+    <a href="#52-%e6%ad%b8%e7%b4%8d%e5%81%8f%e7%bd%ae%e8%88%87%e8%b3%87%e6%96%99%e9%9c%80%e6%b1%82%e7%9a%84%e6%ac%8a%e8%a1%a1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>由於 ViT 缺乏 CNN 的局部性與平移等變性等先驗，在中小型資料集上容易表現不佳；但在 JFT-300M 等大規模資料預訓練後，其效能可超越最佳 CNN。DeiT 透過知識蒸餾與強資料增強，使 ViT 僅用 ImageNet-1K 即可有效訓練。</p>
+<h3>5.3 計算複雜度與階層式設計<span class="hx:absolute hx:-mt-20" id="53-計算複雜度與階層式設計"></span>
+    <a href="#53-%e8%a8%88%e7%ae%97%e8%a4%87%e9%9b%9c%e5%ba%a6%e8%88%87%e9%9a%8e%e5%b1%a4%e5%bc%8f%e8%a8%ad%e8%a8%88" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>自注意力的計算複雜度為 O(N²·D)，對高解析度影像（如偵測、分割任務）代價高昂。Swin Transformer 提出在不重疊的局部視窗內計算注意力，並以移位視窗（shifted window）實現跨視窗資訊交換，將複雜度降至與影像大小呈線性關係，同時建立類似 CNN 的階層式特徵金字塔，使其可直接作為各類下游任務的骨幹網路。</p>
+<h2>六、訓練策略與最佳化<span class="hx:absolute hx:-mt-20" id="六訓練策略與最佳化"></span>
+    <a href="#%e5%85%ad%e8%a8%93%e7%b7%b4%e7%ad%96%e7%95%a5%e8%88%87%e6%9c%80%e4%bd%b3%e5%8c%96" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3>6.1 損失函數<span class="hx:absolute hx:-mt-20" id="61-損失函數"></span>
+    <a href="#61-%e6%90%8d%e5%a4%b1%e5%87%bd%e6%95%b8" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>分類任務最常見的損失為交叉熵（Cross-Entropy）：</p>
+<p>L_CE = − Σ_k y_k · log(ŷ_k)，其中 ŷ = softmax(z)</p>
+<p>實務上常搭配標籤平滑（Label Smoothing），將 one-hot 標籤改為 (1 − ε) 與 ε/K 的混合，以抑制模型過度自信、提升校準度與泛化能力。</p>
+<h3>6.2 最佳化器與學習率排程<span class="hx:absolute hx:-mt-20" id="62-最佳化器與學習率排程"></span>
+    <a href="#62-%e6%9c%80%e4%bd%b3%e5%8c%96%e5%99%a8%e8%88%87%e5%ad%b8%e7%bf%92%e7%8e%87%e6%8e%92%e7%a8%8b" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li>SGD + Momentum：CNN 訓練的傳統選擇，通常搭配權重衰減（weight decay）與階梯式學習率下降。</li>
+<li>AdamW：將權重衰減與自適應梯度更新解耦，是訓練 Transformer 類模型的標準配置。</li>
+<li>學習率排程：線性 warmup 搭配餘弦退火（cosine annealing）已成為主流，warmup 可避免訓練初期因梯度統計不穩定而發散。</li>
+</ul>
+<h3>6.3 資料增強與正則化<span class="hx:absolute hx:-mt-20" id="63-資料增強與正則化"></span>
+    <a href="#63-%e8%b3%87%e6%96%99%e5%a2%9e%e5%bc%b7%e8%88%87%e6%ad%a3%e5%89%87%e5%8c%96" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li>幾何與色彩變換：隨機裁切、水平翻轉、色彩抖動等基本增強。</li>
+<li>自動化增強策略：AutoAugment、RandAugment 透過搜尋或隨機組合增強操作。</li>
+<li>樣本混合：Mixup 以 x̃ = λx_i + (1 − λ)x_j 線性內插影像與標籤；CutMix 則將一張影像的區塊貼至另一張，並依面積比例混合標籤。</li>
+<li>隨機深度（Stochastic Depth）與 Dropout：在訓練時隨機略過殘差分支或神經元，降低過擬合。</li>
+</ul>
+<h3>6.4 遷移學習<span class="hx:absolute hx:-mt-20" id="64-遷移學習"></span>
+    <a href="#64-%e9%81%b7%e7%a7%bb%e5%ad%b8%e7%bf%92" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>在大規模資料集上預訓練的骨幹網路，其淺層與中層特徵具高度通用性。下游任務通常凍結部分層或以較小學習率進行微調（fine-tuning）。近年也發展出參數高效微調方法，如 LoRA、Adapter、Visual Prompt Tuning，只需訓練少量額外參數即可適應新任務。</p>
+<h2>七、自監督學習與多模態模型<span class="hx:absolute hx:-mt-20" id="七自監督學習與多模態模型"></span>
+    <a href="#%e4%b8%83%e8%87%aa%e7%9b%a3%e7%9d%a3%e5%ad%b8%e7%bf%92%e8%88%87%e5%a4%9a%e6%a8%a1%e6%85%8b%e6%a8%a1%e5%9e%8b" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3>7.1 對比學習<span class="hx:absolute hx:-mt-20" id="71-對比學習"></span>
+    <a href="#71-%e5%b0%8d%e6%af%94%e5%ad%b8%e7%bf%92" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>標註成本是影像辨識的主要瓶頸。自監督學習（Self-Supervised Learning）透過設計前置任務（pretext task）從無標註資料中學習表徵。SimCLR、MoCo 等對比學習方法將同一影像的兩個增強視圖視為正樣本對，其他影像為負樣本，最佳化 InfoNCE 損失：</p>
+<p>L = − log [ exp(sim(z_i, z_j)/τ) / Σ_k exp(sim(z_i, z_k)/τ) ]</p>
+<p>其中 sim 為餘弦相似度，τ 為溫度參數。BYOL 與 DINO 則進一步證明，透過教師－學生架構與動量更新，不需負樣本也能避免表徵崩塌（representation collapse）。</p>
+<h3>7.2 遮罩影像建模<span class="hx:absolute hx:-mt-20" id="72-遮罩影像建模"></span>
+    <a href="#72-%e9%81%ae%e7%bd%a9%e5%bd%b1%e5%83%8f%e5%bb%ba%e6%a8%a1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>受 NLP 中 BERT 啟發，MAE（Masked Autoencoder）隨機遮蔽高達 75% 的影像 patch，僅將可見 patch 送入編碼器，再由輕量解碼器重建被遮蔽區域的像素。由於編碼器只處理約四分之一的 token，預訓練效率顯著提升，且學得的表徵在微調後表現優異。</p>
+<h3>7.3 視覺－語言模型<span class="hx:absolute hx:-mt-20" id="73-視覺語言模型"></span>
+    <a href="#73-%e8%a6%96%e8%a6%ba%e8%aa%9e%e8%a8%80%e6%a8%a1%e5%9e%8b" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>CLIP 以約 4 億組網路蒐集的影像－文字配對進行對比式預訓練，使影像編碼器與文字編碼器映射至共享的嵌入空間。推論時只需將類別名稱組成提示詞（如「a photo of a {class}」），計算影像與各文字嵌入的相似度，即可實現零樣本分類（zero-shot classification），突破了固定類別集合的限制。此後的視覺基礎模型（如 SAM 對任意物件進行可提示分割）與多模態大型語言模型，更將影像辨識推向開放詞彙（open-vocabulary）與通用理解的方向。</p>
+<h2>八、評估指標<span class="hx:absolute hx:-mt-20" id="八評估指標"></span>
+    <a href="#%e5%85%ab%e8%a9%95%e4%bc%b0%e6%8c%87%e6%a8%99" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>Top-1 / Top-5 準確率：預測機率最高的 1 個或前 5 個類別中包含正確答案的比例，為分類任務標準指標。</li>
+<li>IoU（Intersection over Union）：IoU = |A ∩ B| / |A ∪ B|，衡量預測框或遮罩與真值的重疊程度。</li>
+<li>mAP（mean Average Precision）：對每個類別依信心分數繪製 Precision-Recall 曲線並計算曲線下面積（AP），再對所有類別取平均。COCO 基準另以 IoU 閾值 0.50 至 0.95（間隔 0.05）的平均值作為主要指標，更嚴格地評估定位精度。</li>
+<li>mIoU：語意分割中各類別 IoU 的平均值。</li>
+<li>效率指標：參數量（Params）、浮點運算量（FLOPs）、推論延遲（latency）與吞吐量（throughput），在實際部署中與精度同等重要。</li>
+</ul>
+<h2>九、模型壓縮與部署<span class="hx:absolute hx:-mt-20" id="九模型壓縮與部署"></span>
+    <a href="#%e4%b9%9d%e6%a8%a1%e5%9e%8b%e5%a3%93%e7%b8%ae%e8%88%87%e9%83%a8%e7%bd%b2" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>將影像辨識模型部署至邊緣裝置或即時系統時，需在精度、延遲與記憶體之間取得平衡。常見技術包括：</p>
+<ul>
+<li>量化（Quantization）：將 FP32 權重與激活值轉換為 FP16、INT8 甚至更低位元，可分為訓練後量化（PTQ）與量化感知訓練（QAT）。INT8 量化通常可帶來 2 至 4 倍的加速與 4 倍的模型體積縮減。</li>
+<li>剪枝（Pruning）：移除冗餘權重（非結構化剪枝）或整個通道、卷積核（結構化剪枝）；後者較易在一般硬體上取得實際加速。</li>
+<li>知識蒸餾（Knowledge Distillation）：以大型教師模型的軟標籤（soft label）指導小型學生模型學習，損失中常包含以溫度 T 軟化的 KL 散度項。</li>
+<li>高效架構設計：MobileNet 的深度可分離卷積（depthwise separable convolution）將標準卷積拆解為逐通道卷積與 1×1 逐點卷積，計算量約降為原本的 1/N + 1/K²；ShuffleNet、EfficientNet-Lite 亦屬此類。</li>
+<li>推論框架：ONNX 作為跨框架中介格式，再透過 TensorRT、OpenVINO、TFLite、Core ML 等引擎進行運算子融合（operator fusion）與硬體特定最佳化。</li>
+</ul>
+<h2>十、挑戰與未來展望<span class="hx:absolute hx:-mt-20" id="十挑戰與未來展望"></span>
+    <a href="#%e5%8d%81%e6%8c%91%e6%88%b0%e8%88%87%e6%9c%aa%e4%be%86%e5%b1%95%e6%9c%9b" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>穩健性：模型易受對抗樣本（adversarial examples）攻擊，微小且人眼難以察覺的擾動即可導致錯誤分類；對分佈偏移（distribution shift）如天候、光照、感測器差異亦相當敏感。</li>
+<li>長尾分佈與少樣本學習：真實世界類別分佈極度不均，稀有類別樣本不足，需借助重採樣、重加權或元學習（meta-learning）等方法。</li>
+<li>可解釋性：Grad-CAM 等顯著圖方法可視覺化模型關注區域，但距離真正理解模型決策機制仍有距離，在醫療、自駕等高風險領域尤為關鍵。</li>
+<li>偏差與隱私：訓練資料中的社會偏差可能被模型放大，人臉辨識等應用亦涉及隱私與法規議題。</li>
+<li>運算成本：基礎模型的訓練需要大量算力與能源，如何提升資料與運算效率是持續的研究方向。</li>
+</ul>
+<h2>十一、結論<span class="hx:absolute hx:-mt-20" id="十一結論"></span>
+    <a href="#%e5%8d%81%e4%b8%80%e7%b5%90%e8%ab%96" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>影像辨識技術歷經從手工特徵、卷積神經網路到 Transformer 與視覺基礎模型的演進，其發展脈絡反映出一個清晰的趨勢：減少人為設計的先驗，轉而依賴大規模資料與可擴展的模型架構，讓表徵從資料中自動湧現。然而，CNN 與 Transformer 的界線正逐漸模糊，兩者在設計上相互借鏡；自監督與多模態學習則大幅降低了對人工標註的依賴。展望未來，如何在通用能力、運算效率、穩健性與可信賴性之間取得平衡，將是影像辨識從實驗室走向更廣泛真實應用的關鍵課題。</p>
+<h2>參考文獻<span class="hx:absolute hx:-mt-20" id="參考文獻"></span>
+    <a href="#%e5%8f%83%e8%80%83%e6%96%87%e7%8d%bb" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>Krizhevsky, A., Sutskever, I., &amp; Hinton, G. E. (2012). ImageNet Classification with Deep Convolutional Neural Networks. NeurIPS.</li>
+<li>He, K., Zhang, X., Ren, S., &amp; Sun, J. (2016). Deep Residual Learning for Image Recognition. CVPR.</li>
+<li>Ren, S., He, K., Girshick, R., &amp; Sun, J. (2015). Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks. NeurIPS.</li>
+<li>Lin, T.-Y., Goyal, P., Girshick, R., He, K., &amp; Dollár, P. (2017). Focal Loss for Dense Object Detection. ICCV.</li>
+<li>Dosovitskiy, A., et al. (2021). An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. ICLR.</li>
+<li>Liu, Z., et al. (2021). Swin Transformer: Hierarchical Vision Transformer using Shifted Windows. ICCV.</li>
+<li>Chen, T., Kornblith, S., Norouzi, M., &amp; Hinton, G. (2020). A Simple Framework for Contrastive Learning of Visual Representations. ICML.</li>
+<li>He, K., et al. (2022). Masked Autoencoders Are Scalable Vision Learners. CVPR.</li>
+<li>Radford, A., et al. (2021). Learning Transferable Visual Models From Natural Language Supervision. ICML.</li>
+</ul>
+
+        </div><div class="hx:mt-16"></div></main>
+    </article>
+  </div>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hx:mx-auto hx:flex hx:gap-2 hx:py-2 hx:px-4 hextra-max-footer-width"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div><hr class="hx:border-gray-200 hx:dark:border-neutral-800" /><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div><div
+      class="hextra-max-footer-width hx:mx-auto hx:flex hx:justify-center hx:py-12 hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400 hx:md:justify-start"
+    >
+      <div class="hx:flex hx:w-full hx:flex-col hx:items-center hx:sm:items-start"><div class="hx:font-semibold"><a class="hx:flex hx:text-sm hx:items-center hx:gap-1 hx:text-current" target="_blank" rel="noopener noreferrer" title="Hextra GitHub Homepage" href="https://github.com/imfing/hextra">
+    <span>Powered by Hextra<svg height=1em class="hx:inline-block hx:ltr:ml-1 hx:rtl:mr-1 hx:align-[-2.5px]" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="m 105.50024,22.224647 c -9.59169,-5.537563 -21.40871,-5.537563 -31.000093,0 L 39.054693,42.689119 C 29.463353,48.226675 23.55484,58.460531 23.55484,69.535642 v 40.928918 c 0,11.07542 5.908513,21.3092 15.499853,26.84652 l 35.445453,20.46446 c 9.591313,5.53732 21.408404,5.53732 31.000094,0 l 35.44507,-20.46446 c 9.59131,-5.53732 15.49985,-15.7711 15.49985,-26.84652 V 69.535642 c 0,-11.075111 -5.90854,-21.308967 -15.49985,-26.846523 z M 34.112797,85.737639 c -1.384445,2.397827 -1.384445,5.352099 0,7.749927 l 24.781554,42.922974 c 1.38437,2.39783 3.942853,3.87496 6.711592,3.87496 h 49.563107 c 2.76905,0 5.3273,-1.47713 6.71144,-3.87496 l 24.78194,-42.922974 c 1.38414,-2.397828 1.38414,-5.3521 0,-7.749927 L 121.88049,42.814746 c -1.38414,-2.397828 -3.94239,-3.874964 -6.71144,-3.874964 H 65.605944 c -2.768739,0 -5.327223,1.477059 -6.711592,3.874964 z" style="stroke-width:0.774993" /></svg></span>
+  </a></div></div>
+    </div></footer>
+    
+    <script defer src="/js/main.min.d9fbefbbac8caeb66025dbb14d569c30defac0effcba45486a78209fba9360af.js" integrity="sha256-2fvvu6yMrrZgJduxTVacMN76wO/8ukVIanggn7qTYK8="></script>
+<script defer src="/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/en.search.min.423a47566acadc2f8b92bbb4ca95334500545268040247c4966cf47d6d0eb1b3.js" integrity="sha256-QjpHVmrK3C&#43;Lkru0ypUzRQBUUmgEAkfElmz0fW0OsbM="></script>
+  </body>
+</html>
