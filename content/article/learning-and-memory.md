@@ -2,6 +2,9 @@
 date: '2026-12-15T00:00:00+08:00'
 draft: false
 title: '學習與記憶：從神經元到人生的知識之旅'
+categories: ['腦科學']
+# 舊網址自動轉到這裡
+aliases: ['/blog/learning-and-memory/']
 ---
 
 **一篇橫跨心理學、神經科學、教育與科技的綜合導讀**

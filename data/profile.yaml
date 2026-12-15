@@ -36,7 +36,7 @@ sections:
       - "課外時間，我擔任臺大工管系學會會長，也是系男排的副隊長。"
 
   - title: "最新文章"
-    layout: posts     # 自動列出最新的部落格文章，不用填
+    layout: posts     # 自動列出 Article 的最新文章，不用填
     count: 5
 
   - title: "精選論文"

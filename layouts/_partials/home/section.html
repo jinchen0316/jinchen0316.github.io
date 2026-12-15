@@ -11,16 +11,16 @@
 
 {{- $paragraphs := slice -}}
 {{- range $s.paragraphs }}{{ with . }}{{ $paragraphs = $paragraphs | append . }}{{ end }}{{ end -}}
-{{- $blog := site.GetPage "/blog" -}}
+{{- $article := site.GetPage "/article" -}}
 {{- $show := gt (len $items) 0 -}}
 {{- if eq $s.layout "about" }}{{ $show = or (gt (len $paragraphs) 0) $preview }}{{ end -}}
-{{- if eq $s.layout "posts" }}{{ $show = and $blog (gt (len $blog.RegularPages) 0) }}{{ end -}}
+{{- if eq $s.layout "posts" }}{{ $show = and $article (gt (len $article.RegularPages) 0) }}{{ end -}}
 
 {{- if $show }}
 <section aria-labelledby="{{ $id }}">
   <div class="home-section-head">
     <h2 id="{{ $id }}">{{ $s.title }}</h2>
-    {{ if eq $s.layout "posts" }}<a href="{{ $blog.RelPermalink }}">全部 {{ len $blog.RegularPages }} 篇 <span aria-hidden="true">→</span></a>{{ end }}
+    {{ if eq $s.layout "posts" }}<a href="{{ $article.RelPermalink }}">全部 {{ len $article.RegularPages }} 篇 <span aria-hidden="true">→</span></a>{{ end }}
   </div>
 
   {{ if eq $s.layout "about" }}
@@ -29,9 +29,9 @@
     </div>
 
   {{ else if eq $s.layout "posts" }}
-    {{ range first ($s.count | default 5) $blog.RegularPages.ByDate.Reverse }}
+    {{ range first ($s.count | default 5) $article.RegularPages.ByDate.Reverse }}
       <article class="home-entry home-post">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+        <p class="home-post-meta">{{/* 日期 · 分類 */}}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ range .GetTerms "categories" }} · <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>
         <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
         <p>{{ partial "utils/page-description" . }}</p>
       </article>

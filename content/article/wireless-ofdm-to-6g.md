@@ -2,6 +2,7 @@
 date: '2026-12-15T00:00:00+08:00'
 draft: false
 title: '現代無線通訊技術解析：從 OFDM 到 6G'
+categories: ['技術']
 ---
 
 ## 一、前言

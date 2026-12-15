@@ -1,16 +1,22 @@
 ---
 name: publish-post
-description: Turn a finished document into a Blog or Article post (or update an existing post) and publish it to jinchen0316.github.io. Use when the user gives a Google Docs link, a Word/Markdown file or pasted text and wants it on the site, or says things like「發佈這篇」「幫我放上部落格」「放到 article」「文件有更新，更新文章」「push 上去」.
+description: Turn a finished document into a Blog or Article post (or update an existing post) and publish it to jinchen0316.github.io. Use when the user gives a Google Docs link, a Word/Markdown file or pasted text and wants it on the site, or says things like「發佈這篇」「幫我放上部落格」「放到 article」「放到腦科學」「文件有更新，更新文章」「push 上去」.
 ---
 
 # Publish a post
 
-The site has two sections for different kinds of writing: `content/blog/` and
-`content/article/`. Below, `<section>` is `blog` or `article`.
+Writing goes in `content/article/`, sorted by category. Each article has exactly
+one `categories` entry: 技術, 腦科學, 個股, 產業, 總經 or 生態系 (`categoryOrder` in
+`content/article/_index.md` is the current list and sets the tab order). For a new
+category, add its name there and create `content/categories/<name>/_index.md` with
+just a `title`.
+`content/blog/` is a separate section the user keeps for other posts; use it only
+when they say blog. Posts there get no category. Below, `<section>` is `article`
+or `blog`.
 
 Asking to publish a document is the go-ahead to push it live; do not ask again.
 Stop and ask only if it is unclear which post to update, the user has not said
-which section a new post belongs in (never guess), the document looks
+which category (or blog) a new post belongs in (never guess), the document looks
 unfinished, or it contains something that seems private (the site and its
 repository are both public).
 
@@ -35,9 +41,10 @@ repository are both public).
 
    ```yaml
    ---
-   date: '<today>T00:00:00+08:00'
+   date: '<a few minutes ago>'   # e.g. 2026-12-15T15:57:02+08:00; future dates are not built
    draft: false
    title: '<document title>'
+   categories: ['<category>']   # articles only
    ---
    ```
 
@@ -63,5 +70,7 @@ repository are both public).
 6. **Confirm it is live.** Poll the post's URL until it shows the new text
    (usually under two minutes), then reply with the link.
 
-Hugo does not delete old output. When a post is removed or renamed, also delete
-its old folder under `public/<section>/` before publishing.
+Hugo does not delete old output. When a post is removed, also delete its folder
+under `public/<section>/` before publishing. When it is moved or renamed, add its
+old path to `aliases` in the front matter instead, so old links redirect. When a
+category is renamed or emptied, delete its old folder under `public/categories/`.

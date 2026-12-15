@@ -1,0 +1,20 @@
+{{- /*
+  Article 的分類頁籤。順序照 content/article/_index.md 的 categoryOrder；
+  沒列在裡面、但文章有用到的分類會自動排在最後。
+*/ -}}
+{{- $current := . -}}
+{{- $article := site.GetPage "/article" -}}
+{{- $names := $article.Params.categoryOrder | default slice -}}
+{{- range site.Taxonomies.categories.Alphabetical -}}
+  {{- if and (not (in $names .Page.LinkTitle)) (where .Pages "Section" "article") -}}
+    {{- $names = $names | append .Page.LinkTitle -}}
+  {{- end -}}
+{{- end -}}
+<nav class="category-tabs" aria-label="文章分類">
+  <a href="{{ $article.RelPermalink }}"{{ if eq $current $article }} aria-current="page"{{ end }}>全部 <span>{{ len $article.RegularPages }}</span></a>
+  {{- range $names }}
+    {{- with site.GetPage (printf "/categories/%s" .) }}
+      <a href="{{ .RelPermalink }}"{{ if eq $current . }} aria-current="page"{{ end }}>{{ .LinkTitle }} <span>{{ len (where .RegularPages "Section" "article") }}</span></a>
+    {{- end }}
+  {{- end }}
+</nav>

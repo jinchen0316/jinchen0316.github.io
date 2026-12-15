@@ -1,0 +1,4 @@
+{{/* 單一分類的頁面：和 Article 列表同一個樣子，只列該分類 */}}
+{{ define "main" }}
+  {{ partial "posts/list.html" (dict "page" . "title" (site.GetPage "/article").Title "pages" (where .RegularPages "Section" "article").ByDate.Reverse "tabs" true) }}
+{{ end }}
