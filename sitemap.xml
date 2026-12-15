@@ -2,11 +2,20 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://jinchen0316.github.io/article/pareto-principle/</loc>
+    <lastmod>2026-12-15T22:54:01+08:00</lastmod>
+  </url><url>
     <loc>https://jinchen0316.github.io/article/</loc>
-    <lastmod>2026-12-15T15:57:02+08:00</lastmod>
+    <lastmod>2026-12-15T22:54:01+08:00</lastmod>
   </url><url>
     <loc>https://jinchen0316.github.io/categories/</loc>
-    <lastmod>2026-12-15T15:57:02+08:00</lastmod>
+    <lastmod>2026-12-15T22:54:01+08:00</lastmod>
+  </url><url>
+    <loc>https://jinchen0316.github.io/categories/%E4%BA%BA%E7%94%9F%E6%BA%96%E5%89%87/</loc>
+    <lastmod>2026-12-15T22:54:01+08:00</lastmod>
+  </url><url>
+    <loc>https://jinchen0316.github.io/article/adjacent-possible/</loc>
+    <lastmod>2026-12-15T22:53:01+08:00</lastmod>
   </url><url>
     <loc>https://jinchen0316.github.io/article/startup-ecosystem/</loc>
     <lastmod>2026-12-15T15:57:02+08:00</lastmod>
