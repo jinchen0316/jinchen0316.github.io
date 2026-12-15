@@ -107,3 +107,7 @@
 
 /* 太長的公式在窄螢幕上可以橫向捲動 */
 .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 4px; }
+
+/* 文章表格：標題列與第一欄不換行，內容欄保留可讀寬度；放不下時表格橫向捲動 */
+.content table th, .content table td:first-child { white-space: nowrap; }
+.content table td:nth-child(n+3) { min-width: 8.5em; }

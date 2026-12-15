@@ -29,6 +29,10 @@ repository are both public).
    it already has; a formula that differs from the document only in notation has
    not changed.
 
+   Tables: the connector gives an empty header row and puts the real one below it
+   with literal `**`. Make the real one the header, without the `**`, and
+   left-align columns of text.
+
    ```yaml
    ---
    date: '<today>T00:00:00+08:00'
