@@ -6,7 +6,7 @@ description: Turn a finished document into a Blog or Article post (or update an 
 # Publish a post
 
 Writing goes in `content/article/`, sorted by category. Each article has exactly
-one `categories` entry: 技術, 腦科學, 個股, 產業, 總經 or 生態系 (`categoryOrder` in
+one `categories` entry: 技術, 腦科學, 個股, 產業, 總經, 生態系 or 人生準則 (`categoryOrder` in
 `content/article/_index.md` is the current list and sets the tab order). For a new
 category, add its name there and create `content/categories/<name>/_index.md` with
 just a `title`.
