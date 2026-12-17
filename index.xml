@@ -15,6 +15,50 @@
     
     
     <item>
+      <title>回到原點：談第一性原理</title>
+      <link>https://jinchen0316.github.io/article/first-principles/</link>
+      <pubDate>Thu, 17 Dec 2026 17:27:00 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/first-principles/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;拆解成最基本的事實，再從那裡重新出發&lt;/strong&gt;&lt;/p&gt;
+&lt;h2&gt;前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;前言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;我們每天都在做決定，但大多數決定其實並非真正「想」出來的，而是「比照」出來的：別人怎麼做，我們就怎麼做；過去怎麼做，現在也就怎麼做。這種類比式思考省時省力，在多數情況下也足夠好用。然而，當我們面對真正困難的問題，或想做出前所未有的突破時，類比往往會把我們困在既有的框架裡。此時，我們需要另一種思考工具——第一性原理（First Principles）。&lt;/p&gt;
+&lt;h2&gt;什麼是第一性原理&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;什麼是第一性原理&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%bb%80%e9%ba%bc%e6%98%af%e7%ac%ac%e4%b8%80%e6%80%a7%e5%8e%9f%e7%90%86&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;第一性原理的概念可以追溯到古希臘哲學家亞里斯多德。他認為，在任何一個知識體系中，都存在一些最基本的命題或假設，它們無法再從其他命題推導出來，卻是其他一切推論的基礎。這些不可再化約的起點，就是「第一原理」。&lt;/p&gt;
+&lt;p&gt;在物理學中，「從第一原理出發」（ab initio）指的是不依賴經驗參數或既有模型，而是直接從最基本的物理定律推算結果。延伸到日常思考與商業決策，第一性原理思維的意思是：把問題一層層拆解，直到觸及那些確定為真、無法再被質疑的基本事實，再從這些事實出發，重新建構解決方案。&lt;/p&gt;
+&lt;h2&gt;第一性原理與類比思維&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;第一性原理與類比思維&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%ac%ac%e4%b8%80%e6%80%a7%e5%8e%9f%e7%90%86%e8%88%87%e9%a1%9e%e6%af%94%e6%80%9d%e7%b6%ad&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;要理解第一性原理，最好的方法是把它和類比思維放在一起比較：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;類比思維問的是：「別人通常怎麼做？」它借用既有經驗，效率高、風險低，但結果往往只是在原有方案上做小幅改良。&lt;/li&gt;
+&lt;li&gt;第一性原理問的是：「這件事在本質上是什麼？哪些是真正不可改變的限制？」它成本較高、需要更多思考，但有機會找到完全不同的路徑。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;打個比方：類比思維像是照著食譜做菜，第一性原理則像是理解食材與烹調的化學原理後，自己設計出一道新菜。前者能穩定地做出好菜，後者才可能發明新的料理。&lt;/p&gt;
+&lt;h2&gt;經典案例：電池與火箭&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;經典案例電池與火箭&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b6%93%e5%85%b8%e6%a1%88%e4%be%8b%e9%9b%bb%e6%b1%a0%e8%88%87%e7%81%ab%e7%ae%ad&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;近年來最常被拿來說明第一性原理的人物，是企業家伊隆・馬斯克（Elon Musk）。他曾在訪談中提到，當時業界普遍認為電池組非常昂貴，每千瓦時要價數百美元，而且「一直都是這麼貴」。若用類比思維，結論就是電動車注定昂貴。&lt;/p&gt;
+&lt;p&gt;但他換了一個問法：電池究竟是由什麼組成的？答案是鈷、鎳、鋁、碳、聚合物與鋼殼等材料。如果直接在商品市場上購買這些原料，成本只是電池售價的一小部分。換句話說，昂貴的不是電池的「本質」，而是現有的製造與組裝方式。這個洞見讓問題從「電池為什麼這麼貴」轉變為「如何更聰明地把這些材料組合起來」。&lt;/p&gt;
+&lt;p&gt;同樣的邏輯也被用在火箭上。火箭的原料成本只占整體售價的很小比例，真正昂貴的是火箭用過即丟的傳統做法。從這個基本事實出發，「可重複使用的火箭」便成為合理而非天方夜譚的目標。&lt;/p&gt;
+&lt;h2&gt;如何實踐第一性原理&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;如何實踐第一性原理&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%a6%82%e4%bd%95%e5%af%a6%e8%b8%90%e7%ac%ac%e4%b8%80%e6%80%a7%e5%8e%9f%e7%90%86&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;第一性原理聽起來高深，但可以拆成幾個具體步驟：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;釐清問題與假設：把你對這個問題「以為」的事情全部列出來，並分辨哪些是事實、哪些只是習慣或傳聞。&lt;/li&gt;
+&lt;li&gt;拆解到基本元素：持續追問「為什麼」與「由什麼構成」，直到觸及無法再拆解的事實，例如物理定律、成本結構或人性的基本需求。&lt;/li&gt;
+&lt;li&gt;從基本事實重新建構：暫時拋開既有方案，問自己：「如果只根據這些事實，從零開始設計，我會怎麼做？」&lt;/li&gt;
+&lt;li&gt;驗證與迭代：新方案必須接受現實檢驗。小規模測試、收集回饋，必要時回到第一步修正假設。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;在拆解的過程中，「蘇格拉底式提問」特別有用：這個想法從哪裡來？有什麼證據支持？如果相反的情況成立，會怎樣？這樣的結論會導致什麼後果？透過不斷提問，我們能逐步剝除那些未經檢驗的假設。&lt;/p&gt;
+&lt;h2&gt;第一性原理的限制&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;第一性原理的限制&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%ac%ac%e4%b8%80%e6%80%a7%e5%8e%9f%e7%90%86%e7%9a%84%e9%99%90%e5%88%b6&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;第一性原理並非萬靈丹。首先，它非常耗費心力，如果每個小決定都要從頭推導，生活將寸步難行；對於風險低、重複性高的問題，類比與經驗法則往往才是最有效率的選擇。其次，所謂的「基本事實」本身也可能出錯，若拆解時依據的前提有誤，推導出的結論再嚴謹也是建立在沙灘上。最後，從原理推導出可行方案，與真正把方案做出來之間，仍有巨大的執行鴻溝，需要資源、時間與耐心。&lt;/p&gt;
+&lt;p&gt;因此，比較成熟的做法是兩者並用：在日常事務中善用經驗與類比，在關鍵的、值得突破的問題上，才投入心力運用第一性原理。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;第一性原理的核心，不是某種神祕的天才能力，而是一種願意質疑「理所當然」的態度。當所有人都說「事情本來就是這樣」時，它提醒我們停下來問一句：「真的嗎？最根本的事實是什麼？」許多創新，正是從這個簡單的問題開始的。下次當你遇到看似無解的難題時，不妨試著回到原點，從最基本的事實出發，重新想一遍——答案也許就在那裡。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
       <title>量子計算技術概論：從量子位元到容錯計算</title>
       <link>https://jinchen0316.github.io/article/quantum-computing/</link>
       <pubDate>Thu, 17 Dec 2026 11:50:23 +0800</pubDate>
