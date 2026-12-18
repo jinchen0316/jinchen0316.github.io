@@ -15,6 +15,313 @@
     
     
     <item>
+      <title>核能發電技術概論：從核分裂原理到新世代反應爐</title>
+      <link>https://jinchen0316.github.io/article/nuclear-power/</link>
+      <pubDate>Fri, 18 Dec 2026 12:56:32 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/nuclear-power/</guid>
+      <description>
+        
+        
+        &lt;h2&gt;一、前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一前言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%80%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;核能發電是利用原子核分裂時釋放的能量產生熱，再經由熱力循環轉換為電能的技術。自1950年代第一批商用核電廠併網以來，核能已成為全球重要的低碳基載電源之一，約占全球發電量的一成左右。本文從物理原理、燃料循環、反應爐系統、安全設計、廢棄物管理到新世代技術，系統性地介紹核能發電的技術全貌。&lt;/p&gt;
+&lt;h2&gt;二、核分裂的物理基礎&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二核分裂的物理基礎&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%8c%e6%a0%b8%e5%88%86%e8%a3%82%e7%9a%84%e7%89%a9%e7%90%86%e5%9f%ba%e7%a4%8e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;2.1 核分裂反應&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;21-核分裂反應&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#21-%e6%a0%b8%e5%88%86%e8%a3%82%e5%8f%8d%e6%87%89&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;當鈾-235（&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msup&gt;&lt;mrow&gt;&lt;/mrow&gt;&lt;mn&gt;235&lt;/mn&gt;&lt;/msup&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;U&lt;/mi&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;{}^{235}\mathrm{U}&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8141em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord&#34;&gt;&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.8141em;&#34;&gt;&lt;span style=&#34;top:-3.063em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;235&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord mathrm&#34;&gt;U&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;）原子核吸收一個熱中子後，會形成處於激發態的鈾-236，並迅速分裂為兩個質量較輕的分裂產物，同時釋放2至3個中子及大量能量。典型反應可表示為：&lt;/p&gt;
+&lt;span class=&#34;katex-display&#34;&gt;&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msup&gt;&lt;mrow&gt;&lt;/mrow&gt;&lt;mn&gt;235&lt;/mn&gt;&lt;/msup&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;U&lt;/mi&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;mo&gt;→&lt;/mo&gt;&lt;msup&gt;&lt;mrow&gt;&lt;/mrow&gt;&lt;mn&gt;236&lt;/mn&gt;&lt;/msup&gt;&lt;msup&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;U&lt;/mi&gt;&lt;mo lspace=&#34;0em&#34; rspace=&#34;0em&#34;&gt;∗&lt;/mo&gt;&lt;/msup&gt;&lt;mo&gt;→&lt;/mo&gt;&lt;mtext&gt;分裂產物（如 &lt;/mtext&gt;&lt;msup&gt;&lt;mrow&gt;&lt;/mrow&gt;&lt;mn&gt;141&lt;/mn&gt;&lt;/msup&gt;&lt;mrow&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;B&lt;/mi&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;a&lt;/mi&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msup&gt;&lt;mrow&gt;&lt;/mrow&gt;&lt;mn&gt;92&lt;/mn&gt;&lt;/msup&gt;&lt;mrow&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;K&lt;/mi&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;r&lt;/mi&gt;&lt;/mrow&gt;&lt;mtext&gt;）&lt;/mtext&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mtext&gt;～&lt;/mtext&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mtext&gt; &lt;/mtext&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mtext&gt;約 &lt;/mtext&gt;&lt;mn&gt;200&lt;/mn&gt;&lt;mtext&gt; &lt;/mtext&gt;&lt;mrow&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;M&lt;/mi&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;e&lt;/mi&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;V&lt;/mi&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;{}^{235}\mathrm{U} + n \rightarrow {}^{236}\mathrm{U}^{*} \rightarrow \text{分裂產物（如 } {}^{141}\mathrm{Ba} + {}^{92}\mathrm{Kr} \text{）} + 2\text{～}3\,n + \text{約 } 200\ \mathrm{MeV}&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.9474em;vertical-align:-0.0833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord&#34;&gt;&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.8641em;&#34;&gt;&lt;span style=&#34;top:-3.113em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;235&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord mathrm&#34;&gt;U&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mbin&#34;&gt;+&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.4306em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34;&gt;n&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;→&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8641em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord&#34;&gt;&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.8641em;&#34;&gt;&lt;span style=&#34;top:-3.113em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;236&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathrm&#34;&gt;U&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.7387em;&#34;&gt;&lt;span style=&#34;top:-3.113em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;∗&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;→&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.9474em;vertical-align:-0.0833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;分裂產物（如&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt; &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord&#34;&gt;&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.8641em;&#34;&gt;&lt;span style=&#34;top:-3.113em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;141&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathrm&#34;&gt;Ba&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mbin&#34;&gt;+&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.9474em;vertical-align:-0.0833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord&#34;&gt;&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.8641em;&#34;&gt;&lt;span style=&#34;top:-3.113em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;92&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathrm&#34;&gt;Kr&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;）&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mbin&#34;&gt;+&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.7667em;vertical-align:-0.0833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;2&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;～&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;3&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.1667em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34;&gt;n&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mbin&#34;&gt;+&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;約&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt; &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;200&lt;/span&gt;&lt;span class=&#34;mspace&#34;&gt; &lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathrm&#34; style=&#34;margin-right:0.0139em;&#34;&gt;MeV&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;p&gt;這約200 MeV的能量來自反應前後的質量虧損（&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;E&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;m&lt;/mi&gt;&lt;msup&gt;&lt;mi&gt;c&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;E = mc^2&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.0576em;&#34;&gt;E&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8141em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34;&gt;m&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathnormal&#34;&gt;c&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.8141em;&#34;&gt;&lt;span style=&#34;top:-3.063em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;2&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;），其中約八成以分裂碎片動能形式出現，並在燃料內轉化為熱能。相較之下，燃燒一個碳原子僅釋放約4 eV，兩者相差約五千萬倍，這也是核燃料能量密度極高的根本原因：1公克鈾-235完全分裂所釋放的熱能，約相當於燃燒近3公噸煤。&lt;/p&gt;
+&lt;h3&gt;2.2 連鎖反應與臨界&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;22-連鎖反應與臨界&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#22-%e9%80%a3%e9%8e%96%e5%8f%8d%e6%87%89%e8%88%87%e8%87%a8%e7%95%8c&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;分裂釋放的中子若能再引發其他原子核分裂，便形成連鎖反應。反應爐物理以「有效增殖因數」&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mtext&gt;eff&lt;/mtext&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;k_{\text{eff}}&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8444em;vertical-align:-0.15em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.0315em;&#34;&gt;k&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t vlist-t2&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.3361em;&#34;&gt;&lt;span style=&#34;top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord text mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;eff&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-s&#34;&gt;​&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.15em;&#34;&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 描述此過程：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mtext&gt;eff&lt;/mtext&gt;&lt;/msub&gt;&lt;mo&gt;&amp;lt;&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;k_{\text{eff}} &amp;lt; 1&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8444em;vertical-align:-0.15em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.0315em;&#34;&gt;k&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t vlist-t2&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.3361em;&#34;&gt;&lt;span style=&#34;top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord text mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;eff&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-s&#34;&gt;​&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.15em;&#34;&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6444em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;：次臨界，中子數逐代減少，反應終止。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mtext&gt;eff&lt;/mtext&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;k_{\text{eff}} = 1&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8444em;vertical-align:-0.15em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.0315em;&#34;&gt;k&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t vlist-t2&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.3361em;&#34;&gt;&lt;span style=&#34;top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord text mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;eff&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-s&#34;&gt;​&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.15em;&#34;&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6444em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;：臨界，中子數維持穩定，功率恆定，即反應爐正常運轉狀態。&lt;/li&gt;
+&lt;li&gt;&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mtext&gt;eff&lt;/mtext&gt;&lt;/msub&gt;&lt;mo&gt;&amp;gt;&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;k_{\text{eff}} &amp;gt; 1&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8444em;vertical-align:-0.15em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.0315em;&#34;&gt;k&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t vlist-t2&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.3361em;&#34;&gt;&lt;span style=&#34;top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord text mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;eff&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-s&#34;&gt;​&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.15em;&#34;&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6444em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;：超臨界，中子數逐代增加，功率上升。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;反應爐之所以能被穩定控制，關鍵在於「緩發中子」。對鈾-235而言，約0.65%的中子並非在分裂瞬間釋出，而是由分裂產物衰變後延遲數秒至數十秒才釋放。只要反應爐在設計上保持於「緩發臨界」而非「瞬發臨界」範圍內，功率變化的時間常數便足夠讓控制系統從容應對。&lt;/p&gt;
+&lt;h3&gt;2.3 中子緩和&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;23-中子緩和&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#23-%e4%b8%ad%e5%ad%90%e7%b7%a9%e5%92%8c&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;分裂產生的快中子能量約為2 MeV，而鈾-235對低能量（約0.025 eV）熱中子的分裂截面大上數百倍。因此多數商用反應爐使用「緩和劑」（如輕水、重水或石墨），透過彈性碰撞將中子減速為熱中子，以提高分裂效率，此類反應爐稱為熱中子反應爐。&lt;/p&gt;
+&lt;h2&gt;三、核燃料與燃料循環&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三核燃料與燃料循環&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%89%e6%a0%b8%e7%87%83%e6%96%99%e8%88%87%e7%87%83%e6%96%99%e5%be%aa%e7%92%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;3.1 前端燃料循環&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;31-前端燃料循環&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#31-%e5%89%8d%e7%ab%af%e7%87%83%e6%96%99%e5%be%aa%e7%92%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;天然鈾中鈾-235僅占約0.72%，其餘幾乎為不易被熱中子分裂的鈾-238。輕水式反應爐所用燃料需經以下流程製備：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;採礦與選冶：將鈾礦加工為黃餅（U₃O₈）。&lt;/li&gt;
+&lt;li&gt;轉化：將黃餅轉化為氣態六氟化鈾（UF₆）。&lt;/li&gt;
+&lt;li&gt;濃縮：以氣體離心法將鈾-235豐度提高至約3%～5%（低濃縮鈾）。&lt;/li&gt;
+&lt;li&gt;燃料製造：轉化為二氧化鈾（UO₂）粉末，壓製燒結成陶瓷燃料丸，裝入鋯合金護套製成燃料棒，再組合成燃料束（燃料組件）。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;3.2 燃耗與後端循環&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;32-燃耗與後端循環&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#32-%e7%87%83%e8%80%97%e8%88%87%e5%be%8c%e7%ab%af%e5%be%aa%e7%92%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;燃料在爐內運轉約3至6年，其燃耗程度以GWd/tU（每公噸鈾產生的十億瓦日熱能）表示，現代輕水式反應爐的卸出燃耗約為45～60 GWd/tU。用過核燃料中仍含約95%的鈾與約1%的鈽，其處理策略分為兩種：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;開放式循環（直接處置）：用過燃料經冷卻、中期貯存後直接進行最終處置，例如美國、芬蘭、瑞典採行此策略。&lt;/li&gt;
+&lt;li&gt;封閉式循環（再處理）：以PUREX等化學流程分離鈾與鈽，製成混合氧化物（MOX）燃料再利用，可減少高放射性廢棄物體積，例如法國採行此策略。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;四、反應爐系統的基本構成&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四反應爐系統的基本構成&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%9b%9b%e5%8f%8d%e6%87%89%e7%88%90%e7%b3%bb%e7%b5%b1%e7%9a%84%e5%9f%ba%e6%9c%ac%e6%a7%8b%e6%88%90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;無論何種爐型，核反應爐大致由以下核心元件構成：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;燃料：提供可分裂物質，通常為UO₂陶瓷燃料丸。&lt;/li&gt;
+&lt;li&gt;緩和劑：將快中子減速為熱中子（快中子反應爐則不需要）。&lt;/li&gt;
+&lt;li&gt;冷卻劑：將爐心熱量帶出，可為輕水、重水、二氧化碳、氦氣、液態鈉或熔鹽等。&lt;/li&gt;
+&lt;li&gt;控制棒：以碳化硼（B₄C）或銀-銦-鎘合金等強中子吸收材料製成，用以調節功率及緊急停機。&lt;/li&gt;
+&lt;li&gt;反應爐壓力槽：容納爐心與高溫高壓冷卻劑的厚壁鋼製容器。&lt;/li&gt;
+&lt;li&gt;圍阻體：以鋼筋混凝土及鋼襯構成的最後一道實體屏障，防止放射性物質外釋。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;五、主要商用反應爐類型&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五主要商用反應爐類型&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%94%e4%b8%bb%e8%a6%81%e5%95%86%e7%94%a8%e5%8f%8d%e6%87%89%e7%88%90%e9%a1%9e%e5%9e%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;5.1 壓水式反應爐（PWR）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;51-壓水式反應爐pwr&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#51-%e5%a3%93%e6%b0%b4%e5%bc%8f%e5%8f%8d%e6%87%89%e7%88%90pwr&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;壓水式反應爐為全球最普遍的爐型。一次側冷卻水維持在約15.5 MPa的高壓下，使其在約320°C時仍不沸騰；高溫水流經蒸汽產生器，將熱量傳給二次側水並產生蒸汽推動汽輪機。由於一、二次側迴路隔離，帶有放射性的冷卻水不會進入汽機廠房。功率調節除控制棒外，亦利用溶於冷卻水中的硼酸（化學補償）進行長期反應度控制。&lt;/p&gt;
+&lt;h3&gt;5.2 沸水式反應爐（BWR）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;52-沸水式反應爐bwr&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#52-%e6%b2%b8%e6%b0%b4%e5%bc%8f%e5%8f%8d%e6%87%89%e7%88%90bwr&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;沸水式反應爐的冷卻水在約7 MPa、約285°C下直接於爐心內沸騰，產生的蒸汽經汽水分離後直接送往汽輪機，屬直接循環。其系統較簡單、無需蒸汽產生器，但汽機側會有輕微放射性，需納入輻射防護設計。功率除以控制棒調節外，亦可透過調整再循環流量改變爐心空泡比例來控制。&lt;/p&gt;
+&lt;h3&gt;5.3 其他爐型&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;53-其他爐型&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#53-%e5%85%b6%e4%bb%96%e7%88%90%e5%9e%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;表一　主要反應爐類型技術特徵比較&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;爐型&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;緩和劑&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;冷卻劑&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;燃料&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;主要特點&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;壓水式（PWR）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;輕水&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;加壓輕水&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;低濃縮UO₂&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;雙迴路、全球最普及&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;沸水式（BWR）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;輕水&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;沸騰輕水&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;低濃縮UO₂&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;直接循環、系統較簡化&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;加壓重水式（PHWR/CANDU）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;重水&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;加壓重水&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;天然鈾UO₂&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;可使用天然鈾、不停機換料&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;先進氣冷式（AGR）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;石墨&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;二氧化碳&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;低濃縮UO₂&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;出口溫度高、熱效率較佳&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;石墨水冷式（RBMK）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;石墨&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;沸騰輕水&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;低濃縮UO₂&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;早期設計具正空泡係數，車諾比事故爐型&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;鈉冷快中子式（SFR）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;無&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;液態鈉&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;MOX或金屬燃料&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;可增殖燃料、提高鈾資源利用率&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;一般輕水式反應爐因蒸汽參數受限，熱效率約為33%～37%，低於現代超超臨界燃煤或複循環燃氣機組，這也是高溫氣冷爐等新設計致力改善的方向。&lt;/p&gt;
+&lt;h2&gt;六、反應度控制與爐心物理&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;六反應度控制與爐心物理&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%85%ad%e5%8f%8d%e6%87%89%e5%ba%a6%e6%8e%a7%e5%88%b6%e8%88%87%e7%88%90%e5%bf%83%e7%89%a9%e7%90%86&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;反應爐的固有安全性很大程度取決於各種反應度回饋係數。良好的設計應使功率上升時自然產生負回饋，抑制功率進一步增加：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;燃料溫度係數（都卜勒效應）：燃料溫度升高時，鈾-238的共振吸收峰變寬，吸收更多中子，產生即時的負回饋。&lt;/li&gt;
+&lt;li&gt;緩和劑溫度係數：輕水溫度升高時密度下降，緩和能力減弱，在輕水式反應爐中通常為負值。&lt;/li&gt;
+&lt;li&gt;空泡係數：冷卻劑中蒸汽泡比例增加時的反應度變化。輕水式反應爐為負值；早期RBMK因石墨緩和設計而呈正值，是車諾比事故的重要成因。&lt;/li&gt;
+&lt;li&gt;氙-135毒化：氙-135具極大的熱中子吸收截面，停機或降載後其濃度會先上升再衰減，影響再起動與功率操作，需在運轉策略中加以考量。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;七、核能安全設計&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;七核能安全設計&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%83%e6%a0%b8%e8%83%bd%e5%ae%89%e5%85%a8%e8%a8%ad%e8%a8%88&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;7.1 縱深防禦&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;71-縱深防禦&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#71-%e7%b8%b1%e6%b7%b1%e9%98%b2%e7%a6%a6&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;核能安全以「縱深防禦」為核心理念，透過多層次、相互獨立的防護措施，確保任何單一失效都不會導致嚴重後果。國際原子能總署（IAEA）將其分為五個層次：預防異常運轉、控制異常運轉並偵測故障、以安全系統控制設計基準事故、控制嚴重事故（含減緩爐心損壞後果）、以及減緩大量放射性物質外釋的場外輻射後果（緊急應變）。&lt;/p&gt;
+&lt;h3&gt;7.2 多重實體屏障&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;72-多重實體屏障&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#72-%e5%a4%9a%e9%87%8d%e5%af%a6%e9%ab%94%e5%b1%8f%e9%9a%9c&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;放射性物質與外界之間設有多道實體屏障：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;燃料丸本身的陶瓷基質，可保留大部分分裂產物。&lt;/li&gt;
+&lt;li&gt;鋯合金燃料護套。&lt;/li&gt;
+&lt;li&gt;反應爐冷卻水壓力邊界（壓力槽與一次側管路）。&lt;/li&gt;
+&lt;li&gt;圍阻體。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;7.3 衰變熱移除&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;73-衰變熱移除&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#73-%e8%a1%b0%e8%ae%8a%e7%86%b1%e7%a7%bb%e9%99%a4&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;反應爐停機後，分裂產物的放射性衰變仍會持續產生熱量，停機瞬間約為原運轉功率的6%～7%，數小時後仍約有1%。若無法持續移除衰變熱，燃料將過熱甚至熔毀，這正是2011年福島第一核電廠事故的核心問題：地震後反應爐雖已成功停機，但海嘯導致廠內交、直流電源全部喪失，冷卻功能失效。因此，緊急爐心冷卻系統（ECCS）、多樣化備用電源及被動式冷卻設計，皆是現代核電廠安全設計的重點。&lt;/p&gt;
+&lt;h3&gt;7.4 重大事故的教訓&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;74-重大事故的教訓&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#74-%e9%87%8d%e5%a4%a7%e4%ba%8b%e6%95%85%e7%9a%84%e6%95%99%e8%a8%93&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;三哩島事故（1979）：設備故障加上人員誤判，導致部分爐心熔毀，但圍阻體有效阻止大量外釋；促成人因工程、控制室設計與操作員訓練的全面改革。&lt;/li&gt;
+&lt;li&gt;車諾比事故（1986）：RBMK爐型的正空泡係數與控制棒設計缺陷，加上違規測試操作，導致功率暴衝與爐心爆炸；凸顯固有安全設計與安全文化的重要性。&lt;/li&gt;
+&lt;li&gt;福島第一核電廠事故（2011）：超出設計基準的海嘯造成長時間全黑；促使各國強化外部災害評估、多重備援電源、移動式應變設備與氫氣控制措施。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;八、放射性廢棄物管理&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;八放射性廢棄物管理&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%85%ab%e6%94%be%e5%b0%84%e6%80%a7%e5%bb%a2%e6%a3%84%e7%89%a9%e7%ae%a1%e7%90%86&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;核能發電產生的放射性廢棄物依活度與半衰期可分為低放射性、中放射性與高放射性廢棄物。其中高放射性廢棄物（主要為用過核燃料或再處理後的玻璃固化體）體積雖小，但需數萬年以上的隔離。目前的管理方式包括：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;用過燃料池貯存：卸出燃料先於水池中冷卻數年，讓短半衰期核種衰變並降低衰變熱。&lt;/li&gt;
+&lt;li&gt;乾式貯存：以金屬或混凝土護箱進行中期貯存，靠自然對流散熱，被動安全性高。&lt;/li&gt;
+&lt;li&gt;深層地質處置：將廢棄物封裝於多重工程障壁中，埋置於地下數百公尺的穩定岩層。芬蘭Onkalo處置場是全球進度最領先的高放射性廢棄物最終處置設施。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;九、新世代核能技術&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;九新世代核能技術&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b9%9d%e6%96%b0%e4%b8%96%e4%bb%a3%e6%a0%b8%e8%83%bd%e6%8a%80%e8%a1%93&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;9.1 第三代＋反應爐&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;91-第三代反應爐&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#91-%e7%ac%ac%e4%b8%89%e4%bb%a3%e5%8f%8d%e6%87%89%e7%88%90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;第三代＋反應爐如AP1000與EPR，在既有輕水式技術基礎上強化安全性。例如AP1000採用被動式安全系統，事故時可依靠重力、自然循環與壓縮氣體等物理機制，在無交流電源與操作員介入的情況下維持冷卻約72小時；部分設計並增設爐心捕集器，以承接熔融爐心。&lt;/p&gt;
+&lt;h3&gt;9.2 小型模組化反應爐（SMR）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;92-小型模組化反應爐smr&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#92-%e5%b0%8f%e5%9e%8b%e6%a8%a1%e7%b5%84%e5%8c%96%e5%8f%8d%e6%87%89%e7%88%90smr&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;小型模組化反應爐的單機電功率通常在300 MWe以下，主要元件於工廠模組化製造後運至現場組裝，目標在於降低建廠資本與工期風險。其較小的爐心功率與較大的表面積/體積比，有利於被動移除衰變熱，並可應用於偏遠地區供電、工業製程供熱、海水淡化及產氫等多元用途。&lt;/p&gt;
+&lt;h3&gt;9.3 第四代反應爐&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;93-第四代反應爐&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#93-%e7%ac%ac%e5%9b%9b%e4%bb%a3%e5%8f%8d%e6%87%89%e7%88%90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;第四代國際論壇（GIF）選定六種具發展潛力的系統，著眼於永續性、經濟性、安全可靠性及防擴散：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;鈉冷快中子反應爐（SFR）&lt;/li&gt;
+&lt;li&gt;鉛冷快中子反應爐（LFR）&lt;/li&gt;
+&lt;li&gt;熔鹽反應爐（MSR）&lt;/li&gt;
+&lt;li&gt;超高溫氣冷反應爐（VHTR）&lt;/li&gt;
+&lt;li&gt;氣冷快中子反應爐（GFR）&lt;/li&gt;
+&lt;li&gt;超臨界水冷反應爐（SCWR）&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;這些設計普遍具有更高的出口溫度（可達500～950°C）、更高的熱效率，以及燃料增殖或嬗變長半衰期核種的能力，有望從根本上改善鈾資源利用率與高放射性廢棄物問題。&lt;/p&gt;
+&lt;h3&gt;9.4 核融合展望&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;94-核融合展望&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#94-%e6%a0%b8%e8%9e%8d%e5%90%88%e5%b1%95%e6%9c%9b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;核融合是將氫的同位素（氘、氚）融合為氦並釋放能量的過程，具有燃料來源豐富、不產生長半衰期高放射性廢棄物等優點。國際熱核融合實驗反應爐（ITER）等計畫正推進磁約束融合研究，但要達成具經濟性的商業發電，仍需克服電漿維持、材料耐中子輻照及氚增殖等重大技術挑戰。&lt;/p&gt;
+&lt;h2&gt;十、經濟性與環境面向&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;十經濟性與環境面向&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%8d%81%e7%b6%93%e6%bf%9f%e6%80%a7%e8%88%87%e7%92%b0%e5%a2%83%e9%9d%a2%e5%90%91&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;核能發電的特性可從以下面向評估：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;低碳排放：依IPCC評估，核能全生命週期碳排放中位數約為每度電12公克二氧化碳當量，與風力相當，遠低於化石燃料。&lt;/li&gt;
+&lt;li&gt;高容量因數：成熟核電機組的容量因數常達90%以上，可提供穩定的基載電力。&lt;/li&gt;
+&lt;li&gt;高能量密度與小土地需求：單位發電量所需的土地面積遠小於多數再生能源。&lt;/li&gt;
+&lt;li&gt;高資本成本：建廠成本高、工期長，發電成本對融資利率與建廠時程十分敏感，近年部分歐美新建計畫出現嚴重延宕與超支。&lt;/li&gt;
+&lt;li&gt;社會接受度：核安疑慮、廢棄物最終處置選址及防擴散議題，仍是核能發展的重要課題。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;十一、結論&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;十一結論&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%8d%81%e4%b8%80%e7%b5%90%e8%ab%96&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;核能發電建立在核分裂的物理原理之上，經過七十餘年的工程發展，已形成成熟的燃料循環、反應爐設計與安全管理體系。歷次重大事故促使業界在固有安全、被動安全與嚴重事故管理上持續精進；而小型模組化反應爐與第四代反應爐等新技術，則試圖解決經濟性、資源利用與廢棄物等長期挑戰。在全球追求淨零排放的背景下，核能作為穩定低碳電源的角色仍受到重視，但其未來發展仍取決於技術、經濟、法規與社會共識之間的平衡。&lt;/p&gt;
+&lt;h2&gt;參考資料&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;參考資料&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%8f%83%e8%80%83%e8%b3%87%e6%96%99&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;International Atomic Energy Agency (IAEA), Safety of Nuclear Power Plants: Design, Specific Safety Requirements No. SSR-2/1.&lt;/li&gt;
+&lt;li&gt;IAEA, Defence in Depth in Nuclear Safety, INSAG-10.&lt;/li&gt;
+&lt;li&gt;IPCC, Climate Change 2014: Mitigation of Climate Change, Annex III.&lt;/li&gt;
+&lt;li&gt;Generation IV International Forum (GIF), Technology Roadmap.&lt;/li&gt;
+&lt;li&gt;Lamarsh, J. R. &amp;amp; Baratta, A. J., Introduction to Nuclear Engineering.&lt;/li&gt;
+&lt;/ul&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>先放開，再收攏：談討論中的發散與收斂</title>
+      <link>https://jinchen0316.github.io/article/divergent-and-convergent-thinking/</link>
+      <pubDate>Fri, 18 Dec 2026 12:55:32 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/divergent-and-convergent-thinking/</guid>
+      <description>
+        
+        
+        &lt;p&gt;許多會議開了兩個小時，結束時卻沒有人說得出結論；也有些會議十分鐘就拍板定案，事後才發現遺漏了關鍵選項。這兩種常見的失敗，其實源自同一個問題：參與者沒有意識到，一場好的討論需要經歷兩種截然不同的思考模式——「發散」與「收斂」，並且要在對的時間切換。&lt;/p&gt;
+&lt;p&gt;發散，是盡可能打開可能性，讓想法的數量與多樣性最大化；收斂，是在眾多可能性之中篩選、整合、做出決定。兩者並不衝突，而是一呼一吸的節奏。本文將說明這兩個階段各自的原則與方法，以及如何在兩者之間順利轉換。&lt;/p&gt;
+&lt;h2&gt;一、為什麼要把發散與收斂分開&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一為什麼要把發散與收斂分開&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%80%e7%82%ba%e4%bb%80%e9%ba%bc%e8%a6%81%e6%8a%8a%e7%99%bc%e6%95%a3%e8%88%87%e6%94%b6%e6%96%82%e5%88%86%e9%96%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;人的大腦很難同時「產生想法」又「評判想法」。當一個人剛說出點子，旁人立刻指出缺點，發言者就會開始自我審查，其他人也會變得保守。結果是，討論停留在最安全、最平庸的選項上。&lt;/p&gt;
+&lt;p&gt;反過來說，如果只發散不收斂，討論就會變成無止境的腦力激盪，牆上貼滿便利貼，卻沒有任何行動。因此，把兩個階段明確切開，讓所有人知道「現在是在找點子」或「現在是在做選擇」，是提升討論品質最簡單、也最有效的做法。&lt;/p&gt;
+&lt;h2&gt;二、發散：讓想法盡情流動&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二發散讓想法盡情流動&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%8c%e7%99%bc%e6%95%a3%e8%ae%93%e6%83%b3%e6%b3%95%e7%9b%a1%e6%83%85%e6%b5%81%e5%8b%95&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;發散的四個原則&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;發散的四個原則&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%99%bc%e6%95%a3%e7%9a%84%e5%9b%9b%e5%80%8b%e5%8e%9f%e5%89%87&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;延遲判斷：在發散階段，禁止批評，也暫緩稱讚。任何評價都會讓人開始揣測「什麼才是正確答案」。&lt;/li&gt;
+&lt;li&gt;以量取質：先追求數量。研究與實務經驗都顯示，好點子往往出現在第二十個、第三十個想法之後。&lt;/li&gt;
+&lt;li&gt;歡迎異想：看似荒謬的點子常能打破框架，即使本身不可行，也可能啟發出可行的變體。&lt;/li&gt;
+&lt;li&gt;接力延伸：鼓勵在別人的想法上加以組合、改良，「是的，而且……」比「不，但是……」更能推動思考。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;常用的發散技巧&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;常用的發散技巧&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%b8%b8%e7%94%a8%e7%9a%84%e7%99%bc%e6%95%a3%e6%8a%80%e5%b7%a7&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;腦力激盪：最經典的方式，適合氣氛開放、成員熟悉彼此的團隊。&lt;/li&gt;
+&lt;li&gt;默寫式腦力激盪（Brainwriting）：每人先安靜寫下想法再分享，可避免少數人主導發言，也讓內向的成員有充分表達的空間。&lt;/li&gt;
+&lt;li&gt;「我們可以如何……？」提問：把問題轉化為開放式問句，例如「我們可以如何讓新進員工更快上手？」，比直接問「該怎麼辦」更能引發多元回答。&lt;/li&gt;
+&lt;li&gt;換位思考：從使用者、競爭對手、新手或外行人的角度重新看問題。&lt;/li&gt;
+&lt;li&gt;反向思考：先問「怎樣做會讓情況變得最糟？」，再把答案反轉，往往能找到意想不到的切入點。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;三、收斂：從多到少，從模糊到清楚&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三收斂從多到少從模糊到清楚&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%89%e6%94%b6%e6%96%82%e5%be%9e%e5%a4%9a%e5%88%b0%e5%b0%91%e5%be%9e%e6%a8%a1%e7%b3%8a%e5%88%b0%e6%b8%85%e6%a5%9a&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;收斂的四個原則&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;收斂的四個原則&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%94%b6%e6%96%82%e7%9a%84%e5%9b%9b%e5%80%8b%e5%8e%9f%e5%89%87&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;先釐清再判斷：在評價之前，確認大家對每個想法的理解一致，避免因誤解而淘汰好點子。&lt;/li&gt;
+&lt;li&gt;標準先於選擇：先共同訂出評估標準（例如成本、影響力、可行性、時程），再依標準比較，減少「憑感覺」或「看誰聲音大」的決策。&lt;/li&gt;
+&lt;li&gt;保留好想法的精華：被淘汰的方案中，常有值得保留的元素，可以整合進最終方案。&lt;/li&gt;
+&lt;li&gt;明確收尾：收斂的終點是決定與行動，必須說清楚「決定了什麼、誰負責、何時完成」。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;常用的收斂技巧&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;常用的收斂技巧&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%b8%b8%e7%94%a8%e7%9a%84%e6%94%b6%e6%96%82%e6%8a%80%e5%b7%a7&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;親和圖分類：把相似的想法歸成群組並命名，讓大量資訊變得有結構。&lt;/li&gt;
+&lt;li&gt;點數投票：每人分配固定票數，投給最看好的選項，快速看出團隊的共同傾向。&lt;/li&gt;
+&lt;li&gt;影響力／難易度矩陣：把選項放在「影響大小」與「執行難易」兩個軸上，優先處理影響大且容易做到的項目。&lt;/li&gt;
+&lt;li&gt;條件式篩選：先用「必要條件」刪除不合格的選項，再用「加分條件」排序剩下的方案。&lt;/li&gt;
+&lt;li&gt;試行與驗證：當選項難分高下時，不必強求一次定案，可以選出兩、三個方案小規模試做，以結果決定。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;四、掌握轉換的時機&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四掌握轉換的時機&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%9b%9b%e6%8e%8c%e6%8f%a1%e8%bd%89%e6%8f%9b%e7%9a%84%e6%99%82%e6%a9%9f&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;發散與收斂的切換，是討論中最需要技巧的時刻。太早收斂，會錯失更好的選項；太晚收斂，則會讓參與者疲憊、失焦。以下幾個訊號可以作為參考：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;新提出的想法開始與先前的重複，代表發散已接近飽和。&lt;/li&gt;
+&lt;li&gt;參與者的發言速度明顯放緩，或開始自發性地比較選項。&lt;/li&gt;
+&lt;li&gt;預定的時間已到，此時應先收斂出階段性結果，而不是無限延長。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;轉換時，主持人應明確宣告：「接下來我們不再新增想法，開始進行篩選。」這句話看似簡單，卻能讓所有人同步調整思考模式。此外，一場討論不一定只有一次發散與收斂，複雜的議題常需要多輪循環：先發散找出問題的各種面向，收斂出核心問題；再針對核心問題發散解法，最後收斂成行動方案。&lt;/p&gt;
+&lt;h2&gt;五、主持人的角色&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五主持人的角色&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%94%e4%b8%bb%e6%8c%81%e4%ba%ba%e7%9a%84%e8%a7%92%e8%89%b2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在發散階段，主持人要像園丁，營造安全的環境，保護剛冒芽的想法，並適時邀請沉默的人發言。在收斂階段，主持人則要像編輯，協助整理、提醒大家回到標準，並在必要時推動做出決定。好的主持人不急著提出自己的答案，而是專注於讓過程順暢。&lt;/p&gt;
+&lt;h2&gt;六、常見的陷阱&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;六常見的陷阱&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%85%ad%e5%b8%b8%e8%a6%8b%e7%9a%84%e9%99%b7%e9%98%b1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;邊想邊批：發散與收斂混在一起，導致點子還沒說完就被否決。&lt;/li&gt;
+&lt;li&gt;權威定調：主管或資深者太早表態，其他人便不再提出不同意見。&lt;/li&gt;
+&lt;li&gt;假性共識：沒有人反對不等於所有人同意，收斂時應確認每個人的真實想法。&lt;/li&gt;
+&lt;li&gt;只有結論沒有行動：會議結束時缺乏明確的負責人與期限，討論成果便會逐漸消失。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;發散給我們廣度，收斂給我們方向。一場有效的討論，不是讓最會說話的人勝出，而是讓團隊先看見所有的可能，再共同選擇最好的一條路。下次開會時，不妨在開場就說明：「我們先花二十分鐘發散，再用二十分鐘收斂。」這個小小的約定，可能就是討論品質大幅提升的開始。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>從治理者到協作者：打造共生共榮的政府生態系</title>
+      <link>https://jinchen0316.github.io/article/government-ecosystem/</link>
+      <pubDate>Fri, 18 Dec 2026 12:54:32 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/government-ecosystem/</guid>
+      <description>
+        
+        
+        &lt;h2&gt;前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;前言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在數位轉型、人口結構變遷、氣候危機與地緣政治等多重挑戰交織的時代，政府單靠自身的力量已難以回應社會日益複雜且多元的需求。過去以「由上而下」為主的治理模式，正逐步轉向一種更具開放性與互動性的架構——「政府生態系」（Government Ecosystem）。在這個架構中，政府不再只是政策的制定者與服務的唯一提供者，而是扮演平台、催化者與協調者的角色，與企業、學界、公民社會及民眾共同創造公共價值。&lt;/p&gt;
+&lt;h2&gt;一、什麼是政府生態系&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一什麼是政府生態系&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%80%e4%bb%80%e9%ba%bc%e6%98%af%e6%94%bf%e5%ba%9c%e7%94%9f%e6%85%8b%e7%b3%bb&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;「生態系」一詞原本來自生物學，描述的是生物與環境之間相互依存、彼此影響的動態系統。將這個概念引入公共治理，意味著政府應將自身視為一個更大網絡中的節點，而非孤立運作的權力中心。政府生態系強調跨部門、跨層級、跨領域的連結，讓資源、資料、知識與人才能在系統內順暢流動，進而形成自我調節與持續演化的能力。&lt;/p&gt;
+&lt;p&gt;簡言之，政府生態系的核心精神在於：政府提供基礎設施、制度規則與信任機制，讓多元參與者能在其上共同解決公共問題、發展創新服務。&lt;/p&gt;
+&lt;h2&gt;二、政府生態系中的關鍵角色&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二政府生態系中的關鍵角色&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%8c%e6%94%bf%e5%ba%9c%e7%94%9f%e6%85%8b%e7%b3%bb%e4%b8%ad%e7%9a%84%e9%97%9c%e9%8d%b5%e8%a7%92%e8%89%b2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;一個健全的政府生態系，通常由以下幾類角色共同構成：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;中央與地方政府：負責制定政策方向、建立法規框架、提供公共基礎設施，並在跨機關之間扮演整合者。&lt;/li&gt;
+&lt;li&gt;企業與新創團隊：運用技術與商業模式，將公共資料與政策資源轉化為創新產品與服務。&lt;/li&gt;
+&lt;li&gt;學術與研究機構：提供研究證據、培育人才，並協助政策評估與前瞻規劃。&lt;/li&gt;
+&lt;li&gt;公民社會與非營利組織：代表多元群體發聲，填補政府與市場之間的服務缺口，並監督公權力運作。&lt;/li&gt;
+&lt;li&gt;一般民眾：不僅是服務的使用者，更是意見的提供者與共同設計者，透過參與式預算、公共諮詢等管道直接影響政策。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;三、驅動政府生態系的四大支柱&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三驅動政府生態系的四大支柱&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%89%e9%a9%85%e5%8b%95%e6%94%bf%e5%ba%9c%e7%94%9f%e6%85%8b%e7%b3%bb%e7%9a%84%e5%9b%9b%e5%a4%a7%e6%94%af%e6%9f%b1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;1. 開放資料與資料治理&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;1-開放資料與資料治理&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#1-%e9%96%8b%e6%94%be%e8%b3%87%e6%96%99%e8%88%87%e8%b3%87%e6%96%99%e6%b2%bb%e7%90%86&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;資料是政府生態系的養分。政府持有大量涵蓋交通、環境、醫療、經濟等領域的資料，若能在保障隱私與資安的前提下以標準化、機器可讀的形式開放，便能大幅降低外部參與者的創新門檻。同時，建立清楚的資料治理機制——包括資料品質、授權規範與個資保護——才能讓資料流通既有效率又值得信賴。&lt;/p&gt;
+&lt;h3&gt;2. 數位公共基礎建設&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;2-數位公共基礎建設&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#2-%e6%95%b8%e4%bd%8d%e5%85%ac%e5%85%b1%e5%9f%ba%e7%a4%8e%e5%bb%ba%e8%a8%ad&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;數位身分認證、電子支付、資料交換平台與共用雲端服務等數位公共基礎建設（Digital Public Infrastructure），就像生態系中的土壤與水源，讓各種服務得以快速建構與串接。透過共通的介面標準（API），政府機關之間以及公私部門之間能減少重複開發，提供民眾「一站式」、「免書證」的便捷體驗。&lt;/p&gt;
+&lt;h3&gt;3. 彈性且前瞻的法規環境&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;3-彈性且前瞻的法規環境&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#3-%e5%bd%88%e6%80%a7%e4%b8%94%e5%89%8d%e7%9e%bb%e7%9a%84%e6%b3%95%e8%a6%8f%e7%92%b0%e5%a2%83&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;創新往往走在法規之前。政府可透過監理沙盒、法規調適平台與定期的法規盤點，在風險可控的範圍內讓新技術與新模式先行試驗，再依據實證結果調整制度。這種「邊做邊學」的治理思維，是生態系保持活力的關鍵。&lt;/p&gt;
+&lt;h3&gt;4. 信任與公共參與&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;4-信任與公共參與&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#4-%e4%bf%a1%e4%bb%bb%e8%88%87%e5%85%ac%e5%85%b1%e5%8f%83%e8%88%87&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;任何生態系的運作都建立在信任之上。政府需要以透明的決策程序、可問責的資料使用方式，以及暢通的參與管道，贏得民眾與合作夥伴的信任。當民眾相信自己的聲音能被聽見、資料能被妥善保護，他們才會願意投入協作，生態系也才能良性循環。&lt;/p&gt;
+&lt;h2&gt;四、政府生態系面臨的挑戰&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四政府生態系面臨的挑戰&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%9b%9b%e6%94%bf%e5%ba%9c%e7%94%9f%e6%85%8b%e7%b3%bb%e9%9d%a2%e8%87%a8%e7%9a%84%e6%8c%91%e6%88%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;儘管願景美好，建構政府生態系仍有不少現實難題：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;組織本位主義：機關之間習於各自為政，資料與預算難以共享，導致「數位孤島」。&lt;/li&gt;
+&lt;li&gt;數位落差：高齡者、偏鄉居民或弱勢族群可能因設備、技能不足而被排除在數位服務之外。&lt;/li&gt;
+&lt;li&gt;資安與隱私風險：系統串接越緊密，一旦遭受攻擊，影響範圍也越大。&lt;/li&gt;
+&lt;li&gt;公私協力的權責界線：當企業參與公共服務，如何確保公共利益優先、避免利益衝突與過度依賴單一廠商，是必須審慎處理的課題。&lt;/li&gt;
+&lt;li&gt;人才與文化轉型：公部門需要具備數位、資料與設計思維的人才，更需要願意嘗試、容許失敗的組織文化。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;五、邁向永續的政府生態系：未來展望&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五邁向永續的政府生態系未來展望&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%94%e9%82%81%e5%90%91%e6%b0%b8%e7%ba%8c%e7%9a%84%e6%94%bf%e5%ba%9c%e7%94%9f%e6%85%8b%e7%b3%bb%e6%9c%aa%e4%be%86%e5%b1%95%e6%9c%9b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;面對上述挑戰，政府可以從以下方向著手：首先，以「民眾需求」為核心重新設計服務流程，打破機關界線，依生命歷程（如出生、就學、就業、退休）整合服務；其次，建立跨機關的資料共享與協作機制，並以明確的治理規範作為保障；再者，持續投資數位包容，確保科技進步的成果能惠及每一位國民；最後，善用人工智慧等新興科技提升治理效能，同時建立相應的倫理原則與風險管理框架。&lt;/p&gt;
+&lt;p&gt;此外，政府生態系也不應侷限於國內。在全球化的時代，跨國的資料流通、標準互通與經驗交流，將使各國政府得以相互學習，共同因應氣候變遷、公共衛生等跨境議題。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;政府生態系代表的是一種治理典範的轉移：從「政府為民眾做事」，轉變為「政府與民眾一起做事」。在這個生態系中，政府的價值不再取決於掌握多少資源，而在於能否搭建舞台、連結夥伴、激發集體智慧。唯有開放、信任與協作並行，政府生態系才能如同自然界的生態系般，生生不息、持續演化，最終為社會創造更大的公共價值。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
       <title>回到原點：談第一性原理</title>
       <link>https://jinchen0316.github.io/article/first-principles/</link>
       <pubDate>Thu, 17 Dec 2026 17:27:00 +0800</pubDate>
