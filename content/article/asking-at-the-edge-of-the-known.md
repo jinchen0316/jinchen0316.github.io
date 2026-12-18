@@ -2,7 +2,7 @@
 date: '2026-12-13T00:00:00+08:00'
 draft: false
 title: '在已知的邊緣提問：論產生問題與認知邊界'
-categories: ['腦科學']
+categories: ['行為學']
 # 舊網址自動轉到這裡
 aliases: ['/blog/asking-at-the-edge-of-the-known/']
 ---

@@ -2,7 +2,7 @@
 date: '2026-12-14T00:00:00+08:00'
 draft: false
 title: '知識與輸出：從「知道」到「做到」的距離'
-categories: ['腦科學']
+categories: ['行為學']
 # 舊網址自動轉到這裡
 aliases: ['/blog/knowledge-and-output/']
 ---
