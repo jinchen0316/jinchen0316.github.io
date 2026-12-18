@@ -1,12 +1,12 @@
 ---
 name: publish-post
-description: Turn a finished document into a Blog or Article post (or update an existing post) and publish it to jinchen0316.github.io. Use when the user gives a Google Docs link, a Word/Markdown file or pasted text and wants it on the site, or says things like「發佈這篇」「幫我放上部落格」「放到 article」「放到腦科學」「文件有更新，更新文章」「push 上去」.
+description: Turn a finished document into a Blog or Article post (or update an existing post) and publish it to jinchen0316.github.io. Use when the user gives a Google Docs link, a Word/Markdown file or pasted text and wants it on the site, or says things like「發佈這篇」「幫我放上部落格」「放到 article」「放到行為學」「文件有更新，更新文章」「push 上去」.
 ---
 
 # Publish a post
 
 Writing goes in `content/article/`, sorted by category. Each article has exactly
-one `categories` entry: 技術, 腦科學, 個股, 產業, 總經, 生態系 or 人生準則 (`categoryOrder` in
+one `categories` entry: 技術, 行為學, 個股, 產業, 總經, 生態系 or 人生準則 (`categoryOrder` in
 `content/article/_index.md` is the current list and sets the tab order). For a new
 category, add its name there and create `content/categories/<name>/_index.md` with
 just a `title`.
