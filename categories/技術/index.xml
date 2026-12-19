@@ -5,7 +5,7 @@
     <description>Recent content in 技術 on Jin Chen</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 18 Dec 2026 12:56:32 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 11:28:19 +0800</lastBuildDate>
     
 	  <atom:link href="https://jinchen0316.github.io/categories/%E6%8A%80%E8%A1%93/index.xml" rel="self" type="application/rss+xml" />
     
@@ -14,6 +14,116 @@
         
       
     
+    
+    <item>
+      <title>現代電腦網路技術解析：從分層架構到新世代協定</title>
+      <link>https://jinchen0316.github.io/article/computer-networks/</link>
+      <pubDate>Sat, 19 Dec 2026 11:28:19 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/computer-networks/</guid>
+      <description>
+        
+        
+        &lt;h2&gt;一、前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一前言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%80%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;電腦網路是現代資訊社會的基礎設施。從瀏覽網頁、視訊會議、雲端運算到物聯網裝置，所有服務都仰賴一套由硬體、協定與軟體共同構成的複雜系統。本文將以分層架構為主軸，依序說明各層的核心技術與運作原理，並探討網路安全與未來發展趨勢。&lt;/p&gt;
+&lt;h2&gt;二、分層架構：OSI 與 TCP/IP 模型&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二分層架構osi-與-tcpip-模型&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%8c%e5%88%86%e5%b1%a4%e6%9e%b6%e6%a7%8bosi-%e8%88%87-tcpip-%e6%a8%a1%e5%9e%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;為了降低設計複雜度，網路系統採用「分層」的概念：每一層只負責特定功能，並透過明確定義的介面為上一層提供服務。最常被引用的兩種模型為 ISO 制定的 OSI 七層模型，以及實際網際網路所採用的 TCP/IP 四層模型。兩者的對應關係如下表：&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;OSI 七層模型&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;TCP/IP 模型&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;代表協定／技術&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;資料單位&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;應用層、表現層、會議層&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;應用層&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;HTTP、DNS、SMTP、TLS&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;訊息（Message）&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;傳輸層&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;傳輸層&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;TCP、UDP、QUIC&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;區段（Segment）／資料包（Datagram）&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;網路層&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;網際網路層&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;IPv4、IPv6、ICMP、OSPF、BGP&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;封包（Packet）&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;資料鏈結層、實體層&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;網路存取層&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Ethernet、Wi-Fi（IEEE 802.11）、光纖&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;訊框（Frame）／位元（Bit）&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;資料在傳送端由上而下逐層加上標頭（封裝，Encapsulation），在接收端則由下而上逐層剝除（解封裝）。這種設計讓各層可以獨立演進，例如應用程式不需要知道底層是有線網路還是無線網路。&lt;/p&gt;
+&lt;h2&gt;三、實體層與資料鏈結層：從訊號到訊框&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三實體層與資料鏈結層從訊號到訊框&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%89%e5%af%a6%e9%ab%94%e5%b1%a4%e8%88%87%e8%b3%87%e6%96%99%e9%8f%88%e7%b5%90%e5%b1%a4%e5%be%9e%e8%a8%8a%e8%99%9f%e5%88%b0%e8%a8%8a%e6%a1%86&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;實體層負責將位元轉換為電訊號、光訊號或無線電波，常見傳輸媒介包括雙絞線、光纖與無線頻譜。資料鏈結層則在同一個區域網路內，以 MAC 位址（48 位元的硬體位址）識別裝置，並將資料組成訊框傳送。&lt;/p&gt;
+&lt;h3&gt;3.1 乙太網路（Ethernet）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;31-乙太網路ethernet&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#31-%e4%b9%99%e5%a4%aa%e7%b6%b2%e8%b7%afethernet&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;乙太網路是目前最普及的有線區域網路技術。早期共享媒介的乙太網路使用 CSMA/CD（載波感測多重存取／碰撞偵測）處理碰撞；現代網路則以交換器（Switch）為核心，採全雙工點對點連線，碰撞問題已基本消失。交換器會學習各埠所連接的 MAC 位址，建立轉送表，只把訊框送往正確的埠。此外，VLAN（IEEE 802.1Q）技術可在同一台實體交換器上切分出多個邏輯網段。&lt;/p&gt;
+&lt;h3&gt;3.2 無線區域網路（Wi-Fi）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;32-無線區域網路wi-fi&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#32-%e7%84%a1%e7%b7%9a%e5%8d%80%e5%9f%9f%e7%b6%b2%e8%b7%afwi-fi&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;無線網路因無法在傳送時偵測碰撞，改用 CSMA/CA（碰撞避免）機制。近年的 Wi-Fi 6／6E 引入 OFDMA 與 MU-MIMO，提升多裝置環境下的效率；Wi-Fi 7（IEEE 802.11be）進一步支援 320 MHz 頻寬與多鏈路操作（MLO），可同時使用多個頻段傳輸以降低延遲。&lt;/p&gt;
+&lt;h2&gt;四、網路層：IP 定址與路由&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四網路層ip-定址與路由&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%9b%9b%e7%b6%b2%e8%b7%af%e5%b1%a4ip-%e5%ae%9a%e5%9d%80%e8%88%87%e8%b7%af%e7%94%b1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;網路層的任務是讓封包跨越多個網路，從來源主機抵達目的主機。其核心是網際網路協定（IP）與路由機制。&lt;/p&gt;
+&lt;h3&gt;4.1 IPv4 與 IPv6&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;41-ipv4-與-ipv6&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#41-ipv4-%e8%88%87-ipv6&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;IPv4 使用 32 位元位址，理論上約有 43 億個位址，早已不敷使用。為延緩枯竭，業界廣泛採用 CIDR（無類別域間路由）以提高位址分配效率，以及 NAT（網路位址轉譯）讓多台私有網路裝置共用一個公有 IP。IPv6 則使用 128 位元位址，從根本上解決位址不足問題，並簡化標頭格式、內建無狀態位址自動設定（SLAAC）功能。&lt;/p&gt;
+&lt;h3&gt;4.2 路由協定&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;42-路由協定&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#42-%e8%b7%af%e7%94%b1%e5%8d%94%e5%ae%9a&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;路由器依據路由表決定封包的下一跳。路由表可由管理者手動設定（靜態路由），也可由路由協定動態學習。路由協定依作用範圍可分為兩類：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;內部閘道協定（IGP）：用於單一自治系統（AS）內部，例如以 Dijkstra 最短路徑演算法為基礎的鏈路狀態協定 OSPF 與 IS-IS。&lt;/li&gt;
+&lt;li&gt;外部閘道協定（EGP）：用於自治系統之間，目前網際網路唯一使用的是 BGP（Border Gateway Protocol）。BGP 屬於路徑向量協定，著重於政策控制而非單純的最短路徑，是串連全球網際網路的關鍵。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;五、傳輸層：TCP 與 UDP&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五傳輸層tcp-與-udp&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%94%e5%82%b3%e8%bc%b8%e5%b1%a4tcp-%e8%88%87-udp&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;傳輸層提供行程對行程（process-to-process）的通訊，並以連接埠號碼（Port）區分同一主機上的不同應用程式。&lt;/p&gt;
+&lt;h3&gt;5.1 TCP：可靠的位元組串流&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;51-tcp可靠的位元組串流&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#51-tcp%e5%8f%af%e9%9d%a0%e7%9a%84%e4%bd%8d%e5%85%83%e7%b5%84%e4%b8%b2%e6%b5%81&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;TCP（Transmission Control Protocol）是連線導向的協定，提供可靠、有序的資料傳輸。其主要機制包括：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;三向交握（Three-way Handshake）：以 SYN、SYN-ACK、ACK 建立連線並同步序號。&lt;/li&gt;
+&lt;li&gt;確認與重傳：接收端回送 ACK，傳送端在逾時或收到重複 ACK 時重傳遺失的資料。&lt;/li&gt;
+&lt;li&gt;流量控制（Flow Control）：透過接收視窗（rwnd）避免傳送端壓垮接收端。&lt;/li&gt;
+&lt;li&gt;壅塞控制（Congestion Control）：透過壅塞視窗（cwnd）避免壓垮網路。傳統演算法包括慢啟動、壅塞避免、快速重傳與快速恢復；Linux 預設的 CUBIC 與 Google 提出、以頻寬與延遲估測為基礎的 BBR 是目前常見的實作。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;5.2 UDP：輕量的資料包服務&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;52-udp輕量的資料包服務&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#52-udp%e8%bc%95%e9%87%8f%e7%9a%84%e8%b3%87%e6%96%99%e5%8c%85%e6%9c%8d%e5%8b%99&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;UDP（User Datagram Protocol）是無連線協定，標頭僅 8 位元組，不保證送達與順序。它適合對延遲敏感、可容忍少量遺失的應用，例如 DNS 查詢、即時語音與視訊、線上遊戲，也是 QUIC 協定的承載基礎。&lt;/p&gt;
+&lt;h2&gt;六、應用層：DNS 與 HTTP 的演進&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;六應用層dns-與-http-的演進&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%85%ad%e6%87%89%e7%94%a8%e5%b1%a4dns-%e8%88%87-http-%e7%9a%84%e6%bc%94%e9%80%b2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;6.1 網域名稱系統（DNS）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;61-網域名稱系統dns&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#61-%e7%b6%b2%e5%9f%9f%e5%90%8d%e7%a8%b1%e7%b3%bb%e7%b5%b1dns&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;DNS 將人類易讀的網域名稱（如 &lt;a href=&#34;https://www.example.com&#34;target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;www.example.com&lt;/a&gt;）解析為 IP 位址。它是一個階層式、分散式的資料庫：遞迴解析器依序查詢根伺服器、頂級網域（TLD）伺服器與權威伺服器，並透過快取與 TTL 機制降低查詢負載。為保護隱私與完整性，DNSSEC、DNS over HTTPS（DoH）與 DNS over TLS（DoT）等技術也逐漸普及。&lt;/p&gt;
+&lt;h3&gt;6.2 HTTP 的演進&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;62-http-的演進&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#62-http-%e7%9a%84%e6%bc%94%e9%80%b2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;HTTP 是全球資訊網的核心協定，其演進反映了效能需求的變化：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;HTTP/1.1：引入持久連線（Keep-Alive），但同一連線上的請求必須依序處理，容易產生隊頭阻塞（Head-of-Line Blocking）。&lt;/li&gt;
+&lt;li&gt;HTTP/2：採用二進位分幀與多工（Multiplexing），單一 TCP 連線可並行多個串流，並以 HPACK 壓縮標頭；然而 TCP 層的封包遺失仍會阻塞所有串流。&lt;/li&gt;
+&lt;li&gt;HTTP/3：改以基於 UDP 的 QUIC 協定為傳輸層，每個串流獨立處理遺失，徹底解決傳輸層隊頭阻塞；QUIC 並內建 TLS 1.3，可做到 1-RTT 甚至 0-RTT 建立連線，且支援連線遷移，適合行動裝置在 Wi-Fi 與行動網路間切換。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;七、網路安全&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;七網路安全&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%83%e7%b6%b2%e8%b7%af%e5%ae%89%e5%85%a8&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;網路的開放性也帶來各種威脅，安全機制必須貫穿各個層次：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;加密通訊：TLS 1.3 簡化了交握流程、移除不安全的加密套件，並強制提供前向保密（Forward Secrecy）。&lt;/li&gt;
+&lt;li&gt;存取控制：防火牆依據位址、連接埠與連線狀態過濾流量；次世代防火牆（NGFW）更能辨識應用程式並整合入侵防禦（IPS）。&lt;/li&gt;
+&lt;li&gt;零信任架構（Zero Trust）：不再預設內部網路可信，而是對每一次存取持續驗證身分與裝置狀態，遵循「永不信任，持續驗證」原則。&lt;/li&gt;
+&lt;li&gt;DDoS 防護：透過流量清洗中心、Anycast 分散流量與速率限制等方式，抵禦分散式阻斷服務攻擊。&lt;/li&gt;
+&lt;li&gt;後量子密碼學：為因應未來量子電腦可能破解現行公鑰演算法，業界已開始在 TLS 中導入混合式後量子金鑰交換（例如結合 X25519 與 ML-KEM）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;八、新興趨勢&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;八新興趨勢&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%85%ab%e6%96%b0%e8%88%88%e8%b6%a8%e5%8b%a2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;8.1 軟體定義網路（SDN）與網路功能虛擬化（NFV）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;81-軟體定義網路sdn與網路功能虛擬化nfv&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#81-%e8%bb%9f%e9%ab%94%e5%ae%9a%e7%be%a9%e7%b6%b2%e8%b7%afsdn%e8%88%87%e7%b6%b2%e8%b7%af%e5%8a%9f%e8%83%bd%e8%99%9b%e6%93%ac%e5%8c%96nfv&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;SDN 將控制平面（決定封包怎麼走）與資料平面（實際轉送封包）分離，由集中式控制器以程式化方式管理整個網路，大幅提升彈性與自動化程度。NFV 則將防火牆、負載平衡器等傳統專用硬體功能改以虛擬機器或容器在通用伺服器上執行，降低成本並加速服務部署。&lt;/p&gt;
+&lt;h3&gt;8.2 5G 與邊緣運算&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;82-5g-與邊緣運算&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#82-5g-%e8%88%87%e9%82%8a%e7%b7%a3%e9%81%8b%e7%ae%97&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;5G 行動網路提供三大應用情境：增強型行動寬頻（eMBB）、超可靠低延遲通訊（URLLC）與大規模機器型通訊（mMTC）。搭配網路切片（Network Slicing）技術，營運商可在同一實體網路上為不同應用提供差異化服務品質。邊緣運算（Edge Computing）則將運算資源部署在靠近使用者的位置，縮短延遲，適用於自駕車、工業自動化與擴增實境等場景。&lt;/p&gt;
+&lt;h3&gt;8.3 AI 與網路的雙向融合&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;83-ai-與網路的雙向融合&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#83-ai-%e8%88%87%e7%b6%b2%e8%b7%af%e7%9a%84%e9%9b%99%e5%90%91%e8%9e%8d%e5%90%88&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;一方面，AI 被應用於網路維運（AIOps），用於流量預測、異常偵測與自動化故障排除；另一方面，大型 AI 模型訓練叢集對資料中心網路提出極高要求，推動了 400G／800G 乙太網路、RDMA（RoCE）以及超乙太網路聯盟（Ultra Ethernet Consortium）等新技術的發展。&lt;/p&gt;
+&lt;h2&gt;九、結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;九結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b9%9d%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;從實體訊號到應用協定，電腦網路以分層架構將複雜問題拆解為可管理的模組，並在數十年間持續演進。IPv6 的普及、QUIC 與 HTTP/3 的廣泛部署、零信任安全模型，以及 SDN、5G 與 AI 帶來的變革，都顯示網路技術仍處於快速發展之中。理解這些基礎原理與發展脈絡，是設計、維運與保護現代資訊系統不可或缺的能力。&lt;/p&gt;
+
+      </description>
+    </item>
     
     <item>
       <title>核能發電技術概論：從核分裂原理到新世代反應爐</title>
