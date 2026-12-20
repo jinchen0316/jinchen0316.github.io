@@ -5,7 +5,7 @@
     <description>Recent content in 技術 on Jin Chen</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 19 Dec 2026 11:28:19 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 12:34:29 +0800</lastBuildDate>
     
 	  <atom:link href="https://jinchen0316.github.io/categories/%E6%8A%80%E8%A1%93/index.xml" rel="self" type="application/rss+xml" />
     
@@ -14,6 +14,175 @@
         
       
     
+    
+    <item>
+      <title>從電晶體到資料中心：現代計算機結構技術解析</title>
+      <link>https://jinchen0316.github.io/article/computer-architecture/</link>
+      <pubDate>Sun, 20 Dec 2026 12:34:29 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/computer-architecture/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;深入探討指令集、管線、記憶體階層與平行架構的設計原理與取捨&lt;/strong&gt;&lt;/p&gt;
+&lt;h2&gt;一、前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一前言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%80%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;計算機結構（Computer Architecture）研究的是軟體與硬體之間的介面，以及實作這個介面的硬體組織方式。它回答一個核心問題：在有限的電晶體預算、功耗與成本限制下，如何讓程式執行得更快、更有效率？從手機中的系統單晶片（SoC）到資料中心的 AI 加速器，所有運算裝置的效能表現，都深受計算機結構設計決策的影響。&lt;/p&gt;
+&lt;p&gt;本文將從基本的效能衡量方法出發，依序介紹指令集架構、管線化、指令層級平行、記憶體階層、多核心與平行處理，最後討論領域專用架構與未來趨勢。&lt;/p&gt;
+&lt;h2&gt;二、效能的衡量&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二效能的衡量&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%8c%e6%95%88%e8%83%bd%e7%9a%84%e8%a1%a1%e9%87%8f&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;2.1 CPU 效能方程式&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;21-cpu-效能方程式&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#21-cpu-%e6%95%88%e8%83%bd%e6%96%b9%e7%a8%8b%e5%bc%8f&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;評估處理器效能最根本的公式為：&lt;/p&gt;
+&lt;span class=&#34;katex-display&#34;&gt;&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mtext&gt;CPU 執行時間&lt;/mtext&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mtext&gt;指令數（IC）&lt;/mtext&gt;&lt;mo&gt;×&lt;/mo&gt;&lt;mtext&gt;每指令週期數（CPI）&lt;/mtext&gt;&lt;mo&gt;×&lt;/mo&gt;&lt;mtext&gt;時脈週期時間（Clock Cycle Time）&lt;/mtext&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;\text{CPU 執行時間} = \text{指令數（IC）} \times \text{每指令週期數（CPI）} \times \text{時脈週期時間（Clock Cycle Time）}&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord&#34;&gt;CPU &lt;/span&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;執行時間&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.7667em;vertical-align:-0.0833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;指令數（&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;IC&lt;/span&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;）&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mbin&#34;&gt;×&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.7667em;vertical-align:-0.0833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;每指令週期數（&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;CPI&lt;/span&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;）&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mbin&#34;&gt;×&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8889em;vertical-align:-0.1944em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;時脈週期時間（&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;Clock Cycle Time&lt;/span&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;）&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;p&gt;這三個因子分別受到不同層面的影響：指令數由演算法、編譯器與指令集決定；CPI 由微架構（如管線與快取設計）決定；時脈週期則由製程技術與電路設計決定。架構師的工作往往就是在這三者之間取得平衡——例如精簡指令集可能增加指令數，但能大幅降低 CPI 並提高時脈。&lt;/p&gt;
+&lt;h3&gt;2.2 Amdahl 定律&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;22-amdahl-定律&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#22-amdahl-%e5%ae%9a%e5%be%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Amdahl 定律指出，系統整體加速比受限於無法被加速的部分：&lt;/p&gt;
+&lt;span class=&#34;katex-display&#34;&gt;&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mtext&gt;整體加速比&lt;/mtext&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mrow&gt;&lt;mo stretchy=&#34;false&#34;&gt;(&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;mi&gt;F&lt;/mi&gt;&lt;mo stretchy=&#34;false&#34;&gt;)&lt;/mo&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mstyle scriptlevel=&#34;0&#34; displaystyle=&#34;true&#34;&gt;&lt;mfrac&gt;&lt;mi&gt;F&lt;/mi&gt;&lt;mi&gt;S&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mstyle&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;\text{整體加速比} = \frac{1}{(1 - F) + \dfrac{F}{S}}&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;整體加速比&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:3.2578em;vertical-align:-1.9363em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mopen nulldelimiter&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mfrac&#34;&gt;&lt;span class=&#34;vlist-t vlist-t2&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:1.3214em;&#34;&gt;&lt;span style=&#34;top:-2.11em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:3.3603em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mopen&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mbin&#34;&gt;−&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.1389em;&#34;&gt;F&lt;/span&gt;&lt;span class=&#34;mclose&#34;&gt;)&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mbin&#34;&gt;+&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mopen nulldelimiter&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mfrac&#34;&gt;&lt;span class=&#34;vlist-t vlist-t2&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:1.3603em;&#34;&gt;&lt;span style=&#34;top:-2.314em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:3em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.0576em;&#34;&gt;S&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;top:-3.23em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:3em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;frac-line&#34; style=&#34;border-bottom-width:0.04em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;top:-3.677em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:3em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.1389em;&#34;&gt;F&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-s&#34;&gt;​&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.686em;&#34;&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mclose nulldelimiter&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;top:-3.5903em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:3.3603em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;frac-line&#34; style=&#34;border-bottom-width:0.04em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;top:-4.0373em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:3.3603em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord&#34;&gt;1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-s&#34;&gt;​&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:1.9363em;&#34;&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mclose nulldelimiter&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;p&gt;其中 &lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;F&lt;/mi&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;F&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.1389em;&#34;&gt;F&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 為可被改善部分所佔的執行時間比例，&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;S&lt;/mi&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;S&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.0576em;&#34;&gt;S&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 為該部分的加速倍數。例如程式中有 90% 可平行化，即使使用無限多個核心，最大加速比也只有 10 倍。這條定律提醒設計者：應優先最佳化最常見的情況（Make the common case fast）。&lt;/p&gt;
+&lt;h2&gt;三、指令集架構（ISA）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三指令集架構isa&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%89%e6%8c%87%e4%bb%a4%e9%9b%86%e6%9e%b6%e6%a7%8bisa&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;指令集架構是軟體所能看見的硬體抽象，定義了暫存器、資料型態、定址模式、指令格式與記憶體模型。ISA 是一份「合約」：只要遵守相同的 ISA，同一份二進位程式就能在不同的微架構實作上執行。&lt;/p&gt;
+&lt;h3&gt;3.1 CISC 與 RISC&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;31-cisc-與-risc&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#31-cisc-%e8%88%87-risc&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;CISC（複雜指令集）：以 x86 為代表，指令長度可變、具備豐富的定址模式，單一指令可完成複雜操作，程式碼密度高。&lt;/li&gt;
+&lt;li&gt;RISC（精簡指令集）：以 ARM、MIPS、RISC-V 為代表，採固定長度指令與載入／儲存（Load/Store）架構，只有載入與儲存指令可存取記憶體，便於管線化與硬體解碼。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;事實上，現代 x86 處理器在內部會將 CISC 指令解碼為類似 RISC 的微運算（micro-ops）再執行，因此兩種路線在微架構層面已高度趨同，差異主要體現在解碼複雜度、功耗與生態系上。&lt;/p&gt;
+&lt;h3&gt;3.2 RISC-V 的興起&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;32-risc-v-的興起&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#32-risc-v-%e7%9a%84%e8%88%88%e8%b5%b7&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;RISC-V 是一個開放、免授權費的指令集架構，採用「基礎整數指令集 + 可選擴充」的模組化設計（例如 M 乘除法、A 原子操作、F/D 浮點、V 向量擴充）。其開放性讓學術界與產業界能自由設計客製化處理器，已廣泛應用於嵌入式控制器、儲存控制器與 AI 加速器之中。&lt;/p&gt;
+&lt;h2&gt;四、管線化（Pipelining）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四管線化pipelining&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%9b%9b%e7%ae%a1%e7%b7%9a%e5%8c%96pipelining&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;管線化的概念類似工廠生產線：將一條指令的執行切分為多個階段，讓不同指令在同一時間處於不同階段，以提高吞吐量（throughput）。經典的五級 RISC 管線包括：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;IF（Instruction Fetch）：從指令快取擷取指令。&lt;/li&gt;
+&lt;li&gt;ID（Instruction Decode）：解碼指令並讀取暫存器。&lt;/li&gt;
+&lt;li&gt;EX（Execute）：於 ALU 執行運算或計算位址。&lt;/li&gt;
+&lt;li&gt;MEM（Memory Access）：存取資料記憶體。&lt;/li&gt;
+&lt;li&gt;WB（Write Back）：將結果寫回暫存器檔。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;4.1 管線危障（Hazards）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;41-管線危障hazards&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#41-%e7%ae%a1%e7%b7%9a%e5%8d%b1%e9%9a%9chazards&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;理想情況下管線每個週期可完成一條指令（&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mrow&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;C&lt;/mi&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;P&lt;/mi&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;I&lt;/mi&gt;&lt;/mrow&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;\mathrm{CPI} = 1&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathrm&#34;&gt;CPI&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6444em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;），但實際上會遇到三類危障：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;結構危障：多條指令同時需要同一硬體資源，例如單一記憶體埠。解法為資源複製，如分離指令與資料快取。&lt;/li&gt;
+&lt;li&gt;資料危障：後續指令需要前一指令尚未產生的結果（RAW 相依）。解法包括轉送（Forwarding／Bypassing）與必要時插入停頓（stall）。&lt;/li&gt;
+&lt;li&gt;控制危障：分支指令的結果尚未確定，導致不知道該擷取哪條指令。解法為分支預測與推測執行。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;4.2 分支預測&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;42-分支預測&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#42-%e5%88%86%e6%94%af%e9%a0%90%e6%b8%ac&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;現代處理器的管線深度常達 15 至 20 級以上，分支預測錯誤的代價可能高達十幾個週期。因此分支預測器已發展得極為精密，從早期的 2 位元飽和計數器，到結合全域歷史的 gshare、錦標賽預測器（Tournament），以及目前主流的 TAGE 與感知器（Perceptron）預測器，準確率普遍可超過 95%。&lt;/p&gt;
+&lt;h2&gt;五、指令層級平行（ILP）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五指令層級平行ilp&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%94%e6%8c%87%e4%bb%a4%e5%b1%a4%e7%b4%9a%e5%b9%b3%e8%a1%8cilp&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;為了突破每週期一條指令的限制，處理器發展出多種挖掘指令層級平行的技術：&lt;/p&gt;
+&lt;h3&gt;5.1 超純量（Superscalar）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;51-超純量superscalar&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#51-%e8%b6%85%e7%b4%94%e9%87%8fsuperscalar&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;超純量處理器每個週期可擷取、解碼並發派多條指令到多個執行單元。現代高效能核心的發派寬度通常為 6 至 10 個微運算。&lt;/p&gt;
+&lt;h3&gt;5.2 亂序執行（Out-of-Order Execution）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;52-亂序執行out-of-order-execution&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#52-%e4%ba%82%e5%ba%8f%e5%9f%b7%e8%a1%8cout-of-order-execution&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;亂序執行允許指令在其運算元就緒時立即執行，而不必等待程式順序中較早的指令。其關鍵機制包括：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;暫存器重新命名（Register Renaming）：將架構暫存器映射到更大的實體暫存器檔，消除 WAR 與 WAW 等假相依。&lt;/li&gt;
+&lt;li&gt;保留站與發派佇列（Reservation Stations / Issue Queue）：源自 Tomasulo 演算法，追蹤運算元是否就緒。&lt;/li&gt;
+&lt;li&gt;重排序緩衝區（Reorder Buffer, ROB）：確保指令依程式順序提交（commit），以支援精確例外與推測執行的回復。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;5.3 VLIW 與編譯器排程&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;53-vliw-與編譯器排程&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#53-vliw-%e8%88%87%e7%b7%a8%e8%ad%af%e5%99%a8%e6%8e%92%e7%a8%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;另一種路線是超長指令字（VLIW），由編譯器在靜態時期決定哪些操作可平行執行，簡化硬體設計。此方法在數位訊號處理器（DSP）中相當成功，但在通用運算上因難以預知快取未命中與分支行為而較少採用。&lt;/p&gt;
+&lt;h2&gt;六、記憶體階層&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;六記憶體階層&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%85%ad%e8%a8%98%e6%86%b6%e9%ab%94%e9%9a%8e%e5%b1%a4&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;處理器速度與 DRAM 存取速度之間的差距被稱為「記憶體牆」（Memory Wall）。為了緩解此問題，計算機採用多層級的記憶體階層，利用程式的區域性（Locality）原理：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;時間區域性：最近存取過的資料很可能再次被存取。&lt;/li&gt;
+&lt;li&gt;空間區域性：存取某位址後，鄰近位址很可能隨即被存取。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;下表列出典型記憶體階層的容量與延遲數量級（實際數值依產品而異）：&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;層級&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;典型容量&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;典型延遲&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;管理者&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;暫存器&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;數百 Bytes～數 KB&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&amp;lt; 1 ns&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;編譯器&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;L1 快取&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;32～64 KB／核心&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;約 1 ns（4～5 週期）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;硬體&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;L2 快取&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;256 KB～2 MB／核心&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;約 3～5 ns&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;硬體&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;L3 快取（LLC）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;數 MB～數百 MB&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;約 10～20 ns&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;硬體&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;主記憶體（DRAM）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;數 GB～數 TB&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;約 60～100 ns&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;作業系統&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;SSD 固態硬碟&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;數百 GB～數十 TB&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;約數十～100 µs&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;作業系統&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;表 1：典型記憶體階層特性&lt;/p&gt;
+&lt;h3&gt;6.1 快取設計要素&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;61-快取設計要素&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#61-%e5%bf%ab%e5%8f%96%e8%a8%ad%e8%a8%88%e8%a6%81%e7%b4%a0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;快取的設計涉及多項取捨，包括區塊大小（Block Size）、關聯度（直接映射、集合關聯、全關聯）、替換策略（LRU、隨機、RRIP 等）以及寫入策略（寫穿 Write-through 與寫回 Write-back）。快取未命中可分為「3C」：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;強制性未命中（Compulsory）：第一次存取某區塊時必然發生。&lt;/li&gt;
+&lt;li&gt;容量性未命中（Capacity）：工作集超過快取容量。&lt;/li&gt;
+&lt;li&gt;衝突性未命中（Conflict）：多個區塊映射到同一集合而互相驅逐。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;平均記憶體存取時間（AMAT）可表示為：&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mtext&gt;AMAT&lt;/mtext&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mtext&gt;命中時間&lt;/mtext&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mtext&gt;未命中率&lt;/mtext&gt;&lt;mo&gt;×&lt;/mo&gt;&lt;mtext&gt;未命中懲罰&lt;/mtext&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;\text{AMAT} = \text{命中時間} + \text{未命中率} \times \text{未命中懲罰}&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord&#34;&gt;AMAT&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.7667em;vertical-align:-0.0833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;命中時間&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mbin&#34;&gt;+&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.7667em;vertical-align:-0.0833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;未命中率&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mbin&#34;&gt;×&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;未命中懲罰&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;。此外，硬體預取（Prefetching）與非阻塞快取（Non-blocking Cache）也是隱藏記憶體延遲的重要技術。&lt;/p&gt;
+&lt;h3&gt;6.2 虛擬記憶體&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;62-虛擬記憶體&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#62-%e8%99%9b%e6%93%ac%e8%a8%98%e6%86%b6%e9%ab%94&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;虛擬記憶體讓每個行程擁有獨立的位址空間，並由作業系統與記憶體管理單元（MMU）透過分頁表進行位址轉換。為避免每次存取都需查詢多層分頁表，處理器使用轉譯後備緩衝區（TLB）快取最近的轉換結果。大分頁（Huge Pages）則可提高 TLB 的涵蓋範圍，對大型資料庫與 AI 工作負載特別有益。&lt;/p&gt;
+&lt;h2&gt;七、多核心與執行緒層級平行&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;七多核心與執行緒層級平行&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%83%e5%a4%9a%e6%a0%b8%e5%bf%83%e8%88%87%e5%9f%b7%e8%a1%8c%e7%b7%92%e5%b1%a4%e7%b4%9a%e5%b9%b3%e8%a1%8c&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2000 年代中期，Dennard 縮放定律失效，單核心時脈無法再隨製程微縮而大幅提升，「功耗牆」（Power Wall）迫使產業轉向多核心設計，以執行緒層級平行（TLP）換取效能成長。&lt;/p&gt;
+&lt;h3&gt;7.1 快取一致性&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;71-快取一致性&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#71-%e5%bf%ab%e5%8f%96%e4%b8%80%e8%87%b4%e6%80%a7&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;當多個核心各自擁有私有快取時，必須確保同一位址的資料在各快取中保持一致。常見的一致性協定包括基於窺探（Snooping）的 MESI／MOESI 協定，以及適用於大規模系統、以目錄（Directory）追蹤共享者的協定。MESI 中每個快取區塊處於以下四種狀態之一：Modified（已修改）、Exclusive（獨佔）、Shared（共享）與 Invalid（無效）。&lt;/p&gt;
+&lt;h3&gt;7.2 記憶體一致性模型&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;72-記憶體一致性模型&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#72-%e8%a8%98%e6%86%b6%e9%ab%94%e4%b8%80%e8%87%b4%e6%80%a7%e6%a8%a1%e5%9e%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;記憶體一致性模型定義了多核心之間記憶體操作的可見順序。循序一致性（Sequential Consistency）最直觀但限制最多；x86 採用較強的 TSO（Total Store Order）模型；ARM 與 RISC-V 則採用較寬鬆的模型，需要程式設計者或編譯器使用記憶體屏障（Fence）指令來確保正確的同步。&lt;/p&gt;
+&lt;h3&gt;7.3 同步多執行緒（SMT）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;73-同步多執行緒smt&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#73-%e5%90%8c%e6%ad%a5%e5%a4%9a%e5%9f%b7%e8%a1%8c%e7%b7%92smt&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;同步多執行緒（如 Intel 的 Hyper-Threading）讓單一實體核心同時執行多個硬體執行緒，共享執行單元以提升資源利用率，在某個執行緒因快取未命中而停頓時，其他執行緒仍可持續推進。&lt;/p&gt;
+&lt;h2&gt;八、資料層級平行與加速器&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;八資料層級平行與加速器&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%85%ab%e8%b3%87%e6%96%99%e5%b1%a4%e7%b4%9a%e5%b9%b3%e8%a1%8c%e8%88%87%e5%8a%a0%e9%80%9f%e5%99%a8&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;8.1 SIMD 與向量處理&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;81-simd-與向量處理&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#81-simd-%e8%88%87%e5%90%91%e9%87%8f%e8%99%95%e7%90%86&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;單指令多資料（SIMD）以一條指令同時處理多筆資料，例如 x86 的 SSE／AVX／AVX-512、ARM 的 NEON 與 SVE，以及 RISC-V 的向量擴充（RVV）。其中 SVE 與 RVV 採用與向量長度無關（Vector-Length Agnostic）的設計，同一份程式碼可在不同向量寬度的硬體上執行。&lt;/p&gt;
+&lt;h3&gt;8.2 GPU 架構&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;82-gpu-架構&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#82-gpu-%e6%9e%b6%e6%a7%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;GPU 採用 SIMT（單指令多執行緒）模型，以大量輕量執行緒組成執行束（warp／wavefront），透過快速切換執行緒來隱藏記憶體延遲。GPU 犧牲單執行緒效能，換取極高的整體吞吐量與記憶體頻寬，使其成為深度學習訓練與高效能運算的主力。&lt;/p&gt;
+&lt;h3&gt;8.3 領域專用架構（DSA）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;83-領域專用架構dsa&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#83-%e9%a0%98%e5%9f%9f%e5%b0%88%e7%94%a8%e6%9e%b6%e6%a7%8bdsa&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;隨著摩爾定律趨緩，通用處理器的效能提升有限，領域專用架構成為新的成長引擎。典型例子包括 Google TPU 所使用的脈動陣列（Systolic Array）矩陣乘法單元、手機 SoC 中的神經處理單元（NPU），以及影像訊號處理器（ISP）。DSA 的效率來源包括：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;使用更低精度的資料格式（如 INT8、FP8、BF16）。&lt;/li&gt;
+&lt;li&gt;以軟體管理的暫存記憶體（Scratchpad）取代通用快取，減少不必要的資料搬移。&lt;/li&gt;
+&lt;li&gt;針對特定資料流設計大規模平行運算陣列，提高運算密度。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;九、未來趨勢與挑戰&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;九未來趨勢與挑戰&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b9%9d%e6%9c%aa%e4%be%86%e8%b6%a8%e5%8b%a2%e8%88%87%e6%8c%91%e6%88%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;小晶片（Chiplet）與先進封裝：將大型晶片拆分為多個小晶片，再以 2.5D／3D 封裝整合，改善良率並允許混合不同製程，UCIe 等互連標準正推動其生態系發展。&lt;/li&gt;
+&lt;li&gt;高頻寬記憶體（HBM）與近記憶體運算：以堆疊式 DRAM 提供 TB/s 等級的頻寬，並探索將運算移至記憶體附近（Processing-Near-Memory）以降低資料搬移成本。&lt;/li&gt;
+&lt;li&gt;CXL 與記憶體分離化：透過 Compute Express Link 擴充與共享記憶體，實現資料中心的記憶體池化。&lt;/li&gt;
+&lt;li&gt;安全性：Spectre 與 Meltdown 等旁路攻擊揭示了推測執行的安全隱憂，促使架構師將安全性納入與效能、功耗同等重要的設計指標。&lt;/li&gt;
+&lt;li&gt;能源效率：在資料中心與行動裝置中，每瓦效能（Performance per Watt）已成為最關鍵的評估標準之一。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;十、結論&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;十結論&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%8d%81%e7%b5%90%e8%ab%96&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;計算機結構是一門關於取捨的學問：效能與功耗、通用性與專用性、硬體複雜度與軟體負擔之間，永遠沒有唯一的最佳解。從管線化與亂序執行對指令層級平行的挖掘，到多核心、GPU 與領域專用加速器對更高層級平行的追求，架構的演進始終回應著應用需求與物理限制的變化。&lt;/p&gt;
+&lt;p&gt;展望未來，隨著製程微縮的紅利逐漸減少，軟硬體協同設計、開放指令集與異質整合將扮演愈來愈重要的角色。對工程師而言，理解計算機結構不僅有助於設計硬體，更能幫助撰寫出真正善用硬體特性的高效能軟體。&lt;/p&gt;
+&lt;h2&gt;參考文獻&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;參考文獻&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%8f%83%e8%80%83%e6%96%87%e7%8d%bb&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ol&gt;
+&lt;li&gt;Hennessy, J. L., &amp;amp; Patterson, D. A. (2019). Computer Architecture: A Quantitative Approach (6th ed.). Morgan Kaufmann.&lt;/li&gt;
+&lt;li&gt;Patterson, D. A., &amp;amp; Hennessy, J. L. (2020). Computer Organization and Design: The Hardware/Software Interface, RISC-V Edition (2nd ed.). Morgan Kaufmann.&lt;/li&gt;
+&lt;li&gt;Hennessy, J. L., &amp;amp; Patterson, D. A. (2019). A New Golden Age for Computer Architecture. Communications of the ACM, 62(2), 48–60.&lt;/li&gt;
+&lt;li&gt;Waterman, A., &amp;amp; Asanović, K. (Eds.). The RISC-V Instruction Set Manual. RISC-V International.&lt;/li&gt;
+&lt;/ol&gt;
+
+      </description>
+    </item>
     
     <item>
       <title>現代電腦網路技術解析：從分層架構到新世代協定</title>
