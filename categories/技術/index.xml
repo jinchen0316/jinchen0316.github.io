@@ -5,7 +5,7 @@
     <description>Recent content in 技術 on Jin Chen</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 12:34:29 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 10:03:32 +0800</lastBuildDate>
     
 	  <atom:link href="https://jinchen0316.github.io/categories/%E6%8A%80%E8%A1%93/index.xml" rel="self" type="application/rss+xml" />
     
@@ -14,6 +14,161 @@
         
       
     
+    
+    <item>
+      <title>縱深防禦：現代軟體系統的計算機安全實務</title>
+      <link>https://jinchen0316.github.io/article/computer-security/</link>
+      <pubDate>Mon, 21 Dec 2026 10:03:32 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/computer-security/</guid>
+      <description>
+        
+        
+        &lt;p&gt;摘要：計算機安全已不再是單一產品或單一防線所能解決的問題。本文從威脅建模出發，依序探討記憶體安全、身分驗證與存取控制、密碼學實務、軟體供應鏈安全、零信任架構，以及偵測與事件應變等主題，說明各層防護的技術原理、常見失誤與實務建議，並主張以「縱深防禦（Defense in Depth）」作為系統設計的核心原則。&lt;/p&gt;
+&lt;h2&gt;1. 引言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;1-引言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#1-%e5%bc%95%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;軟體系統的複雜度持續攀升：一個典型的網路服務可能同時依賴數百個開源套件、多個雲端服務與分散式的身分系統。攻擊者只需找到一個薄弱環節即可入侵，而防禦者卻必須照顧到整個攻擊面。這種不對稱性意味著任何單一控制措施終將失效，因此安全設計的目標並非追求「不可攻破」，而是讓每一層防護在失效時仍能限縮損害、延緩攻擊並留下可偵測的痕跡。&lt;/p&gt;
+&lt;p&gt;資訊安全的三大基本目標通常以 CIA 三元組表示：機密性（Confidentiality）、完整性（Integrity）與可用性（Availability）。本文所討論的各項技術，皆可視為在特定威脅模型下維護這三項性質的手段。&lt;/p&gt;
+&lt;h2&gt;2. 威脅建模與攻擊面分析&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;2-威脅建模與攻擊面分析&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#2-%e5%a8%81%e8%84%85%e5%bb%ba%e6%a8%a1%e8%88%87%e6%94%bb%e6%93%8a%e9%9d%a2%e5%88%86%e6%9e%90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;威脅建模（Threat Modeling）是安全工程的起點，其核心問題是：我們在保護什麼？誰可能攻擊？攻擊者具備什麼能力？若防護失效會造成什麼後果？在缺乏明確威脅模型的情況下，安全投資往往流於直覺，導致資源錯置。&lt;/p&gt;
+&lt;p&gt;業界常用的 STRIDE 模型將威脅分為六類，可作為系統性盤點的檢查清單：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Spoofing（偽冒）：冒用他人身分，對應防護為身分驗證。&lt;/li&gt;
+&lt;li&gt;Tampering（竄改）：未經授權修改資料或程式碼，對應防護為完整性保護。&lt;/li&gt;
+&lt;li&gt;Repudiation（否認）：行為者否認其所做的操作，對應防護為稽核日誌與不可否認性。&lt;/li&gt;
+&lt;li&gt;Information Disclosure（資訊洩漏）：敏感資料外洩，對應防護為加密與存取控制。&lt;/li&gt;
+&lt;li&gt;Denial of Service（阻斷服務）：使系統無法提供服務，對應防護為限流與資源隔離。&lt;/li&gt;
+&lt;li&gt;Elevation of Privilege（權限提升）：取得超出授權的權限，對應防護為最小權限與沙箱。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;實務上，建議在系統設計階段繪製資料流程圖（Data Flow Diagram），標示出所有信任邊界（Trust Boundary）——例如使用者瀏覽器與伺服器之間、應用程式與資料庫之間、內部服務與第三方 API 之間。每一個跨越信任邊界的資料流，都是需要驗證輸入、驗證身分與記錄行為的位置。&lt;/p&gt;
+&lt;h2&gt;3. 記憶體安全&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;3-記憶體安全&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#3-%e8%a8%98%e6%86%b6%e9%ab%94%e5%ae%89%e5%85%a8&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在以 C 與 C++ 撰寫的系統中，記憶體安全漏洞長期佔據嚴重漏洞的最大宗。Microsoft 與 Google Chromium 團隊均曾公開指出，其產品中約七成的嚴重安全漏洞與記憶體安全有關。這類漏洞包括緩衝區溢位（Buffer Overflow）、釋放後使用（Use-After-Free）、重複釋放（Double Free）、越界讀取（Out-of-Bounds Read）與整數溢位等。&lt;/p&gt;
+&lt;h3&gt;3.1 典型範例：堆疊緩衝區溢位&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;31-典型範例堆疊緩衝區溢位&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#31-%e5%85%b8%e5%9e%8b%e7%af%84%e4%be%8b%e5%a0%86%e7%96%8a%e7%b7%a9%e8%a1%9d%e5%8d%80%e6%ba%a2%e4%bd%8d&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;以下程式碼將使用者輸入複製到固定大小的堆疊緩衝區，卻未檢查長度：&lt;/p&gt;
+&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
+
+&lt;div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-c&#34; data-lang=&#34;c&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;void&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;greet&lt;/span&gt;(&lt;span style=&#34;color:#66d9ef&#34;&gt;const&lt;/span&gt; &lt;span style=&#34;color:#66d9ef&#34;&gt;char&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;*&lt;/span&gt;name) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;char&lt;/span&gt; buf[&lt;span style=&#34;color:#ae81ff&#34;&gt;16&lt;/span&gt;];
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#a6e22e&#34;&gt;strcpy&lt;/span&gt;(buf, name);   &lt;span style=&#34;color:#75715e&#34;&gt;/* 未檢查長度，可能覆寫返回位址 */&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;Hello, %s&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;, buf);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0&#34;&gt;
+  &lt;button
+    class=&#34;hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50&#34;
+    title=&#34;Copy code&#34;
+    aria-label=&#34;Copy code&#34;
+    data-copied-label=&#34;Copied!&#34;
+  &gt;
+    &lt;div class=&#34;hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4&#34;&gt;&lt;/div&gt;
+&lt;div class=&#34;hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4&#34;&gt;&lt;/div&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;當 name 長度超過 15 個位元組時，多出的資料會覆寫堆疊上相鄰的內容，包括函式的返回位址。攻擊者可藉此劫持程式控制流程。修正方式是使用具長度限制的函式（如 snprintf），並在信任邊界上明確驗證輸入長度。2014 年的 Heartbleed（CVE-2014-0160）則是越界讀取的經典案例：OpenSSL 未驗證心跳封包中宣告的長度，導致伺服器記憶體內容（含私鑰與工作階段資料）外洩。&lt;/p&gt;
+&lt;h3&gt;3.2 系統層緩解機制&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;32-系統層緩解機制&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#32-%e7%b3%bb%e7%b5%b1%e5%b1%a4%e7%b7%a9%e8%a7%a3%e6%a9%9f%e5%88%b6&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;由於不可能消除所有程式錯誤，作業系統與編譯器提供了多種緩解機制，以提高漏洞利用的難度：&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;緩解機制&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;原理&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;主要對抗的攻擊&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Stack Canary&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;在返回位址前放置隨機值，函式返回前檢查是否被改寫&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;堆疊緩衝區溢位&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;DEP / NX&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;將資料區段標記為不可執行&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;直接注入並執行 shellcode&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;ASLR&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;隨機化程式、函式庫、堆積與堆疊的載入位址&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;依賴固定位址的 ROP 攻擊&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;CFI（控制流完整性）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;限制間接跳躍只能前往合法目標&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;ROP / JOP 控制流劫持&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Shadow Stack（如 Intel CET）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;以硬體保護的獨立堆疊儲存返回位址&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;返回位址覆寫&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;記憶體標記（如 ARM MTE）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;為指標與記憶體區塊加上標籤並於存取時比對&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;釋放後使用、越界存取&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3&gt;3.3 根本解法：記憶體安全語言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;33-根本解法記憶體安全語言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#33-%e6%a0%b9%e6%9c%ac%e8%a7%a3%e6%b3%95%e8%a8%98%e6%86%b6%e9%ab%94%e5%ae%89%e5%85%a8%e8%aa%9e%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;緩解機制只能提高攻擊成本，無法消除漏洞本身。近年各國資安機構（包括美國 CISA 與 NSA）皆呼籲軟體廠商制定記憶體安全路線圖，在新程式碼中優先採用 Rust、Go、Java、C# 等記憶體安全語言。Rust 透過所有權（Ownership）與借用檢查器（Borrow Checker）在編譯期排除資料競爭與懸置指標，同時維持接近 C 的效能，已被納入 Linux 核心與 Android 平台的開發。對於無法重寫的既有 C/C++ 程式碼，則可搭配模糊測試（Fuzzing）、AddressSanitizer 等工具持續找出錯誤。&lt;/p&gt;
+&lt;h2&gt;4. 身分驗證與存取控制&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;4-身分驗證與存取控制&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#4-%e8%ba%ab%e5%88%86%e9%a9%97%e8%ad%89%e8%88%87%e5%ad%98%e5%8f%96%e6%8e%a7%e5%88%b6&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;4.1 密碼儲存&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;41-密碼儲存&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#41-%e5%af%86%e7%a2%bc%e5%84%b2%e5%ad%98&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;伺服器絕不應以明文或可逆加密方式儲存密碼，也不應使用 MD5、SHA-1 或單次 SHA-256 等快速雜湊函式，因為現代 GPU 每秒可計算數十億次此類雜湊。正確做法是使用專為密碼設計、可調整成本的慢速雜湊函式，並為每個帳號產生獨立的隨機鹽值（Salt）：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Argon2id：2015 年密碼雜湊競賽（PHC）優勝者，兼具記憶體困難性與抗旁路攻擊能力，為目前首選。&lt;/li&gt;
+&lt;li&gt;scrypt：具記憶體困難性，可有效提高 ASIC/GPU 暴力破解成本。&lt;/li&gt;
+&lt;li&gt;bcrypt：歷史悠久且廣泛支援，但輸入長度上限為 72 位元組。&lt;/li&gt;
+&lt;li&gt;PBKDF2：符合 FIPS 規範，適用於有合規要求的環境，但需設定足夠高的迭代次數。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;4.2 多因素驗證與抗網路釣魚&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;42-多因素驗證與抗網路釣魚&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#42-%e5%a4%9a%e5%9b%a0%e7%b4%a0%e9%a9%97%e8%ad%89%e8%88%87%e6%8a%97%e7%b6%b2%e8%b7%af%e9%87%a3%e9%ad%9a&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;多因素驗證（MFA）能大幅降低帳號遭盜用的風險，但並非所有 MFA 都同等安全。簡訊驗證碼易受 SIM 卡挾持攻擊；TOTP 一次性密碼與推播通知則可能被即時代理型釣魚網站（Adversary-in-the-Middle）或「MFA 疲勞轟炸」所繞過。基於 FIDO2/WebAuthn 的通行密鑰（Passkeys）與硬體安全金鑰，則利用公開金鑰密碼學並將憑證綁定於網站來源（Origin），使釣魚網站無法取得可重放的驗證資訊，是目前抗網路釣魚能力最強的方案。&lt;/p&gt;
+&lt;h3&gt;4.3 授權與最小權限原則&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;43-授權與最小權限原則&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#43-%e6%8e%88%e6%ac%8a%e8%88%87%e6%9c%80%e5%b0%8f%e6%ac%8a%e9%99%90%e5%8e%9f%e5%89%87&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;身分驗證回答「你是誰」，授權則回答「你能做什麼」。最小權限原則（Principle of Least Privilege）要求每個使用者、服務與程序只擁有完成任務所需的最小權限。常見的授權模型包括角色型存取控制（RBAC）與屬性型存取控制（ABAC）。在 Web 應用中，「不安全的直接物件參照」（IDOR）與存取控制失效長期名列 OWASP Top 10 首位，其根源多半是伺服器端未對每一次請求驗證資源擁有權。授權檢查必須在伺服器端執行，且預設拒絕（Deny by Default）。&lt;/p&gt;
+&lt;h2&gt;5. 密碼學實務&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;5-密碼學實務&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#5-%e5%af%86%e7%a2%bc%e5%ad%b8%e5%af%a6%e5%8b%99&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;密碼學是安全的基石，但也是最容易「用錯」的領域。一般原則是：不要自行設計演算法或協定，應使用經過廣泛審查的高階函式庫（如 libsodium、Google Tink），並遵循以下建議：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;傳輸加密：使用 TLS 1.3，停用 TLS 1.0/1.1 與不安全的加密套件；搭配 HSTS 防止降級攻擊。&lt;/li&gt;
+&lt;li&gt;對稱加密：使用具身分驗證的加密模式（AEAD），如 AES-GCM 或 ChaCha20-Poly1305；切勿重複使用同一組金鑰與 Nonce。&lt;/li&gt;
+&lt;li&gt;隨機數：一律使用作業系統提供的密碼學安全亂數產生器（CSPRNG），而非一般用途的亂數函式。&lt;/li&gt;
+&lt;li&gt;金鑰管理：金鑰不應寫死在原始碼或設定檔中，應存放於 KMS、HSM 或秘密管理系統，並建立輪替機制。&lt;/li&gt;
+&lt;li&gt;比較驗證值：使用常數時間比較函式，避免計時旁路攻擊（Timing Attack）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;5.1 後量子密碼學的遷移&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;51-後量子密碼學的遷移&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#51-%e5%be%8c%e9%87%8f%e5%ad%90%e5%af%86%e7%a2%bc%e5%ad%b8%e7%9a%84%e9%81%b7%e7%a7%bb&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;足夠大規模的量子電腦一旦問世，Shor 演算法將能破解 RSA 與橢圓曲線密碼學。由於攻擊者可能「先收集、後解密」（Harvest Now, Decrypt Later），需要長期保密的資料已面臨現實風險。美國 NIST 已於 2024 年發布首批後量子密碼標準：FIPS 203（ML-KEM，金鑰封裝）、FIPS 204（ML-DSA，數位簽章）與 FIPS 205（SLH-DSA，雜湊式簽章）。主流瀏覽器與 TLS 實作已開始部署結合傳統 X25519 與 ML-KEM 的混合式金鑰交換。組織應盤點自身的密碼學資產，並追求「密碼敏捷性」（Crypto Agility），使演算法能在不大幅改寫系統的情況下替換。&lt;/p&gt;
+&lt;h2&gt;6. 軟體供應鏈安全&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;6-軟體供應鏈安全&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#6-%e8%bb%9f%e9%ab%94%e4%be%9b%e6%87%89%e9%8f%88%e5%ae%89%e5%85%a8&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;現代應用程式中，自行撰寫的程式碼往往只佔一小部分，其餘來自開源套件與第三方元件。這使得供應鏈成為高價值攻擊目標。2020 年的 SolarWinds 事件中，攻擊者入侵建置環境，在合法簽章的更新中植入後門；2024 年揭露的 xz-utils 後門（CVE-2024-3094）則顯示，攻擊者可能花費數年經營開源專案的維護者身分，再將惡意程式碼混入發行版本。該後門因一名工程師察覺 SSH 登入延遲異常而在大規模擴散前被發現。&lt;/p&gt;
+&lt;p&gt;強化供應鏈安全的實務做法包括：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;產生並維護軟體物料清單（SBOM，如 SPDX 或 CycloneDX 格式），以便在新漏洞揭露時快速評估影響範圍。&lt;/li&gt;
+&lt;li&gt;鎖定相依套件版本並驗證雜湊值，防範相依性混淆（Dependency Confusion）與名稱搶註（Typosquatting）攻擊。&lt;/li&gt;
+&lt;li&gt;依循 SLSA 框架強化建置流程，產生可驗證的建置來源證明（Provenance），並追求可重現建置（Reproducible Builds）。&lt;/li&gt;
+&lt;li&gt;使用 Sigstore 等工具對產出物進行簽章與驗證。&lt;/li&gt;
+&lt;li&gt;在 CI/CD 流程中整合軟體組成分析（SCA）、靜態分析（SAST）與秘密掃描，並保護 CI 系統本身的憑證與權限。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;7. 零信任架構&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;7-零信任架構&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#7-%e9%9b%b6%e4%bf%a1%e4%bb%bb%e6%9e%b6%e6%a7%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;傳統的「城堡與護城河」模型假設網路內部是可信的，一旦攻擊者突破邊界防火牆，即可在內網橫向移動。隨著雲端服務、遠端辦公與行動裝置普及，網路邊界已逐漸消失。零信任架構（Zero Trust Architecture，參見 NIST SP 800-207）的核心理念是「永不信任，持續驗證」，其主要原則包括：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;不以網路位置作為信任依據：內網請求與外網請求同樣需要驗證與授權。&lt;/li&gt;
+&lt;li&gt;以身分與裝置狀態為中心：每次存取決策都綜合考量使用者身分、裝置健康狀態、地點與行為風險。&lt;/li&gt;
+&lt;li&gt;逐次授權與最小權限：存取權限以工作階段為單位核發，並限定於特定資源。&lt;/li&gt;
+&lt;li&gt;微分段（Micro-segmentation）：將網路與工作負載細分，限制橫向移動的範圍。&lt;/li&gt;
+&lt;li&gt;假設已遭入侵（Assume Breach）：持續監控、記錄所有存取，並以此為前提設計防護。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;在服務對服務的通訊中，零信任通常透過雙向 TLS（mTLS）與工作負載身分（如 SPIFFE）實現，確保每個微服務都能驗證對方的身分，而非僅依賴網路 ACL。&lt;/p&gt;
+&lt;h2&gt;8. 偵測與事件應變&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;8-偵測與事件應變&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#8-%e5%81%b5%e6%b8%ac%e8%88%87%e4%ba%8b%e4%bb%b6%e6%87%89%e8%ae%8a&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;縱深防禦的最後一層，是承認預防終將失敗，並確保能及時發現與應變。有效的偵測能力建立在完整且可信的日誌之上：身分驗證事件、權限變更、管理操作、網路連線與端點行為都應集中收集至 SIEM 平台，並妥善保護日誌的完整性，避免攻擊者事後抹除痕跡。端點偵測與回應（EDR）工具則能捕捉程序行為、記憶體注入等異常活動。&lt;/p&gt;
+&lt;p&gt;事件應變應預先規劃，而非事發時臨場發揮。一般流程包含準備、偵測與分析、遏制、根除與復原，以及事後檢討等階段。組織應定期進行桌上演練與紅隊演練，驗證應變計畫的可行性；同時維持離線且經過還原測試的備份，這是對抗勒索軟體最關鍵的防線之一。&lt;/p&gt;
+&lt;h2&gt;9. 結論&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;9-結論&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#9-%e7%b5%90%e8%ab%96&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;計算機安全的本質是在不確定性中管理風險。從記憶體安全語言、抗釣魚的身分驗證、正確使用的密碼學、可驗證的供應鏈，到零信任架構與完善的偵測應變，每一層都無法單獨提供完整保護，但層層疊加後，能顯著提高攻擊成本並縮小損害範圍。安全也不僅是技術問題，更涉及流程、文化與持續改進。將安全納入軟體開發生命週期的每個階段（Secure by Design），並以明確的威脅模型引導投資，才是建立韌性系統的長久之道。&lt;/p&gt;
+&lt;h2&gt;參考資料&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;參考資料&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%8f%83%e8%80%83%e8%b3%87%e6%96%99&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;NIST SP 800-207, Zero Trust Architecture, 2020.&lt;/li&gt;
+&lt;li&gt;NIST SP 800-63B, Digital Identity Guidelines: Authentication and Lifecycle Management.&lt;/li&gt;
+&lt;li&gt;NIST FIPS 203 / 204 / 205, Post-Quantum Cryptography Standards, 2024.&lt;/li&gt;
+&lt;li&gt;OWASP Top 10 與 OWASP Password Storage Cheat Sheet.&lt;/li&gt;
+&lt;li&gt;SLSA (Supply-chain Levels for Software Artifacts) 規範。&lt;/li&gt;
+&lt;li&gt;CISA, The Case for Memory Safe Roadmaps, 2023.&lt;/li&gt;
+&lt;/ul&gt;
+
+      </description>
+    </item>
     
     <item>
       <title>從電晶體到資料中心：現代計算機結構技術解析</title>

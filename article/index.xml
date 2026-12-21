@@ -5,7 +5,7 @@
     <description>Recent content in Article on Jin Chen</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 12:35:29 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 10:03:32 +0800</lastBuildDate>
     
 	  <atom:link href="https://jinchen0316.github.io/article/index.xml" rel="self" type="application/rss+xml" />
     
@@ -14,6 +14,379 @@
         
       
     
+    
+    <item>
+      <title>縱深防禦：現代軟體系統的計算機安全實務</title>
+      <link>https://jinchen0316.github.io/article/computer-security/</link>
+      <pubDate>Mon, 21 Dec 2026 10:03:32 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/computer-security/</guid>
+      <description>
+        
+        
+        &lt;p&gt;摘要：計算機安全已不再是單一產品或單一防線所能解決的問題。本文從威脅建模出發，依序探討記憶體安全、身分驗證與存取控制、密碼學實務、軟體供應鏈安全、零信任架構，以及偵測與事件應變等主題，說明各層防護的技術原理、常見失誤與實務建議，並主張以「縱深防禦（Defense in Depth）」作為系統設計的核心原則。&lt;/p&gt;
+&lt;h2&gt;1. 引言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;1-引言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#1-%e5%bc%95%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;軟體系統的複雜度持續攀升：一個典型的網路服務可能同時依賴數百個開源套件、多個雲端服務與分散式的身分系統。攻擊者只需找到一個薄弱環節即可入侵，而防禦者卻必須照顧到整個攻擊面。這種不對稱性意味著任何單一控制措施終將失效，因此安全設計的目標並非追求「不可攻破」，而是讓每一層防護在失效時仍能限縮損害、延緩攻擊並留下可偵測的痕跡。&lt;/p&gt;
+&lt;p&gt;資訊安全的三大基本目標通常以 CIA 三元組表示：機密性（Confidentiality）、完整性（Integrity）與可用性（Availability）。本文所討論的各項技術，皆可視為在特定威脅模型下維護這三項性質的手段。&lt;/p&gt;
+&lt;h2&gt;2. 威脅建模與攻擊面分析&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;2-威脅建模與攻擊面分析&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#2-%e5%a8%81%e8%84%85%e5%bb%ba%e6%a8%a1%e8%88%87%e6%94%bb%e6%93%8a%e9%9d%a2%e5%88%86%e6%9e%90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;威脅建模（Threat Modeling）是安全工程的起點，其核心問題是：我們在保護什麼？誰可能攻擊？攻擊者具備什麼能力？若防護失效會造成什麼後果？在缺乏明確威脅模型的情況下，安全投資往往流於直覺，導致資源錯置。&lt;/p&gt;
+&lt;p&gt;業界常用的 STRIDE 模型將威脅分為六類，可作為系統性盤點的檢查清單：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Spoofing（偽冒）：冒用他人身分，對應防護為身分驗證。&lt;/li&gt;
+&lt;li&gt;Tampering（竄改）：未經授權修改資料或程式碼，對應防護為完整性保護。&lt;/li&gt;
+&lt;li&gt;Repudiation（否認）：行為者否認其所做的操作，對應防護為稽核日誌與不可否認性。&lt;/li&gt;
+&lt;li&gt;Information Disclosure（資訊洩漏）：敏感資料外洩，對應防護為加密與存取控制。&lt;/li&gt;
+&lt;li&gt;Denial of Service（阻斷服務）：使系統無法提供服務，對應防護為限流與資源隔離。&lt;/li&gt;
+&lt;li&gt;Elevation of Privilege（權限提升）：取得超出授權的權限，對應防護為最小權限與沙箱。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;實務上，建議在系統設計階段繪製資料流程圖（Data Flow Diagram），標示出所有信任邊界（Trust Boundary）——例如使用者瀏覽器與伺服器之間、應用程式與資料庫之間、內部服務與第三方 API 之間。每一個跨越信任邊界的資料流，都是需要驗證輸入、驗證身分與記錄行為的位置。&lt;/p&gt;
+&lt;h2&gt;3. 記憶體安全&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;3-記憶體安全&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#3-%e8%a8%98%e6%86%b6%e9%ab%94%e5%ae%89%e5%85%a8&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在以 C 與 C++ 撰寫的系統中，記憶體安全漏洞長期佔據嚴重漏洞的最大宗。Microsoft 與 Google Chromium 團隊均曾公開指出，其產品中約七成的嚴重安全漏洞與記憶體安全有關。這類漏洞包括緩衝區溢位（Buffer Overflow）、釋放後使用（Use-After-Free）、重複釋放（Double Free）、越界讀取（Out-of-Bounds Read）與整數溢位等。&lt;/p&gt;
+&lt;h3&gt;3.1 典型範例：堆疊緩衝區溢位&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;31-典型範例堆疊緩衝區溢位&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#31-%e5%85%b8%e5%9e%8b%e7%af%84%e4%be%8b%e5%a0%86%e7%96%8a%e7%b7%a9%e8%a1%9d%e5%8d%80%e6%ba%a2%e4%bd%8d&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;以下程式碼將使用者輸入複製到固定大小的堆疊緩衝區，卻未檢查長度：&lt;/p&gt;
+&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
+
+&lt;div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-c&#34; data-lang=&#34;c&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;void&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;greet&lt;/span&gt;(&lt;span style=&#34;color:#66d9ef&#34;&gt;const&lt;/span&gt; &lt;span style=&#34;color:#66d9ef&#34;&gt;char&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;*&lt;/span&gt;name) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;char&lt;/span&gt; buf[&lt;span style=&#34;color:#ae81ff&#34;&gt;16&lt;/span&gt;];
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#a6e22e&#34;&gt;strcpy&lt;/span&gt;(buf, name);   &lt;span style=&#34;color:#75715e&#34;&gt;/* 未檢查長度，可能覆寫返回位址 */&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;Hello, %s&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;, buf);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0&#34;&gt;
+  &lt;button
+    class=&#34;hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50&#34;
+    title=&#34;Copy code&#34;
+    aria-label=&#34;Copy code&#34;
+    data-copied-label=&#34;Copied!&#34;
+  &gt;
+    &lt;div class=&#34;hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4&#34;&gt;&lt;/div&gt;
+&lt;div class=&#34;hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4&#34;&gt;&lt;/div&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;當 name 長度超過 15 個位元組時，多出的資料會覆寫堆疊上相鄰的內容，包括函式的返回位址。攻擊者可藉此劫持程式控制流程。修正方式是使用具長度限制的函式（如 snprintf），並在信任邊界上明確驗證輸入長度。2014 年的 Heartbleed（CVE-2014-0160）則是越界讀取的經典案例：OpenSSL 未驗證心跳封包中宣告的長度，導致伺服器記憶體內容（含私鑰與工作階段資料）外洩。&lt;/p&gt;
+&lt;h3&gt;3.2 系統層緩解機制&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;32-系統層緩解機制&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#32-%e7%b3%bb%e7%b5%b1%e5%b1%a4%e7%b7%a9%e8%a7%a3%e6%a9%9f%e5%88%b6&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;由於不可能消除所有程式錯誤，作業系統與編譯器提供了多種緩解機制，以提高漏洞利用的難度：&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;緩解機制&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;原理&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;主要對抗的攻擊&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Stack Canary&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;在返回位址前放置隨機值，函式返回前檢查是否被改寫&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;堆疊緩衝區溢位&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;DEP / NX&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;將資料區段標記為不可執行&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;直接注入並執行 shellcode&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;ASLR&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;隨機化程式、函式庫、堆積與堆疊的載入位址&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;依賴固定位址的 ROP 攻擊&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;CFI（控制流完整性）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;限制間接跳躍只能前往合法目標&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;ROP / JOP 控制流劫持&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Shadow Stack（如 Intel CET）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;以硬體保護的獨立堆疊儲存返回位址&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;返回位址覆寫&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;記憶體標記（如 ARM MTE）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;為指標與記憶體區塊加上標籤並於存取時比對&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;釋放後使用、越界存取&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3&gt;3.3 根本解法：記憶體安全語言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;33-根本解法記憶體安全語言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#33-%e6%a0%b9%e6%9c%ac%e8%a7%a3%e6%b3%95%e8%a8%98%e6%86%b6%e9%ab%94%e5%ae%89%e5%85%a8%e8%aa%9e%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;緩解機制只能提高攻擊成本，無法消除漏洞本身。近年各國資安機構（包括美國 CISA 與 NSA）皆呼籲軟體廠商制定記憶體安全路線圖，在新程式碼中優先採用 Rust、Go、Java、C# 等記憶體安全語言。Rust 透過所有權（Ownership）與借用檢查器（Borrow Checker）在編譯期排除資料競爭與懸置指標，同時維持接近 C 的效能，已被納入 Linux 核心與 Android 平台的開發。對於無法重寫的既有 C/C++ 程式碼，則可搭配模糊測試（Fuzzing）、AddressSanitizer 等工具持續找出錯誤。&lt;/p&gt;
+&lt;h2&gt;4. 身分驗證與存取控制&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;4-身分驗證與存取控制&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#4-%e8%ba%ab%e5%88%86%e9%a9%97%e8%ad%89%e8%88%87%e5%ad%98%e5%8f%96%e6%8e%a7%e5%88%b6&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;4.1 密碼儲存&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;41-密碼儲存&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#41-%e5%af%86%e7%a2%bc%e5%84%b2%e5%ad%98&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;伺服器絕不應以明文或可逆加密方式儲存密碼，也不應使用 MD5、SHA-1 或單次 SHA-256 等快速雜湊函式，因為現代 GPU 每秒可計算數十億次此類雜湊。正確做法是使用專為密碼設計、可調整成本的慢速雜湊函式，並為每個帳號產生獨立的隨機鹽值（Salt）：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Argon2id：2015 年密碼雜湊競賽（PHC）優勝者，兼具記憶體困難性與抗旁路攻擊能力，為目前首選。&lt;/li&gt;
+&lt;li&gt;scrypt：具記憶體困難性，可有效提高 ASIC/GPU 暴力破解成本。&lt;/li&gt;
+&lt;li&gt;bcrypt：歷史悠久且廣泛支援，但輸入長度上限為 72 位元組。&lt;/li&gt;
+&lt;li&gt;PBKDF2：符合 FIPS 規範，適用於有合規要求的環境，但需設定足夠高的迭代次數。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;4.2 多因素驗證與抗網路釣魚&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;42-多因素驗證與抗網路釣魚&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#42-%e5%a4%9a%e5%9b%a0%e7%b4%a0%e9%a9%97%e8%ad%89%e8%88%87%e6%8a%97%e7%b6%b2%e8%b7%af%e9%87%a3%e9%ad%9a&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;多因素驗證（MFA）能大幅降低帳號遭盜用的風險，但並非所有 MFA 都同等安全。簡訊驗證碼易受 SIM 卡挾持攻擊；TOTP 一次性密碼與推播通知則可能被即時代理型釣魚網站（Adversary-in-the-Middle）或「MFA 疲勞轟炸」所繞過。基於 FIDO2/WebAuthn 的通行密鑰（Passkeys）與硬體安全金鑰，則利用公開金鑰密碼學並將憑證綁定於網站來源（Origin），使釣魚網站無法取得可重放的驗證資訊，是目前抗網路釣魚能力最強的方案。&lt;/p&gt;
+&lt;h3&gt;4.3 授權與最小權限原則&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;43-授權與最小權限原則&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#43-%e6%8e%88%e6%ac%8a%e8%88%87%e6%9c%80%e5%b0%8f%e6%ac%8a%e9%99%90%e5%8e%9f%e5%89%87&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;身分驗證回答「你是誰」，授權則回答「你能做什麼」。最小權限原則（Principle of Least Privilege）要求每個使用者、服務與程序只擁有完成任務所需的最小權限。常見的授權模型包括角色型存取控制（RBAC）與屬性型存取控制（ABAC）。在 Web 應用中，「不安全的直接物件參照」（IDOR）與存取控制失效長期名列 OWASP Top 10 首位，其根源多半是伺服器端未對每一次請求驗證資源擁有權。授權檢查必須在伺服器端執行，且預設拒絕（Deny by Default）。&lt;/p&gt;
+&lt;h2&gt;5. 密碼學實務&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;5-密碼學實務&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#5-%e5%af%86%e7%a2%bc%e5%ad%b8%e5%af%a6%e5%8b%99&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;密碼學是安全的基石，但也是最容易「用錯」的領域。一般原則是：不要自行設計演算法或協定，應使用經過廣泛審查的高階函式庫（如 libsodium、Google Tink），並遵循以下建議：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;傳輸加密：使用 TLS 1.3，停用 TLS 1.0/1.1 與不安全的加密套件；搭配 HSTS 防止降級攻擊。&lt;/li&gt;
+&lt;li&gt;對稱加密：使用具身分驗證的加密模式（AEAD），如 AES-GCM 或 ChaCha20-Poly1305；切勿重複使用同一組金鑰與 Nonce。&lt;/li&gt;
+&lt;li&gt;隨機數：一律使用作業系統提供的密碼學安全亂數產生器（CSPRNG），而非一般用途的亂數函式。&lt;/li&gt;
+&lt;li&gt;金鑰管理：金鑰不應寫死在原始碼或設定檔中，應存放於 KMS、HSM 或秘密管理系統，並建立輪替機制。&lt;/li&gt;
+&lt;li&gt;比較驗證值：使用常數時間比較函式，避免計時旁路攻擊（Timing Attack）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;5.1 後量子密碼學的遷移&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;51-後量子密碼學的遷移&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#51-%e5%be%8c%e9%87%8f%e5%ad%90%e5%af%86%e7%a2%bc%e5%ad%b8%e7%9a%84%e9%81%b7%e7%a7%bb&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;足夠大規模的量子電腦一旦問世，Shor 演算法將能破解 RSA 與橢圓曲線密碼學。由於攻擊者可能「先收集、後解密」（Harvest Now, Decrypt Later），需要長期保密的資料已面臨現實風險。美國 NIST 已於 2024 年發布首批後量子密碼標準：FIPS 203（ML-KEM，金鑰封裝）、FIPS 204（ML-DSA，數位簽章）與 FIPS 205（SLH-DSA，雜湊式簽章）。主流瀏覽器與 TLS 實作已開始部署結合傳統 X25519 與 ML-KEM 的混合式金鑰交換。組織應盤點自身的密碼學資產，並追求「密碼敏捷性」（Crypto Agility），使演算法能在不大幅改寫系統的情況下替換。&lt;/p&gt;
+&lt;h2&gt;6. 軟體供應鏈安全&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;6-軟體供應鏈安全&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#6-%e8%bb%9f%e9%ab%94%e4%be%9b%e6%87%89%e9%8f%88%e5%ae%89%e5%85%a8&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;現代應用程式中，自行撰寫的程式碼往往只佔一小部分，其餘來自開源套件與第三方元件。這使得供應鏈成為高價值攻擊目標。2020 年的 SolarWinds 事件中，攻擊者入侵建置環境，在合法簽章的更新中植入後門；2024 年揭露的 xz-utils 後門（CVE-2024-3094）則顯示，攻擊者可能花費數年經營開源專案的維護者身分，再將惡意程式碼混入發行版本。該後門因一名工程師察覺 SSH 登入延遲異常而在大規模擴散前被發現。&lt;/p&gt;
+&lt;p&gt;強化供應鏈安全的實務做法包括：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;產生並維護軟體物料清單（SBOM，如 SPDX 或 CycloneDX 格式），以便在新漏洞揭露時快速評估影響範圍。&lt;/li&gt;
+&lt;li&gt;鎖定相依套件版本並驗證雜湊值，防範相依性混淆（Dependency Confusion）與名稱搶註（Typosquatting）攻擊。&lt;/li&gt;
+&lt;li&gt;依循 SLSA 框架強化建置流程，產生可驗證的建置來源證明（Provenance），並追求可重現建置（Reproducible Builds）。&lt;/li&gt;
+&lt;li&gt;使用 Sigstore 等工具對產出物進行簽章與驗證。&lt;/li&gt;
+&lt;li&gt;在 CI/CD 流程中整合軟體組成分析（SCA）、靜態分析（SAST）與秘密掃描，並保護 CI 系統本身的憑證與權限。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;7. 零信任架構&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;7-零信任架構&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#7-%e9%9b%b6%e4%bf%a1%e4%bb%bb%e6%9e%b6%e6%a7%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;傳統的「城堡與護城河」模型假設網路內部是可信的，一旦攻擊者突破邊界防火牆，即可在內網橫向移動。隨著雲端服務、遠端辦公與行動裝置普及，網路邊界已逐漸消失。零信任架構（Zero Trust Architecture，參見 NIST SP 800-207）的核心理念是「永不信任，持續驗證」，其主要原則包括：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;不以網路位置作為信任依據：內網請求與外網請求同樣需要驗證與授權。&lt;/li&gt;
+&lt;li&gt;以身分與裝置狀態為中心：每次存取決策都綜合考量使用者身分、裝置健康狀態、地點與行為風險。&lt;/li&gt;
+&lt;li&gt;逐次授權與最小權限：存取權限以工作階段為單位核發，並限定於特定資源。&lt;/li&gt;
+&lt;li&gt;微分段（Micro-segmentation）：將網路與工作負載細分，限制橫向移動的範圍。&lt;/li&gt;
+&lt;li&gt;假設已遭入侵（Assume Breach）：持續監控、記錄所有存取，並以此為前提設計防護。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;在服務對服務的通訊中，零信任通常透過雙向 TLS（mTLS）與工作負載身分（如 SPIFFE）實現，確保每個微服務都能驗證對方的身分，而非僅依賴網路 ACL。&lt;/p&gt;
+&lt;h2&gt;8. 偵測與事件應變&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;8-偵測與事件應變&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#8-%e5%81%b5%e6%b8%ac%e8%88%87%e4%ba%8b%e4%bb%b6%e6%87%89%e8%ae%8a&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;縱深防禦的最後一層，是承認預防終將失敗，並確保能及時發現與應變。有效的偵測能力建立在完整且可信的日誌之上：身分驗證事件、權限變更、管理操作、網路連線與端點行為都應集中收集至 SIEM 平台，並妥善保護日誌的完整性，避免攻擊者事後抹除痕跡。端點偵測與回應（EDR）工具則能捕捉程序行為、記憶體注入等異常活動。&lt;/p&gt;
+&lt;p&gt;事件應變應預先規劃，而非事發時臨場發揮。一般流程包含準備、偵測與分析、遏制、根除與復原，以及事後檢討等階段。組織應定期進行桌上演練與紅隊演練，驗證應變計畫的可行性；同時維持離線且經過還原測試的備份，這是對抗勒索軟體最關鍵的防線之一。&lt;/p&gt;
+&lt;h2&gt;9. 結論&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;9-結論&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#9-%e7%b5%90%e8%ab%96&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;計算機安全的本質是在不確定性中管理風險。從記憶體安全語言、抗釣魚的身分驗證、正確使用的密碼學、可驗證的供應鏈，到零信任架構與完善的偵測應變，每一層都無法單獨提供完整保護，但層層疊加後，能顯著提高攻擊成本並縮小損害範圍。安全也不僅是技術問題，更涉及流程、文化與持續改進。將安全納入軟體開發生命週期的每個階段（Secure by Design），並以明確的威脅模型引導投資，才是建立韌性系統的長久之道。&lt;/p&gt;
+&lt;h2&gt;參考資料&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;參考資料&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%8f%83%e8%80%83%e8%b3%87%e6%96%99&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;NIST SP 800-207, Zero Trust Architecture, 2020.&lt;/li&gt;
+&lt;li&gt;NIST SP 800-63B, Digital Identity Guidelines: Authentication and Lifecycle Management.&lt;/li&gt;
+&lt;li&gt;NIST FIPS 203 / 204 / 205, Post-Quantum Cryptography Standards, 2024.&lt;/li&gt;
+&lt;li&gt;OWASP Top 10 與 OWASP Password Storage Cheat Sheet.&lt;/li&gt;
+&lt;li&gt;SLSA (Supply-chain Levels for Software Artifacts) 規範。&lt;/li&gt;
+&lt;li&gt;CISA, The Case for Memory Safe Roadmaps, 2023.&lt;/li&gt;
+&lt;/ul&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>在加速與煞車之間：Dario Amodei 的人工智慧之路</title>
+      <link>https://jinchen0316.github.io/article/dario-amodei/</link>
+      <pubDate>Mon, 21 Dec 2026 10:02:32 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/dario-amodei/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;Anthropic 共同創辦人暨執行長，《時代》雜誌 2026 年度風雲人物&lt;/strong&gt;&lt;/p&gt;
+&lt;h2&gt;前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;前言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2026 年 11 月 19 日，Anthropic 在紐約那斯達克交易所敲鐘上市，募資約 810 億美元，刷新史上最大規模首次公開發行（IPO）紀錄，公司估值約 1.5 兆美元。幾週後，《時代》雜誌將站在這場盛事中心的人——Dario Amodei——選為 2026 年度風雲人物，並形容他是一個令人費解的矛盾體：他比幾乎任何人都更大聲地警告人工智慧的風險，卻同時領導著全球最前沿的 AI 公司之一。理解 Amodei，某種程度上就是理解這個時代面對 AI 時的兩難。&lt;/p&gt;
+&lt;h2&gt;從物理學到神經網路&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;從物理學到神經網路&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%be%9e%e7%89%a9%e7%90%86%e5%ad%b8%e5%88%b0%e7%a5%9e%e7%b6%93%e7%b6%b2%e8%b7%af&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Dario Gabriele Amodei 於 1983 年 1 月 13 日出生於美國舊金山。父親 Riccardo Amodei 是來自義大利托斯卡尼的皮革工匠，在 Dario 23 歲時因 C 型肝炎病逝。這段經歷常被認為深刻影響了他日後的世界觀：醫學進步的速度，直接關係著一個人的生死。&lt;/p&gt;
+&lt;p&gt;Amodei 在普林斯頓大學取得物理學博士學位，研究方向涉及生物物理與神經迴路，之後在史丹佛醫學院從事博士後研究。科學訓練讓他習慣以實驗數據與規模法則（scaling laws）思考問題——這種直覺後來成為他判斷 AI 發展軌跡的核心依據。&lt;/p&gt;
+&lt;h2&gt;百度、Google Brain 與 OpenAI&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;百度google-brain-與-openai&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%99%be%e5%ba%a6google-brain-%e8%88%87-openai&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;離開學術界後，Amodei 先後任職於百度與 Google Brain，參與語音辨識與深度學習研究。2016 年他加入 OpenAI，最終升任研究副總裁，主導了 GPT-2 與 GPT-3 等大型語言模型的開發，並是「基於人類回饋的強化學習」（RLHF）的共同發明者之一——這項技術日後成為 ChatGPT 與眾多對話式 AI 的關鍵基礎。&lt;/p&gt;
+&lt;p&gt;然而，隨著模型能力快速提升，Amodei 對於如何在商業化壓力下兼顧安全，與 OpenAI 的方向產生分歧。2021 年，他與妹妹 Daniela Amodei 以及另外五位 OpenAI 前資深成員一同離開，創立了 Anthropic。&lt;/p&gt;
+&lt;h2&gt;Anthropic：以安全為名的前沿實驗室&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;anthropic以安全為名的前沿實驗室&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#anthropic%e4%bb%a5%e5%ae%89%e5%85%a8%e7%82%ba%e5%90%8d%e7%9a%84%e5%89%8d%e6%b2%bf%e5%af%a6%e9%a9%97%e5%ae%a4&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Anthropic 從創立之初便將自身定位為一家「以安全為核心」的 AI 公司。其旗艦產品 Claude 建立在公司對「有幫助、誠實且無害」AI 系統的研究之上，並發展出「憲法式 AI」（Constitutional AI）等訓練方法——以一套明確寫下的原則來引導模型行為，而非完全仰賴人工標註。&lt;/p&gt;
+&lt;p&gt;Amodei 的核心論點常被概括為「如果強大的 AI 無論如何都會被開發出來，那麼由重視安全的人站在最前沿會更好」。為此，Anthropic 提出「負責任擴展政策」（Responsible Scaling Policy），將模型能力分級，承諾在達到特定風險門檻前必須先具備相應的防護措施。&lt;/p&gt;
+&lt;h2&gt;《慈愛的機器》：樂觀的另一面&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;慈愛的機器樂觀的另一面&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%85%88%e6%84%9b%e7%9a%84%e6%a9%9f%e5%99%a8%e6%a8%82%e8%a7%80%e7%9a%84%e5%8f%a6%e4%b8%80%e9%9d%a2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;外界常把 Amodei 視為 AI 悲觀論者，但他在 2024 年發表的長文〈Machines of Loving Grace〉（慈愛的機器）中描繪了極為樂觀的願景：強大的 AI 可能在短短數年內，將生物醫學、神經科學、經濟發展等領域推進數十年。他認為，正因為潛在的好處如此巨大，才更需要謹慎管理風險，避免一次重大災難斷送整個未來。&lt;/p&gt;
+&lt;p&gt;這種「既樂觀又憂慮」的雙重立場，正是 Amodei 思想最鮮明的特徵。&lt;/p&gt;
+&lt;h2&gt;2026：上市、延後與公開辯論&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;2026上市延後與公開辯論&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#2026%e4%b8%8a%e5%b8%82%e5%bb%b6%e5%be%8c%e8%88%87%e5%85%ac%e9%96%8b%e8%be%af%e8%ab%96&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2026 年是 Amodei 備受矚目的一年。在 IPO 之前，他坦言壓力大到影響睡眠，並透過每天早上餵家中的四隻雞、每日游泳、睡前遠離螢幕來紓壓。根據彭博億萬富翁指數，他的身家估計約 216 億美元。&lt;/p&gt;
+&lt;p&gt;同年 11 月底，他發表文章呼籲以立法放緩前沿 AI 的發展速度，並宣布 Anthropic 將下一代模型的預訓練延後至少六週，以強化模型權重的資安防護與對齊（alignment）品質。12 月，他在 CBS《60 分鐘》節目中表示，AI 是一種「更複雜、更難以預測的技術」，並呼籲業界領袖對安全抱持深切的關注；他也提到自己會向 Claude 徵詢公司決策的意見，但不希望 AI 被訓練成剝奪人們的自主性。&lt;/p&gt;
+&lt;h2&gt;爭議與批評&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;爭議與批評&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%88%ad%e8%ad%b0%e8%88%87%e6%89%b9%e8%a9%95&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Amodei 並非沒有批評者。有評論指出，他一方面倡議監管與放緩，另一方面公司的遊說與商業擴張卻持續加速；延後六週的預訓練，也被認為只是象徵性的一小步。《時代》的報導更揭露，部分 Anthropic 內部的對齊研究人員對安全進展的擔憂程度明顯高於 Amodei 本人。另一方面，加速派人士則認為他誇大了風險，可能藉由監管鞏固大型公司的領先地位。&lt;/p&gt;
+&lt;p&gt;這些批評從兩個方向同時湧來，恰恰說明了 Amodei 所處位置的困難：要在激烈的商業競爭中維持領先，又要說服世界相信自己是那個願意踩煞車的人。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;從舊金山皮革工匠之子，到全球最具影響力的科技領袖之一，Dario Amodei 的故事交織著科學家的嚴謹、創業者的野心與一種近乎沉重的歷史使命感。他押注於一個假設：人類能夠在享受 AI 帶來巨大好處的同時，避開其最危險的陷阱。這場賭注的結果尚未揭曉，但無論成敗，他所做的選擇，都將深刻影響 AI 如何被開發、如何被約束，以及最終如何改變我們的世界。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>與情緒同行</title>
+      <link>https://jinchen0316.github.io/article/living-with-emotions/</link>
+      <pubDate>Mon, 21 Dec 2026 10:01:32 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/living-with-emotions/</guid>
+      <description>
+        
+        
+        &lt;p&gt;清晨醒來，窗外下著細雨，心裡莫名地有些低落；午後收到朋友一則問候的訊息，嘴角又不自覺上揚；傍晚塞在車陣裡，煩躁一點一點累積。我們的一天，往往就是由這些大大小小的情緒串連而成。情緒像天氣，時晴時雨，從不徵求我們的同意便自行來去。然而，正是這些起伏，讓生命有了溫度與層次。&lt;/p&gt;
+&lt;h2&gt;情緒是訊息，不是敵人&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;情緒是訊息不是敵人&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%83%85%e7%b7%92%e6%98%af%e8%a8%8a%e6%81%af%e4%b8%8d%e6%98%af%e6%95%b5%e4%ba%ba&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;許多人習慣把情緒分成「好」與「壞」：快樂、興奮是好的，憤怒、悲傷、焦慮則是壞的，最好能避就避、能壓就壓。但若仔細想想，每一種情緒其實都在傳遞某種訊息。恐懼提醒我們留意危險，憤怒告訴我們界線被侵犯了，悲傷讓我們明白自己曾經珍惜過什麼，焦慮則催促我們為未知做好準備。&lt;/p&gt;
+&lt;p&gt;情緒本身沒有對錯，它們只是內心的信使。真正需要學習的，不是如何消滅情緒，而是如何聽懂它們想說的話。當我們把情緒視為敵人，就會耗費大量力氣與自己對抗；當我們把它當成訊息，才有機會從中認識真實的自己。&lt;/p&gt;
+&lt;h2&gt;壓抑的代價&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;壓抑的代價&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%a3%93%e6%8a%91%e7%9a%84%e4%bb%a3%e5%83%b9&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在講求「堅強」與「得體」的文化裡，我們常被教導不要哭、不要生氣、不要讓別人看出自己的脆弱。久而久之，許多人練就了一身「沒事」的本領。可是，被壓下去的情緒並不會憑空消失，它們只是換了個地方藏身——也許變成失眠、頭痛，也許在某個毫不相干的時刻突然爆發，傷了身邊最親近的人。&lt;/p&gt;
+&lt;p&gt;心理學上有一個常被提及的觀點：越是刻意不去想某件事，那件事反而越揮之不去。情緒也是如此。允許自己感受，往往才是讓情緒流過、走遠的開始。&lt;/p&gt;
+&lt;h2&gt;學習與情緒相處&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;學習與情緒相處&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%ad%b8%e7%bf%92%e8%88%87%e6%83%85%e7%b7%92%e7%9b%b8%e8%99%95&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;與情緒相處，第一步是「覺察」。在情緒湧上來的那一刻，試著停下來問自己：「我現在感覺到的是什麼？」是失望、是委屈，還是害怕？光是為情緒命名，就能讓我們從被情緒淹沒的狀態中，稍稍退後一步。&lt;/p&gt;
+&lt;p&gt;第二步是「接納」。告訴自己：「我會有這種感覺，是很正常的。」接納不代表認同所有因情緒而起的行為，而是承認情緒存在的合理性，不再因為「我不該這樣想」而再添一層自責。&lt;/p&gt;
+&lt;p&gt;第三步是「回應」。在理解情緒背後的需求之後，再選擇適當的方式處理：也許是找信任的人聊一聊，也許是出門散步、寫下心情，也許是鼓起勇氣，坦誠地向對方表達自己的感受。情緒來時我們無法選擇，但如何回應，始終掌握在自己手中。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;人之所以為人，不在於永遠平靜無波，而在於能夠喜、能夠怒、能夠哀、能夠樂。情緒讓我們在別人的故事裡落淚，在自己的困境中掙扎，也在跨越之後更懂得珍惜。&lt;/p&gt;
+&lt;p&gt;願我們都能少一點對情緒的批判，多一點對自己的溫柔。下一次，當情緒的浪潮再度襲來，不必急著逃開，不妨靜靜地陪它坐一會兒——因為那份感受，也是你生命的一部分。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>旅遊生態系：串連人、地方與產業的共生網絡</title>
+      <link>https://jinchen0316.github.io/article/tourism-ecosystem/</link>
+      <pubDate>Mon, 21 Dec 2026 10:00:32 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/tourism-ecosystem/</guid>
+      <description>
+        
+        
+        &lt;p&gt;提到旅遊，多數人首先想到的是美景、美食與住宿，但一趟完整的旅程背後，其實是一張由無數參與者交織而成的網絡。從規劃行程的線上平台、運送旅客的航空與交通業者、提供住宿的旅館與民宿，到在地導覽員、餐廳、手工藝店，乃至當地居民與自然環境，彼此相互依存、相互影響。這張網絡，就是所謂的「旅遊生態系」。&lt;/p&gt;
+&lt;h2&gt;一、什麼是旅遊生態系&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一什麼是旅遊生態系&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%80%e4%bb%80%e9%ba%bc%e6%98%af%e6%97%85%e9%81%8a%e7%94%9f%e6%85%8b%e7%b3%bb&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;「生態系」原是生物學概念，指生物與環境之間透過能量與物質流動所形成的平衡系統。借用到旅遊領域，旅遊生態系指的是所有與旅遊活動相關的利害關係人、資源與制度，如何在同一個場域中互動、交換價值並共同演化。它強調的不是單一企業的競爭力，而是整體系統的健康程度：當其中一環失衡，整個體系都可能受到波及。&lt;/p&gt;
+&lt;h2&gt;二、旅遊生態系的主要成員&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二旅遊生態系的主要成員&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%8c%e6%97%85%e9%81%8a%e7%94%9f%e6%85%8b%e7%b3%bb%e7%9a%84%e4%b8%bb%e8%a6%81%e6%88%90%e5%93%a1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;旅客：生態系的需求來源，其偏好與行為決定了市場走向。&lt;/li&gt;
+&lt;li&gt;供應端業者：包括住宿、餐飲、交通、景點與活動經營者，是旅遊體驗的直接提供者。&lt;/li&gt;
+&lt;li&gt;中介與數位平台：旅行社、線上訂房與訂票平台、社群媒體及評論網站，負責連結供需並傳遞資訊。&lt;/li&gt;
+&lt;li&gt;公部門：中央與地方政府、觀光主管機關，負責政策制定、基礎建設與目的地行銷。&lt;/li&gt;
+&lt;li&gt;在地社區與居民：旅遊發生的場域主人，承擔觀光帶來的利益，也承受擁擠、物價上漲等衝擊。&lt;/li&gt;
+&lt;li&gt;自然與文化資源：山林海洋、歷史建築、節慶與生活方式，是吸引旅客的根本資產。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;三、數位科技重塑生態系&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三數位科技重塑生態系&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%89%e6%95%b8%e4%bd%8d%e7%a7%91%e6%8a%80%e9%87%8d%e5%a1%91%e7%94%9f%e6%85%8b%e7%b3%bb&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;過去十多年來，數位科技徹底改變了旅遊生態系的運作方式。旅客能在手機上比價、訂房、預約體驗並即時分享心得；共享住宿與共乘服務讓一般民眾也成為供應者；大數據與人工智慧則協助業者預測需求、動態定價，並提供個人化推薦。這些變化降低了進入門檻，讓小型業者也有機會被看見，但也使流量與話語權集中於少數大型平台，形成新的權力結構。&lt;/p&gt;
+&lt;h2&gt;四、生態系面臨的挑戰&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四生態系面臨的挑戰&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%9b%9b%e7%94%9f%e6%85%8b%e7%b3%bb%e9%9d%a2%e8%87%a8%e7%9a%84%e6%8c%91%e6%88%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;旅遊生態系的繁榮並非沒有代價。熱門景點的「過度觀光」造成交通壅塞、環境破壞與居民生活品質下降；觀光收益若多流向外地資本，在地社區反而難以受惠；氣候變遷帶來的極端天氣、海平面上升與生物多樣性流失，也威脅著許多以自然景觀為賣點的目的地。此外，疫情期間全球旅遊幾近停擺，更暴露出過度依賴觀光的地區經濟有多脆弱。&lt;/p&gt;
+&lt;h2&gt;五、邁向永續與共好&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五邁向永續與共好&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%94%e9%82%81%e5%90%91%e6%b0%b8%e7%ba%8c%e8%88%87%e5%85%b1%e5%a5%bd&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;一個健康的旅遊生態系，應該讓旅客、業者、居民與環境都能長期受益。實踐上可以從幾個方向著手：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;分散客流：推廣淡季旅遊與次要景點，以預約制或總量管制減輕熱點壓力。&lt;/li&gt;
+&lt;li&gt;在地優先：鼓勵旅客選擇在地經營的住宿、餐飲與導覽，讓收益留在社區。&lt;/li&gt;
+&lt;li&gt;低碳旅行：發展大眾運輸、自行車與步行路線，推動綠色旅宿與減塑行動。&lt;/li&gt;
+&lt;li&gt;社區參與：讓居民參與觀光規劃與決策，將文化保存與產業發展結合。&lt;/li&gt;
+&lt;li&gt;數據共享：公私部門合作建立旅遊數據平台，作為管理與決策的依據。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;六、旅客也是生態系的一份子&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;六旅客也是生態系的一份子&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%85%ad%e6%97%85%e5%ae%a2%e4%b9%9f%e6%98%af%e7%94%9f%e6%85%8b%e7%b3%bb%e7%9a%84%e4%b8%80%e4%bb%bd%e5%ad%90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;旅遊生態系的改變，不只仰賴政府與業者，每一位旅客的選擇同樣舉足輕重。尊重在地文化與規範、不留痕跡地親近自然、願意為負責任的旅遊產品付出合理價格，都是讓生態系更健康的具體行動。當旅客從「消費者」轉變為「參與者」，旅行便不再只是單向的索取，而是一種與地方建立關係、彼此滋養的過程。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;旅遊生態系就像一座森林，每一棵樹、每一株草都有其位置與功能。唯有各方參與者理解彼此的連結，在追求經濟效益的同時兼顧社會公平與環境承載力，旅遊產業才能真正走向永續，讓美好的風景與人情，代代相傳。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>Circle：打造「網際網路金融系統」的穩定幣巨頭</title>
+      <link>https://jinchen0316.github.io/article/circle/</link>
+      <pubDate>Mon, 21 Dec 2026 09:59:32 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/circle/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從USDC發行商到鏈上金融基礎設施平台的轉型之路（截至2026年12月）&lt;/strong&gt;&lt;/p&gt;
+&lt;h2&gt;前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;前言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在加密貨幣產業中，若說有哪一家公司最積極地把區塊鏈技術推向主流金融體系，Circle 必定名列前茅。作為全球第二大穩定幣 USDC 的發行商，Circle 一直以「合規」與「透明」作為核心定位，試圖在傳統金融與數位資產之間搭起一座橋樑。2025年在紐約證券交易所掛牌上市後（股票代號：CRCL），Circle 更成為全球首批公開上市的穩定幣發行公司之一，其一舉一動都備受市場與監管機構關注。&lt;/p&gt;
+&lt;h2&gt;創立與發展歷程&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;創立與發展歷程&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%89%b5%e7%ab%8b%e8%88%87%e7%99%bc%e5%b1%95%e6%ad%b7%e7%a8%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Circle 由 Jeremy Allaire 與 Sean Neville 於2013年共同創立。Allaire 是網路產業的老將，早年曾參與創辦 Allaire Corporation 與 Brightcove，至今仍擔任 Circle 的共同創辦人、執行長暨董事會主席。公司早期以消費者端的支付與比特幣相關服務起家，但很快便將重心轉向更具長期潛力的方向——以美元為基礎的數位貨幣。&lt;/p&gt;
+&lt;p&gt;2018年，Circle 與 Coinbase 合作推出 USDC，這是一種與美元1:1掛鉤、由現金及短期美國公債等資產全額儲備支撐的穩定幣。此後數年間，Circle 經歷了不少起伏：2022年原訂透過 SPAC 上市的計畫告吹；2023年矽谷銀行（SVB）倒閉時，因部分儲備存放於該行，USDC 一度短暫脫鉤，所幸隨後迅速恢復。這些經驗促使 Circle 進一步強化儲備管理，如今絕大部分 USDC 儲備存放於由貝萊德（BlackRock）管理的 Circle Reserve Fund，並由紐約梅隆銀行（BNY）擔任主要託管機構。&lt;/p&gt;
+&lt;p&gt;2025年6月，Circle 成功於紐約證券交易所上市；同年7月，美國通過針對支付型穩定幣的《GENIUS法案》，為產業建立了聯邦層級的監管框架，也讓長期主打合規路線的 Circle 獲得明確的制度紅利。&lt;/p&gt;
+&lt;h2&gt;核心產品與平台&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;核心產品與平台&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%a0%b8%e5%bf%83%e7%94%a2%e5%93%81%e8%88%87%e5%b9%b3%e5%8f%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;USDC 與 EURC&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;usdc-與-eurc&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#usdc-%e8%88%87-eurc&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;USDC 是 Circle 最核心的產品，可在多條公鏈上流通，廣泛應用於加密貨幣交易、跨境支付、商家收款及去中心化金融（DeFi）。除美元穩定幣外，Circle 亦發行以歐元計價的 EURC，並已依照歐盟《加密資產市場法規》（MiCA）取得合規地位。&lt;/p&gt;
+&lt;h3&gt;Circle 支付網路（CPN）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;circle-支付網路cpn&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#circle-%e6%94%af%e4%bb%98%e7%b6%b2%e8%b7%afcpn&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;CPN 旨在連結全球金融機構，讓銀行、支付業者與匯款公司能透過 USDC 進行即時結算，並於當地以法定貨幣出金。例如，跨境支付業者 Nium 已與 Circle 合作，將 USDC 結算接入其覆蓋190多個國家的付款網路。&lt;/p&gt;
+&lt;h3&gt;Arc 區塊鏈&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;arc-區塊鏈&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#arc-%e5%8d%80%e5%a1%8a%e9%8f%88&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Arc 是 Circle 自行開發、專為穩定幣金融應用設計的區塊鏈網路。其驗證者陣容相當亮眼，除 Circle 外，還包括貝萊德、美國證券集中保管結算公司（DTCC）、洲際交易所（ICE）、Mastercard、Visa、渣打銀行等大型金融機構。2026年，Circle 進行了 ARC 代幣預售，為公司帶來可觀的新收入來源。&lt;/p&gt;
+&lt;h3&gt;AI 代理經濟（Agent Stack）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;ai-代理經濟agent-stack&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#ai-%e4%bb%a3%e7%90%86%e7%b6%93%e6%bf%9fagent-stack&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Circle 近年也積極布局「AI 代理支付」領域。2026年5月推出的 Agent Stack 提供代理錢包、代理市集等工具，讓開發者與商家能以 USDC 建立、資助並變現由 AI 代理驅動的經濟活動。執行長 Allaire 將此描述為 AI 平台與經濟作業系統融合而成的「新網際網路堆疊」。&lt;/p&gt;
+&lt;h2&gt;商業模式&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;商業模式&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%95%86%e6%a5%ad%e6%a8%a1%e5%bc%8f&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Circle 的主要收入來源是「儲備收益」：用戶持有的 USDC 背後對應著等值的美元資產，Circle 將這些儲備投資於短期美國公債與現金等低風險資產，並賺取利息。然而，這筆收益中有相當大的比例須分潤給通路夥伴，其中最主要的就是 Coinbase。根據 Circle 的說明，2026年上半年公司約有14億美元營收，其中約8.19億美元支付給 USDC 分銷夥伴及交易成本，另約4.73億美元再投入基礎設施、合規與產品研發，最終每1美元營收約僅保留7美分淨利。&lt;/p&gt;
+&lt;p&gt;也因此，Circle 正積極推動收入多元化，透過 CPN 交易費、平台服務、Arc 網路與代幣相關收入等「其他收入」，降低對利率與單一通路的依賴。&lt;/p&gt;
+&lt;h2&gt;2026年營運表現&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;2026年營運表現&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#2026%e5%b9%b4%e7%87%9f%e9%81%8b%e8%a1%a8%e7%8f%be&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;根據 Circle 於2026年11月4日公布的第三季財報，公司當季總營收與儲備收益達8.65億美元，年增17%；調整後 EBITDA 為3.17億美元，年增85%，利潤率達70%。其中，ARC 代幣預售貢獻約1.82億美元收入，使「其他收入」大幅成長。&lt;/p&gt;
+&lt;p&gt;不過，儲備收益則因利率下滑而年減8%至6.58億美元。季末 USDC 流通量約739億美元，與前一年持平，反映數位資產市場整體表現疲軟。值得注意的是，USDC 的鏈上交易量年增49%至13.9兆美元，占全體穩定幣交易量的79%（前一年為66%）。管理層強調，每一美元 USDC 在該季平均周轉約190次，約為次大穩定幣的10倍——換言之，USDC 的「存量」雖未明顯成長，「流量」卻大幅擴張。&lt;/p&gt;
+&lt;p&gt;在合作與監管方面，Circle 於2026年也取得多項進展：渣打銀行與 BNY 先後提供 USDC 鑄造與贖回服務；Circle 取得美國聯邦信託銀行執照的最終核准，並獲紐約州金融服務署核准設立 Circle New York Trust；歐洲銀行管理局（EBA）亦宣布自2026年11月起將 Circle 法國子公司發行的 USDC 納入直接監管。此外，洲際交易所旗下的 ICE Futures U.S. 宣布自2026年12月21日起接受 USDC 作為加密期貨的保證金，象徵 USDC 正逐步融入受監管的傳統金融市場基礎設施。&lt;/p&gt;
+&lt;h2&gt;挑戰與風險&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;挑戰與風險&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%8c%91%e6%88%b0%e8%88%87%e9%a2%a8%e9%9a%aa&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;儘管前景亮眼，Circle 仍面臨幾項關鍵挑戰：&lt;/p&gt;
+&lt;p&gt;第一，利率敏感度高。儲備收益仍是主要獲利來源，當美國利率下行，收入便直接受到壓縮。第二，通路依賴。Coinbase 占 Circle 分銷與交易成本的絕大部分，雙方的分潤安排對 Circle 的利潤率影響甚鉅。第三，競爭加劇。Tether 的 USDT 在市值上仍居領先，而各大金融機構與科技公司也陸續推出自家穩定幣或聯盟型穩定幣。第四，流通量成長放緩。2026年 USDC 流通量大致持平，與公司「跨週期年複合成長40%」的長期目標仍有差距。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;從一家早期的比特幣支付新創，到今日市值與影響力兼具的上市公司，Circle 的發展軌跡幾乎就是穩定幣產業從邊緣走向主流的縮影。如今，Circle 不再只是 USDC 的發行商，而是試圖以 USDC、CPN 與 Arc 三大支柱，構建一套涵蓋傳統金融、數位資產、實體資產代幣化，乃至 AI 代理經濟的「網際網路金融系統」。這套願景能否實現，將取決於它如何在利率循環、通路分潤與日益激烈的競爭中持續擴大 USDC 的實際使用。但可以確定的是，在全球金融體系加速數位化的浪潮中，Circle 將是最值得關注的企業之一。&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;（本文數據主要引自 Circle 2026年各季財報及公開資料，截至2026年12月。本文僅供參考，不構成任何投資建議。）&lt;/em&gt;&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>全球經濟的掌舵者：認識美國聯準會</title>
+      <link>https://jinchen0316.github.io/article/federal-reserve/</link>
+      <pubDate>Mon, 21 Dec 2026 09:58:32 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/federal-reserve/</guid>
+      <description>
+        
+        
+        &lt;p&gt;每當美國聯邦準備理事會（Federal Reserve，簡稱聯準會或 Fed）宣布利率決策，全球股市、債市、匯市乃至房貸利率都會隨之波動。這個成立已逾一個世紀的機構，雖不直接參與民選政治，卻深刻影響著數十億人的荷包。本文將從聯準會的起源、組織、使命與政策工具談起，並回顧其歷史關鍵時刻與2026年的最新動態。&lt;/p&gt;
+&lt;h2&gt;一、誕生於金融危機之中&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一誕生於金融危機之中&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%80%e8%aa%95%e7%94%9f%e6%96%bc%e9%87%91%e8%9e%8d%e5%8d%b1%e6%a9%9f%e4%b9%8b%e4%b8%ad&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;十九世紀末至二十世紀初，美國缺乏中央銀行，金融恐慌頻繁發生。1907年的銀行危機中，甚至需要仰賴銀行家J.P.摩根個人出面籌資救市。這場危機讓美國社會意識到，國家需要一個能在危急時刻提供流動性、穩定金融體系的「最後貸款人」。1913年12月，威爾遜總統簽署《聯邦準備法》，聯準會正式誕生。&lt;/p&gt;
+&lt;h2&gt;二、獨特的組織架構&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二獨特的組織架構&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%8c%e7%8d%a8%e7%89%b9%e7%9a%84%e7%b5%84%e7%b9%94%e6%9e%b6%e6%a7%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;聯準會的設計兼顧中央集權與地方分權，主要由三個部分組成：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;理事會（Board of Governors）&lt;/strong&gt;：位於華盛頓特區，由七名理事組成，經總統提名、參議院同意後任命，任期長達14年，以降低政治干預。主席與副主席則從理事中產生，任期四年。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;12家地區聯邦準備銀行&lt;/strong&gt;：分布於紐約、波士頓、芝加哥、舊金山等12個城市，負責監理地區銀行、蒐集各地經濟資訊，並執行聯準會政策。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;聯邦公開市場委員會（FOMC）&lt;/strong&gt;：聯準會的貨幣政策決策核心，由七位理事、紐約聯準銀行總裁，以及其餘11家地區聯準銀行總裁中輪值的四位，共12位具投票權的委員組成。FOMC每年召開八次例會，決定政策利率走向。&lt;/p&gt;
+&lt;h2&gt;三、雙重使命：就業與物價&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三雙重使命就業與物價&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%89%e9%9b%99%e9%87%8d%e4%bd%bf%e5%91%bd%e5%b0%b1%e6%a5%ad%e8%88%87%e7%89%a9%e5%83%b9&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;1977年，美國國會明確賦予聯準會「最大就業」與「物價穩定」兩大目標，即所謂的「雙重使命」（dual mandate）。2012年起，聯準會正式以2%的通膨率作為長期目標。這兩項目標有時相互衝突：升息可抑制通膨，卻可能拖累就業；降息能刺激經濟，卻可能推升物價。如何在兩者間取得平衡，正是聯準會決策最困難之處。&lt;/p&gt;
+&lt;h2&gt;四、聯準會的政策工具&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四聯準會的政策工具&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%9b%9b%e8%81%af%e6%ba%96%e6%9c%83%e7%9a%84%e6%94%bf%e7%ad%96%e5%b7%a5%e5%85%b7&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;聯邦資金利率&lt;/strong&gt;：聯準會最主要的政策工具。FOMC設定銀行間隔夜拆款利率的目標區間，並透過準備金利息等機制加以引導，進而影響房貸、車貸、信用卡及企業借款成本。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;公開市場操作與資產負債表&lt;/strong&gt;：在利率降至零、傳統工具失靈時，聯準會會大規模購買公債及不動產抵押貸款證券，即「量化寬鬆」（QE）；反之，縮減資產負債表則稱為「量化緊縮」（QT）。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;貼現窗口&lt;/strong&gt;：作為最後貸款人，聯準會提供銀行短期緊急融資，防止流動性危機擴散。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;前瞻指引&lt;/strong&gt;：透過政策聲明、經濟預測與俗稱「點陣圖」的利率預測，引導市場預期。主席記者會上的一字一句，往往都被市場放大檢視。&lt;/p&gt;
+&lt;h2&gt;五、歷史上的關鍵時刻&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五歷史上的關鍵時刻&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%94%e6%ad%b7%e5%8f%b2%e4%b8%8a%e7%9a%84%e9%97%9c%e9%8d%b5%e6%99%82%e5%88%bb&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;1970年代末，美國陷入高通膨，1979年上任的主席伏克爾（Paul Volcker）大幅升息，聯邦資金利率一度接近20%，雖引發經濟衰退，卻成功壓制通膨，奠定聯準會的公信力。2008年全球金融海嘯時，主席柏南奇（Ben Bernanke）將利率降至接近零，並首度推出量化寬鬆。2020年新冠疫情爆發，聯準會再度迅速降息至零並大規模購債。隨後通膨在2021至2022年急升，聯準會展開數十年來最激進的升息循環，將利率推升至5.25%至5.50%；2024年下半年起，隨著通膨降溫，再轉向降息。&lt;/p&gt;
+&lt;h2&gt;六、2026年：新主席與重啟升息&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;六2026年新主席與重啟升息&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%85%ad2026%e5%b9%b4%e6%96%b0%e4%b8%bb%e5%b8%ad%e8%88%87%e9%87%8d%e5%95%9f%e5%8d%87%e6%81%af&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2026年是聯準會人事與政策的轉折之年。鮑爾（Jerome Powell）的主席任期於5月屆滿，川普總統於1月宣布提名前聯準會理事華許（Kevin Warsh）接任；華許於5月經參議院同意，並自5月22日起擔任主席。&lt;/p&gt;
+&lt;p&gt;政策方面，受能源價格推升影響，通膨持續高於目標。聯準會於9月宣布升息一碼，為2023年以來首度升息；12月9日再度升息一碼，將聯邦資金利率目標區間調升至4.00%至4.25%，FOMC以12比0無異議通過。點陣圖顯示，官員預期2027年還將再升息兩次。華許在記者會上強調，委員會將致力達成物價穩定。&lt;/p&gt;
+&lt;h2&gt;七、獨立性的考驗&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;七獨立性的考驗&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%83%e7%8d%a8%e7%ab%8b%e6%80%a7%e7%9a%84%e8%80%83%e9%a9%97&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;聯準會的公信力建立在獨立於政治之外。然而，川普總統一再公開要求降息，並在12月決策後批評聯準會的升息決定；據媒體報導，白宮甚至在會議前直接致信聯準會理事表達降息立場。華許則表示，來自總統的壓力並不會損及聯準會的獨立性。歷史經驗顯示，央行若屈從短期政治壓力，往往會付出通膨失控的長期代價，因此外界普遍關注聯準會能否在政治逆風中堅守專業判斷。&lt;/p&gt;
+&lt;h2&gt;八、對全球與台灣的影響&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;八對全球與台灣的影響&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%85%ab%e5%b0%8d%e5%85%a8%e7%90%83%e8%88%87%e5%8f%b0%e7%81%a3%e7%9a%84%e5%bd%b1%e9%9f%bf&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;由於美元是全球主要的儲備與交易貨幣，聯準會的一舉一動牽動全球資金流向。美國升息時，資金傾向回流美國，新興市場貨幣承壓、股市可能面臨資金外流；降息時則相反。對台灣而言，聯準會政策影響新台幣匯率、外資動向與台股表現，中央銀行的利率決策也常須參考美國的政策路徑。對一般民眾來說，無論是美元定存、海外投資或出口企業的匯兌損益，都與聯準會息息相關。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;從1913年應金融危機而生，到今日主導全球資金價格，聯準會始終在就業與物價、市場與政治之間尋求平衡。2026年新主席上任並重啟升息，使這個機構再次站上全球關注的焦點。理解聯準會的運作邏輯，不僅有助於掌握金融市場的脈動，也能讓我們更清楚看見，一個國家的貨幣政策如何影響每個人的日常生活。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>史丹佛大學：從紀念之愛到創新之都</title>
+      <link>https://jinchen0316.github.io/article/stanford-university/</link>
+      <pubDate>Mon, 21 Dec 2026 09:57:32 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/stanford-university/</guid>
+      <description>
+        
+        
+        &lt;p&gt;在美國加州舊金山灣區南端，綿延的丘陵與棕櫚樹大道之間，坐落著一所深刻影響現代世界的學府——史丹佛大學（Stanford University）。它不僅是全球頂尖的研究型大學之一，更被視為矽谷的搖籃。從電腦網路、搜尋引擎到生物醫學的突破，許多改變人類生活的發明都與這座校園有著密不可分的關係。&lt;/p&gt;
+&lt;h2&gt;一、源於父母之愛的創校故事&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一源於父母之愛的創校故事&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%80%e6%ba%90%e6%96%bc%e7%88%b6%e6%af%8d%e4%b9%8b%e6%84%9b%e7%9a%84%e5%89%b5%e6%a0%a1%e6%95%85%e4%ba%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;史丹佛大學的誕生源自一段令人動容的故事。十九世紀末，鐵路大亨、曾任加州州長的利蘭・史丹佛（Leland Stanford）與妻子珍・史丹佛（Jane Stanford）唯一的兒子小利蘭，在1884年隨家人旅居歐洲期間罹患傷寒，年僅十五歲便不幸離世。悲痛之餘，史丹佛夫婦決定「讓加州的孩子都成為我們的孩子」，以兒子之名創辦一所大學。&lt;/p&gt;
+&lt;p&gt;學校於1885年正式創立，並在1891年開學。其正式全名為「小利蘭・史丹佛大學」（Leland Stanford Junior University），至今仍保留這份紀念的意義。創校初期，學校便打破當時許多大學的慣例，實行男女同校，且不分宗教派別，展現了開放進步的辦學理念。美國第31任總統赫伯特・胡佛（Herbert Hoover）便是史丹佛的第一屆學生。&lt;/p&gt;
+&lt;h2&gt;二、遼闊而優美的校園&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二遼闊而優美的校園&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%8c%e9%81%bc%e9%97%8a%e8%80%8c%e5%84%aa%e7%be%8e%e7%9a%84%e6%a0%a1%e5%9c%92&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;史丹佛校園佔地約八千多英畝，是美國面積最大的大學校園之一。由於校地原為史丹佛家族的養馬農場，學生們至今仍親暱地稱學校為「The Farm」（農場）。&lt;/p&gt;
+&lt;p&gt;校園的整體規劃由美國景觀建築之父費德列克・洛・奧姆斯德（Frederick Law Olmsted）參與設計，主建築群以砂岩牆面、紅瓦屋頂與連續拱廊為特色，融合羅馬式復興與加州傳教士風格。位於中軸線上的主方庭（Main Quad）與紀念教堂（Memorial Church）是校園最具代表性的地標，教堂外牆上的金色馬賽克在陽光下熠熠生輝。此外，高聳的胡佛塔（Hoover Tower）可俯瞰整個灣區，而康托藝術中心（Cantor Arts Center）則收藏了大量羅丹的雕塑作品，是校外人士也喜愛造訪的藝術殿堂。&lt;/p&gt;
+&lt;p&gt;校園也曾歷經考驗：1906年舊金山大地震與1989年洛馬普里塔地震都對校舍造成嚴重損害，但學校每一次都在重建中變得更加堅韌。&lt;/p&gt;
+&lt;h2&gt;三、自由之風：學術精神與組織&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三自由之風學術精神與組織&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%89%e8%87%aa%e7%94%b1%e4%b9%8b%e9%a2%a8%e5%ad%b8%e8%a1%93%e7%b2%be%e7%a5%9e%e8%88%87%e7%b5%84%e7%b9%94&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;史丹佛的校訓是一句德文：「Die Luft der Freiheit weht」，意為「自由之風吹拂」。這句話體現了學校鼓勵獨立思考、跨領域探索與勇於冒險的精神。&lt;/p&gt;
+&lt;p&gt;學校目前設有七個學院，包括人文與科學學院、工程學院、醫學院、法學院、商學院、教育學院，以及2022年成立、專注於氣候與永續議題的杜爾永續學院（Doerr School of Sustainability）。史丹佛在電腦科學、工程、商業管理、醫學與法律等領域均名列世界前茅，校內外的教職員與校友中更誕生了眾多諾貝爾獎、圖靈獎得主。由史丹佛管理的SLAC國家加速器實驗室，亦在粒子物理與材料科學領域有著重要貢獻。&lt;/p&gt;
+&lt;h2&gt;四、矽谷的搖籃&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四矽谷的搖籃&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%9b%9b%e7%9f%bd%e8%b0%b7%e7%9a%84%e6%90%96%e7%b1%83&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;談到史丹佛，就不能不提矽谷。被譽為「矽谷之父」的工程學院院長弗雷德里克・特曼（Frederick Terman）積極鼓勵學生走出象牙塔、將研究成果商業化。在他的支持下，校友威廉・惠烈（William Hewlett）與大衛・普克（David Packard）於1939年在一間車庫中創立了惠普公司（HP），這間車庫後來被視為「矽谷誕生地」。1951年，學校更設立了史丹佛工業園區，吸引科技企業進駐，奠定了產學合作的基礎。&lt;/p&gt;
+&lt;p&gt;此後，源自史丹佛的創業故事層出不窮：思科（Cisco）、昇陽電腦（Sun Microsystems，其名稱即來自「Stanford University Network」）、雅虎（Yahoo!）、Google、Instagram等知名企業的創辦人，都曾在此求學或研究。輝達（NVIDIA）創辦人黃仁勳亦是史丹佛校友。這種將知識轉化為實際影響力的創業文化，使史丹佛成為全球創新生態系統的核心。&lt;/p&gt;
+&lt;h2&gt;五、運動與校園生活&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五運動與校園生活&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%94%e9%81%8b%e5%8b%95%e8%88%87%e6%a0%a1%e5%9c%92%e7%94%9f%e6%b4%bb&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;史丹佛不僅學術卓越，在體育方面同樣成就非凡。校隊名稱為「Cardinal」（樞機紅），以深紅色作為代表色，而在球賽中搖擺起舞的「史丹佛樹」（Stanford Tree）則是樂隊的非官方吉祥物，造型逗趣，令人印象深刻。學校多次奪得全美大學體育總冠軍的榮譽，校友運動員在奧運會上更是屢獲獎牌。每年與加州大學柏克萊分校之間的美式足球「大賽」（Big Game），是兩校師生最期待的年度盛事。&lt;/p&gt;
+&lt;p&gt;在課堂之外，學生們可以參與數百個社團與組織，或騎著單車穿梭於校園各處——單車正是史丹佛學生最主要的交通工具。溫和的加州氣候、多元的學生背景與充滿活力的創業氛圍，共同構成了獨特的史丹佛生活體驗。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;從一對父母對愛子的思念，到孕育出改變世界的科技與人才，史丹佛大學走過了一百三十多年的歲月。它的故事告訴我們，教育不只是知識的傳承，更是推動社會前進的力量。在「自由之風」的吹拂下，史丹佛將持續以開放、創新與勇於挑戰的精神，為人類的未來開拓新的可能。&lt;/p&gt;
+
+      </description>
+    </item>
     
     <item>
       <title>醫療生態系：從單點照護走向全人健康網絡</title>
