@@ -1,4 +1,4 @@
-/* 首頁版面（layouts/home.html）。全部限定在 .home 內，不影響文章頁。 */
+/* 關於頁版面（layouts/about/list.html）。全部限定在 .home 內，不影響文章頁。 */
 .home {
   --ink: #17191f;
   --muted: #565c69;

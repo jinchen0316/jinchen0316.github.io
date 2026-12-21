@@ -14,8 +14,11 @@ menus:
     - name: Article
       pageRef: /article
       weight: 2
-    - name: Theme
+    - name: About
+      pageRef: /about
       weight: 3
+    - name: Theme
+      weight: 4
       params:
         type: theme-toggle
 # 數學公式：行內用 \( … \)，獨立一行用 $$ … $$

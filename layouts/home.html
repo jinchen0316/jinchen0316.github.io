@@ -1,50 +1,6 @@
-{{/*
-  首頁：左側個人資訊欄，右側標題與各區塊。
-  內容全部來自 data/profile.yaml；樣式在 assets/css/custom.css。
-*/}}
+{{/* 首頁：目前留空。個人資訊已移到關於頁（layouts/about/list.html）。 */}}
 {{ define "main" }}
-  {{- $p := hugo.Data.profile -}}
-  {{- $preview := hugo.IsServer -}}
   {{/* 手機版選單需要這個元件；桌面版不顯示 */}}
   {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
-  <div class="home hextra-max-page-width">
-    <aside class="home-side" aria-label="個人資訊">
-      <div class="home-id">
-        {{ if $p.avatar -}}
-          <img class="home-avatar" src="{{ $p.avatar | relURL }}" alt="{{ $p.name }}" width="136" height="136" />
-        {{- else -}}
-          <div class="home-avatar home-avatar-letter" aria-hidden="true">{{ substr $p.name 0 1 | upper }}</div>
-        {{- end }}
-        <div>
-          <p class="home-name">{{ $p.name }}</p>
-          {{ if or $p.role $preview }}<p class="home-role">{{ partial "home/field.html" (dict "value" $p.role "hint" "身分") }}</p>{{ end }}
-        </div>
-      </div>
-      <ul class="home-meta">
-        {{ if or $p.location $preview }}<li>{{ partial "home/field.html" (dict "value" $p.location "hint" "所在地") }}</li>{{ end }}
-        {{ if or $p.organization $preview }}<li>{{ partial "home/field.html" (dict "value" $p.organization "hint" "公司或學校") }}</li>{{ end }}
-        {{ with $p.email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ else }}{{ if $preview }}<li>{{ partial "home/field.html" (dict "hint" "Email") }}</li>{{ end }}{{ end }}
-      </ul>
-      {{ with $p.links }}
-        <ul class="home-links">
-          {{ range . }}
-            <li><a href="{{ .url }}" target="_blank" rel="noopener me">{{ partial "utils/icon.html" (dict "name" .icon "attributes" `height=18 width=18 aria-hidden="true"`) }}<span>{{ .name }}</span></a></li>
-          {{ end }}
-        </ul>
-      {{ end }}
-    </aside>
-
-    <main id="content" class="home-main">
-      <header class="home-hero">
-        <h1>{{ $p.headline | default $p.name }}</h1>
-        {{ if or $p.tagline $preview }}<p class="home-tagline">{{ partial "home/field.html" (dict "value" $p.tagline "hint" "一兩句自我介紹") }}</p>{{ end }}
-        {{ if or $p.topics $preview }}
-          <ul class="home-topics">{{ range $p.topics }}<li>{{ . }}</li>{{ else }}<li>{{ partial "home/field.html" (dict "hint" "主題標籤") }}</li>{{ end }}</ul>
-        {{ end }}
-      </header>
-      {{ range $i, $s := $p.sections }}
-        {{ partial "home/section.html" (dict "section" $s "id" (printf "section-%d" (add $i 1))) }}
-      {{ end }}
-    </main>
-  </div>
+  <main id="content" class="hextra-max-page-width"></main>
 {{ end }}
