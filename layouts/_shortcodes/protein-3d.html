@@ -1,0 +1,7 @@
+{{- /* 互動 3D 模型：蛋白質結構的四個層級。文章裡寫 {{< protein-3d >}} 即可；程式在 assets/js/protein-3d.js。 */ -}}
+{{- $js := resources.Get "js/protein-3d.js" | minify | fingerprint -}}
+<figure class="p3d">
+  <div class="p3d-app"><noscript>這裡有一個互動式 3D 模型，需要開啟 JavaScript 才能顯示。</noscript></div>
+  <figcaption>拖曳可旋轉模型。結構資料：RCSB PDB <a href="https://www.rcsb.org/structure/1UBQ" target="_blank" rel="noopener">1UBQ</a>（泛素）、<a href="https://www.rcsb.org/structure/4HHB" target="_blank" rel="noopener">4HHB</a>（血紅素）。</figcaption>
+</figure>
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

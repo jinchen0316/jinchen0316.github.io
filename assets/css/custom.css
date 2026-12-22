@@ -123,3 +123,41 @@
 .category-tabs a[aria-current] { background: #17191f; border-color: #17191f; color: #fff; }
 .dark .category-tabs a[aria-current] { background: #eceef2; border-color: #eceef2; color: #17191f; }
 .category-tabs a:focus-visible { outline: 2px solid hsl(212 100% 50%); outline-offset: 3px; }
+
+/* 蛋白質互動 3D 模型（layouts/_shortcodes/protein-3d.html） */
+.p3d { --line: color-mix(in srgb, currentColor 20%, transparent); margin: 28px 0; }
+.p3d-app { min-height: 560px; }
+.p3d button { cursor: pointer; }
+.p3d button:focus-visible { outline: 2px solid hsl(212 100% 50%); outline-offset: 2px; }
+.p3d-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+.p3d-tab { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 8px; padding: 8px 4px; border: 1px solid var(--line); border-radius: 8px; line-height: 1.5; }
+.p3d-tab span { font-size: 14px; opacity: .75; }
+.p3d-tab:hover { border-color: currentColor; }
+.p3d-tab[aria-pressed="true"] { background: #17191f; border-color: #17191f; color: #fff; }
+.dark .p3d-tab[aria-pressed="true"] { background: #eceef2; border-color: #eceef2; color: #17191f; }
+.p3d-stage { position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.p3d-canvas { position: relative; height: 420px; cursor: grab; }
+.p3d-canvas:active { cursor: grabbing; }
+.p3d-status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px; pointer-events: none; }
+.p3d-status button { pointer-events: auto; }
+.p3d-tools { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; }
+.p3d-tools button, .p3d-status button { min-width: 36px; min-height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 14px; }
+.dark .p3d-tools button, .dark .p3d-status button { background: #17191f; }
+.p3d-tools button:hover { border-color: currentColor; }
+.p3d-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; font-size: 14px; }
+.p3d-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.p3d-legend i { width: 12px; height: 12px; border-radius: 50%; }
+.p3d-legend i.wide { width: 72px; border-radius: 6px; }
+.p3d .p3d-text { margin: 8px 0 12px; line-height: 1.75; }
+.p3d-seq { display: flex; flex-wrap: wrap; gap: 3px; }
+.p3d-seq[hidden] { display: none; }
+.p3d-aa { width: 24px; height: 28px; border-bottom: 4px solid var(--c); border-radius: 3px; background: color-mix(in srgb, var(--c) 16%, transparent); font: 600 13px/1 ui-monospace, Consolas, monospace; }
+.p3d-aa:hover { background: color-mix(in srgb, var(--c) 40%, transparent); }
+.p3d-aa[aria-pressed="true"] { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+.p3d figcaption { margin-top: 12px; font-size: 13px; opacity: .75; }
+.p3d figcaption a { text-decoration: underline; }
+@media (max-width: 640px) {
+  .p3d-canvas { height: 330px; }
+  .p3d-tab { flex-direction: column; align-items: center; }
+  .p3d-tab span { font-size: 12px; }
+}

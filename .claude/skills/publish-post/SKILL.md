@@ -35,6 +35,9 @@ repository are both public).
    it already has; a formula that differs from the document only in notation has
    not changed.
 
+   `{{< ... >}}` lines (such as `{{< protein-3d >}}`) are interactive figures that are
+   not in the document. Keep them, in place, when updating a post.
+
    Tables: the connector gives an empty header row and puts the real one below it
    with literal `**`. Make the real one the header, without the `**`, and
    left-align columns of text.
