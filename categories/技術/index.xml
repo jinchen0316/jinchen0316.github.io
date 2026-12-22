@@ -5,7 +5,7 @@
     <description>Recent content in 技術 on Jin Chen</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 10:03:32 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 15:18:33 +0800</lastBuildDate>
     
 	  <atom:link href="https://jinchen0316.github.io/categories/%E6%8A%80%E8%A1%93/index.xml" rel="self" type="application/rss+xml" />
     
@@ -14,6 +14,124 @@
         
       
     
+    
+    <item>
+      <title>蛋白質科學：從序列、結構到功能的技術全景</title>
+      <link>https://jinchen0316.github.io/article/protein-science/</link>
+      <pubDate>Tue, 22 Dec 2026 15:18:33 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/protein-science/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;結構解析、摺疊機制、計算預測與蛋白質設計的現況與挑戰&lt;/strong&gt;&lt;/p&gt;
+&lt;h2&gt;摘要&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;摘要&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%91%98%e8%a6%81&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;蛋白質是細胞中執行催化、訊號傳遞、結構支撐與物質運輸等功能的主要分子。理解蛋白質如何由一維胺基酸序列摺疊成具功能的三維結構，是分子生物學的核心問題之一。本文依序介紹蛋白質結構的層級、摺疊的熱力學與動力學原理、主要的實驗結構解析技術、以深度學習為代表的計算結構預測、從頭蛋白質設計，以及質譜蛋白質體學，最後討論本領域尚待解決的挑戰。&lt;/p&gt;
+&lt;h2&gt;1. 蛋白質結構的四個層級&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;1-蛋白質結構的四個層級&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#1-%e8%9b%8b%e7%99%bd%e8%b3%aa%e7%b5%90%e6%a7%8b%e7%9a%84%e5%9b%9b%e5%80%8b%e5%b1%a4%e7%b4%9a&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;蛋白質由 20 種標準胺基酸經肽鍵連接而成。其結構通常以四個層級描述：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一級結構（Primary structure）：胺基酸的線性序列，由基因編碼決定，是所有高階結構的基礎。&lt;/li&gt;
+&lt;li&gt;二級結構（Secondary structure）：主鏈原子間以氫鍵形成的局部規則構形，最常見為 α-螺旋（α-helix）與 β-摺板（β-sheet）。&lt;/li&gt;
+&lt;li&gt;三級結構（Tertiary structure）：單一多肽鏈的整體三維摺疊，由疏水作用、氫鍵、鹽橋、凡得瓦力及雙硫鍵共同穩定。&lt;/li&gt;
+&lt;li&gt;四級結構（Quaternary structure）：多條多肽鏈（次單元）組裝成的複合體，例如由兩個 α 與兩個 β 次單元組成的血紅素。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;主鏈的構形可由二面角 &lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;ϕ&lt;/mi&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;\phi&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8889em;vertical-align:-0.1944em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34;&gt;ϕ&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;（phi）與 &lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;ψ&lt;/mi&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;\psi&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8889em;vertical-align:-0.1944em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.0359em;&#34;&gt;ψ&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;（psi）描述；Ramachandran 圖顯示了立體障礙所允許的角度區域，至今仍是驗證結構模型品質的基本工具。&lt;/p&gt;
+&lt;h2&gt;2. 蛋白質摺疊：熱力學與動力學&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;2-蛋白質摺疊熱力學與動力學&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#2-%e8%9b%8b%e7%99%bd%e8%b3%aa%e6%91%ba%e7%96%8a%e7%86%b1%e5%8a%9b%e5%ad%b8%e8%88%87%e5%8b%95%e5%8a%9b%e5%ad%b8&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;2.1 Anfinsen 法則&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;21-anfinsen-法則&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#21-anfinsen-%e6%b3%95%e5%89%87&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;1960 年代 Christian Anfinsen 以核糖核酸酶 A 進行變性—復性實驗，證明在適當條件下，蛋白質的天然結構完全由其胺基酸序列決定，且對應於自由能的全域（或接近全域）最低點。這項「熱力學假說」奠定了「由序列預測結構」此一問題在原理上可解的基礎。&lt;/p&gt;
+&lt;h3&gt;2.2 Levinthal 悖論與能量地景&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;22-levinthal-悖論與能量地景&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#22-levinthal-%e6%82%96%e8%ab%96%e8%88%87%e8%83%bd%e9%87%8f%e5%9c%b0%e6%99%af&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Cyrus Levinthal 指出，若蛋白質以隨機搜尋方式遍歷所有可能構形，所需時間將遠超宇宙年齡，但實際摺疊常在微秒至秒的尺度內完成。現代理論以「摺疊漏斗」（folding funnel）型能量地景解釋此現象：構形空間並非平坦，而是整體向天然態傾斜，使多條平行路徑都能快速收斂。&lt;/p&gt;
+&lt;h3&gt;2.3 細胞內的摺疊輔助與錯誤摺疊&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;23-細胞內的摺疊輔助與錯誤摺疊&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#23-%e7%b4%b0%e8%83%9e%e5%85%a7%e7%9a%84%e6%91%ba%e7%96%8a%e8%bc%94%e5%8a%a9%e8%88%87%e9%8c%af%e8%aa%a4%e6%91%ba%e7%96%8a&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;在擁擠的細胞環境中，分子伴護蛋白（chaperones，如 Hsp70、GroEL/GroES）協助新生肽鏈正確摺疊並防止聚集。錯誤摺疊與聚集與多種疾病相關，例如阿茲海默症中的 β-類澱粉蛋白、帕金森氏症中的 α-突觸核蛋白，以及普恩蛋白（prion）疾病。&lt;/p&gt;
+&lt;h2&gt;3. 實驗結構解析技術&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;3-實驗結構解析技術&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#3-%e5%af%a6%e9%a9%97%e7%b5%90%e6%a7%8b%e8%a7%a3%e6%9e%90%e6%8a%80%e8%a1%93&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;目前解析蛋白質三維結構的主要實驗方法有三種，各有其適用範圍與限制，見下表。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;表 1　主要結構解析技術比較&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;技術&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;原理&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;優勢&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;限制&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;X 射線結晶學&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;以蛋白質晶體的繞射圖譜重建電子密度&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;解析度高，技術成熟，為 PDB 中最大宗的結構來源&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;需取得高品質晶體；晶格可能影響構形；動態資訊有限&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;核磁共振（NMR）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;量測原子核在磁場中的共振訊號以取得距離與角度限制&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;可在溶液中研究，能提供動態與柔性資訊&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;適用分子量較小；需同位素標記；數據分析繁複&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;冷凍電子顯微鏡（Cryo-EM）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;將樣品急速冷凍於玻璃態冰中，以大量單顆粒影像重建三維結構&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;無需結晶；適合大型複合體與膜蛋白；可分辨多種構形狀態&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;對小型蛋白質較困難；設備與運算成本高&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;2010 年代中期起，直接電子偵測器與影像處理演算法的進步帶來所謂的「解析度革命」，使 Cryo-EM 能以接近原子解析度解析過去難以結晶的膜蛋白與大型分子機器。&lt;/p&gt;
+&lt;h2&gt;4. 計算結構預測&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;4-計算結構預測&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#4-%e8%a8%88%e7%ae%97%e7%b5%90%e6%a7%8b%e9%a0%90%e6%b8%ac&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;4.1 從同源建模到共演化分析&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;41-從同源建模到共演化分析&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#41-%e5%be%9e%e5%90%8c%e6%ba%90%e5%bb%ba%e6%a8%a1%e5%88%b0%e5%85%b1%e6%bc%94%e5%8c%96%e5%88%86%e6%9e%90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;早期的結構預測主要依賴同源建模（homology modeling），即以序列相似且結構已知的蛋白質為模板。之後，研究者利用多重序列比對（MSA）中的共演化訊號推論殘基間的空間接觸，顯著提升了無模板預測的準確度。兩年一度的 CASP（Critical Assessment of protein Structure Prediction）競賽則為各方法提供了盲測評估平台。&lt;/p&gt;
+&lt;h3&gt;4.2 深度學習的突破&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;42-深度學習的突破&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#42-%e6%b7%b1%e5%ba%a6%e5%ad%b8%e7%bf%92%e7%9a%84%e7%aa%81%e7%a0%b4&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;DeepMind 的 AlphaFold2 在 2020 年 CASP14 中對多數目標達到接近實驗精度的預測。其架構結合 MSA 與殘基對表徵，透過 Evoformer 模組反覆交換資訊，再由結構模組直接輸出原子座標，並以 pLDDT 等指標評估每個殘基的可信度。隨後的 RoseTTAFold、ESMFold（以蛋白質語言模型取代 MSA）與 AlphaFold3（擴展至蛋白質與核酸、小分子、離子等的複合體）進一步擴大了應用範圍。2024 年諾貝爾化學獎即頒給 David Baker（計算蛋白質設計），以及 Demis Hassabis 與 John Jumper（蛋白質結構預測）。&lt;/p&gt;
+&lt;h3&gt;4.3 限制&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;43-限制&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#43-%e9%99%90%e5%88%b6&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;預測結果多反映單一靜態構形，對構形變化、內在無序區域（IDR）與動態集合的描述仍有限。&lt;/li&gt;
+&lt;li&gt;對缺乏同源序列的蛋白質、點突變造成的細微穩定性變化，以及抗體—抗原介面等情境，準確度可能下降。&lt;/li&gt;
+&lt;li&gt;預測模型為假說而非實驗結果，關鍵結論仍需實驗驗證。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;5. 蛋白質設計與工程&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;5-蛋白質設計與工程&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#5-%e8%9b%8b%e7%99%bd%e8%b3%aa%e8%a8%ad%e8%a8%88%e8%88%87%e5%b7%a5%e7%a8%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;蛋白質工程的目標是改造或創造具特定功能的蛋白質，主要策略包括：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;理性設計（Rational design）：依據結構與機制知識，針對特定位點引入突變。&lt;/li&gt;
+&lt;li&gt;定向演化（Directed evolution）：以隨機突變庫搭配高通量篩選，模擬自然選擇；Frances Arnold 因此獲得 2018 年諾貝爾化學獎。&lt;/li&gt;
+&lt;li&gt;從頭設計（De novo design）：以 Rosetta 等能量函數，或 RFdiffusion、ProteinMPNN 等生成式模型，先設計目標骨架再推算可摺疊成該骨架的序列。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;這些方法已應用於設計新型酵素、高親和力結合蛋白、自組裝奈米顆粒疫苗與生物感測器，並逐步形成「設計—建構—測試—學習」的快速迭代循環。&lt;/p&gt;
+&lt;h2&gt;6. 蛋白質體學&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;6-蛋白質體學&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#6-%e8%9b%8b%e7%99%bd%e8%b3%aa%e9%ab%94%e5%ad%b8&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;蛋白質體學（Proteomics）旨在系統性鑑定與定量細胞或組織中的全部蛋白質。主流流程為「由下而上」（bottom-up）策略：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;以胰蛋白酶將蛋白質切割為肽段。&lt;/li&gt;
+&lt;li&gt;以液相層析（LC）分離肽段。&lt;/li&gt;
+&lt;li&gt;以串聯質譜（MS/MS）取得肽段質量與碎片圖譜。&lt;/li&gt;
+&lt;li&gt;與序列資料庫比對以鑑定蛋白質，並以標記（如 TMT）或非標記方法進行定量。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;此外，質譜也被用於分析磷酸化、醣基化等轉譯後修飾，而交聯質譜（XL-MS）與氫氘交換質譜（HDX-MS）則能為結構與動態研究提供互補資訊。&lt;/p&gt;
+&lt;h2&gt;7. 應用領域&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;7-應用領域&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#7-%e6%87%89%e7%94%a8%e9%a0%98%e5%9f%9f&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;藥物開發：以結構為基礎的藥物設計（SBDD）、單株抗體與抗體藥物複合體（ADC）。&lt;/li&gt;
+&lt;li&gt;工業生物技術：用於洗劑、食品加工與生質燃料的耐熱或高活性酵素。&lt;/li&gt;
+&lt;li&gt;診斷與研究工具：螢光蛋白、生物感測器與 CRISPR 相關蛋白的工程改造。&lt;/li&gt;
+&lt;li&gt;疫苗：以結構引導設計穩定的抗原構形，例如預融合態穩定化的病毒棘蛋白。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;8. 未解問題與展望&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;8-未解問題與展望&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#8-%e6%9c%aa%e8%a7%a3%e5%95%8f%e9%a1%8c%e8%88%87%e5%b1%95%e6%9c%9b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;構形動態：如何從靜態結構預測走向描述構形集合與功能性運動。&lt;/li&gt;
+&lt;li&gt;內在無序蛋白質：大量蛋白質缺乏固定結構，需要新的理論與實驗框架。&lt;/li&gt;
+&lt;li&gt;細胞內情境：分子擁擠、相分離與交互作用網絡對結構與功能的影響。&lt;/li&gt;
+&lt;li&gt;功能設計：從「設計可摺疊的結構」進一步走向可靠地設計高效率的催化與調控功能。&lt;/li&gt;
+&lt;li&gt;數據與驗證：高品質實驗數據的累積與預測模型的嚴謹驗證，仍是整個領域的基礎。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;9. 結論&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;9-結論&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#9-%e7%b5%90%e8%ab%96&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;蛋白質科學正處於實驗技術與計算方法相互加速的階段。Cryo-EM 擴展了可觀察的分子尺度，深度學習大幅降低了結構取得的門檻，而生成式設計則讓「依需求打造蛋白質」逐漸成為工程實務。未來的關鍵在於將靜態結構知識延伸至動態與細胞情境，並以嚴謹的實驗驗證，將計算預測轉化為可靠的生物學理解與應用。&lt;/p&gt;
+&lt;h2&gt;延伸閱讀&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;延伸閱讀&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%bb%b6%e4%bc%b8%e9%96%b1%e8%ae%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Anfinsen, C. B. (1973). Principles that govern the folding of protein chains. Science, 181(4096), 223–230.&lt;/li&gt;
+&lt;li&gt;Jumper, J. et al. (2021). Highly accurate protein structure prediction with AlphaFold. Nature, 596, 583–589.&lt;/li&gt;
+&lt;li&gt;Abramson, J. et al. (2024). Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature, 630, 493–500.&lt;/li&gt;
+&lt;li&gt;Watson, J. L. et al. (2023). De novo design of protein structure and function with RFdiffusion. Nature, 620, 1089–1100.&lt;/li&gt;
+&lt;/ul&gt;
+
+      </description>
+    </item>
     
     <item>
       <title>縱深防禦：現代軟體系統的計算機安全實務</title>

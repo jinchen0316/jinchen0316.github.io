@@ -5,7 +5,7 @@
     <description>Recent content in Article on Jin Chen</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 10:03:32 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 15:18:33 +0800</lastBuildDate>
     
 	  <atom:link href="https://jinchen0316.github.io/article/index.xml" rel="self" type="application/rss+xml" />
     
@@ -14,6 +14,395 @@
         
       
     
+    
+    <item>
+      <title>蛋白質科學：從序列、結構到功能的技術全景</title>
+      <link>https://jinchen0316.github.io/article/protein-science/</link>
+      <pubDate>Tue, 22 Dec 2026 15:18:33 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/protein-science/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;結構解析、摺疊機制、計算預測與蛋白質設計的現況與挑戰&lt;/strong&gt;&lt;/p&gt;
+&lt;h2&gt;摘要&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;摘要&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%91%98%e8%a6%81&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;蛋白質是細胞中執行催化、訊號傳遞、結構支撐與物質運輸等功能的主要分子。理解蛋白質如何由一維胺基酸序列摺疊成具功能的三維結構，是分子生物學的核心問題之一。本文依序介紹蛋白質結構的層級、摺疊的熱力學與動力學原理、主要的實驗結構解析技術、以深度學習為代表的計算結構預測、從頭蛋白質設計，以及質譜蛋白質體學，最後討論本領域尚待解決的挑戰。&lt;/p&gt;
+&lt;h2&gt;1. 蛋白質結構的四個層級&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;1-蛋白質結構的四個層級&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#1-%e8%9b%8b%e7%99%bd%e8%b3%aa%e7%b5%90%e6%a7%8b%e7%9a%84%e5%9b%9b%e5%80%8b%e5%b1%a4%e7%b4%9a&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;蛋白質由 20 種標準胺基酸經肽鍵連接而成。其結構通常以四個層級描述：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一級結構（Primary structure）：胺基酸的線性序列，由基因編碼決定，是所有高階結構的基礎。&lt;/li&gt;
+&lt;li&gt;二級結構（Secondary structure）：主鏈原子間以氫鍵形成的局部規則構形，最常見為 α-螺旋（α-helix）與 β-摺板（β-sheet）。&lt;/li&gt;
+&lt;li&gt;三級結構（Tertiary structure）：單一多肽鏈的整體三維摺疊，由疏水作用、氫鍵、鹽橋、凡得瓦力及雙硫鍵共同穩定。&lt;/li&gt;
+&lt;li&gt;四級結構（Quaternary structure）：多條多肽鏈（次單元）組裝成的複合體，例如由兩個 α 與兩個 β 次單元組成的血紅素。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;主鏈的構形可由二面角 &lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;ϕ&lt;/mi&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;\phi&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8889em;vertical-align:-0.1944em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34;&gt;ϕ&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;（phi）與 &lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;ψ&lt;/mi&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;\psi&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8889em;vertical-align:-0.1944em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.0359em;&#34;&gt;ψ&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;（psi）描述；Ramachandran 圖顯示了立體障礙所允許的角度區域，至今仍是驗證結構模型品質的基本工具。&lt;/p&gt;
+&lt;h2&gt;2. 蛋白質摺疊：熱力學與動力學&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;2-蛋白質摺疊熱力學與動力學&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#2-%e8%9b%8b%e7%99%bd%e8%b3%aa%e6%91%ba%e7%96%8a%e7%86%b1%e5%8a%9b%e5%ad%b8%e8%88%87%e5%8b%95%e5%8a%9b%e5%ad%b8&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;2.1 Anfinsen 法則&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;21-anfinsen-法則&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#21-anfinsen-%e6%b3%95%e5%89%87&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;1960 年代 Christian Anfinsen 以核糖核酸酶 A 進行變性—復性實驗，證明在適當條件下，蛋白質的天然結構完全由其胺基酸序列決定，且對應於自由能的全域（或接近全域）最低點。這項「熱力學假說」奠定了「由序列預測結構」此一問題在原理上可解的基礎。&lt;/p&gt;
+&lt;h3&gt;2.2 Levinthal 悖論與能量地景&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;22-levinthal-悖論與能量地景&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#22-levinthal-%e6%82%96%e8%ab%96%e8%88%87%e8%83%bd%e9%87%8f%e5%9c%b0%e6%99%af&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Cyrus Levinthal 指出，若蛋白質以隨機搜尋方式遍歷所有可能構形，所需時間將遠超宇宙年齡，但實際摺疊常在微秒至秒的尺度內完成。現代理論以「摺疊漏斗」（folding funnel）型能量地景解釋此現象：構形空間並非平坦，而是整體向天然態傾斜，使多條平行路徑都能快速收斂。&lt;/p&gt;
+&lt;h3&gt;2.3 細胞內的摺疊輔助與錯誤摺疊&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;23-細胞內的摺疊輔助與錯誤摺疊&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#23-%e7%b4%b0%e8%83%9e%e5%85%a7%e7%9a%84%e6%91%ba%e7%96%8a%e8%bc%94%e5%8a%a9%e8%88%87%e9%8c%af%e8%aa%a4%e6%91%ba%e7%96%8a&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;在擁擠的細胞環境中，分子伴護蛋白（chaperones，如 Hsp70、GroEL/GroES）協助新生肽鏈正確摺疊並防止聚集。錯誤摺疊與聚集與多種疾病相關，例如阿茲海默症中的 β-類澱粉蛋白、帕金森氏症中的 α-突觸核蛋白，以及普恩蛋白（prion）疾病。&lt;/p&gt;
+&lt;h2&gt;3. 實驗結構解析技術&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;3-實驗結構解析技術&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#3-%e5%af%a6%e9%a9%97%e7%b5%90%e6%a7%8b%e8%a7%a3%e6%9e%90%e6%8a%80%e8%a1%93&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;目前解析蛋白質三維結構的主要實驗方法有三種，各有其適用範圍與限制，見下表。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;表 1　主要結構解析技術比較&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;技術&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;原理&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;優勢&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;限制&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;X 射線結晶學&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;以蛋白質晶體的繞射圖譜重建電子密度&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;解析度高，技術成熟，為 PDB 中最大宗的結構來源&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;需取得高品質晶體；晶格可能影響構形；動態資訊有限&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;核磁共振（NMR）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;量測原子核在磁場中的共振訊號以取得距離與角度限制&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;可在溶液中研究，能提供動態與柔性資訊&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;適用分子量較小；需同位素標記；數據分析繁複&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;冷凍電子顯微鏡（Cryo-EM）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;將樣品急速冷凍於玻璃態冰中，以大量單顆粒影像重建三維結構&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;無需結晶；適合大型複合體與膜蛋白；可分辨多種構形狀態&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;對小型蛋白質較困難；設備與運算成本高&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;2010 年代中期起，直接電子偵測器與影像處理演算法的進步帶來所謂的「解析度革命」，使 Cryo-EM 能以接近原子解析度解析過去難以結晶的膜蛋白與大型分子機器。&lt;/p&gt;
+&lt;h2&gt;4. 計算結構預測&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;4-計算結構預測&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#4-%e8%a8%88%e7%ae%97%e7%b5%90%e6%a7%8b%e9%a0%90%e6%b8%ac&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;4.1 從同源建模到共演化分析&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;41-從同源建模到共演化分析&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#41-%e5%be%9e%e5%90%8c%e6%ba%90%e5%bb%ba%e6%a8%a1%e5%88%b0%e5%85%b1%e6%bc%94%e5%8c%96%e5%88%86%e6%9e%90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;早期的結構預測主要依賴同源建模（homology modeling），即以序列相似且結構已知的蛋白質為模板。之後，研究者利用多重序列比對（MSA）中的共演化訊號推論殘基間的空間接觸，顯著提升了無模板預測的準確度。兩年一度的 CASP（Critical Assessment of protein Structure Prediction）競賽則為各方法提供了盲測評估平台。&lt;/p&gt;
+&lt;h3&gt;4.2 深度學習的突破&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;42-深度學習的突破&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#42-%e6%b7%b1%e5%ba%a6%e5%ad%b8%e7%bf%92%e7%9a%84%e7%aa%81%e7%a0%b4&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;DeepMind 的 AlphaFold2 在 2020 年 CASP14 中對多數目標達到接近實驗精度的預測。其架構結合 MSA 與殘基對表徵，透過 Evoformer 模組反覆交換資訊，再由結構模組直接輸出原子座標，並以 pLDDT 等指標評估每個殘基的可信度。隨後的 RoseTTAFold、ESMFold（以蛋白質語言模型取代 MSA）與 AlphaFold3（擴展至蛋白質與核酸、小分子、離子等的複合體）進一步擴大了應用範圍。2024 年諾貝爾化學獎即頒給 David Baker（計算蛋白質設計），以及 Demis Hassabis 與 John Jumper（蛋白質結構預測）。&lt;/p&gt;
+&lt;h3&gt;4.3 限制&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;43-限制&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#43-%e9%99%90%e5%88%b6&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;預測結果多反映單一靜態構形，對構形變化、內在無序區域（IDR）與動態集合的描述仍有限。&lt;/li&gt;
+&lt;li&gt;對缺乏同源序列的蛋白質、點突變造成的細微穩定性變化，以及抗體—抗原介面等情境，準確度可能下降。&lt;/li&gt;
+&lt;li&gt;預測模型為假說而非實驗結果，關鍵結論仍需實驗驗證。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;5. 蛋白質設計與工程&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;5-蛋白質設計與工程&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#5-%e8%9b%8b%e7%99%bd%e8%b3%aa%e8%a8%ad%e8%a8%88%e8%88%87%e5%b7%a5%e7%a8%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;蛋白質工程的目標是改造或創造具特定功能的蛋白質，主要策略包括：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;理性設計（Rational design）：依據結構與機制知識，針對特定位點引入突變。&lt;/li&gt;
+&lt;li&gt;定向演化（Directed evolution）：以隨機突變庫搭配高通量篩選，模擬自然選擇；Frances Arnold 因此獲得 2018 年諾貝爾化學獎。&lt;/li&gt;
+&lt;li&gt;從頭設計（De novo design）：以 Rosetta 等能量函數，或 RFdiffusion、ProteinMPNN 等生成式模型，先設計目標骨架再推算可摺疊成該骨架的序列。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;這些方法已應用於設計新型酵素、高親和力結合蛋白、自組裝奈米顆粒疫苗與生物感測器，並逐步形成「設計—建構—測試—學習」的快速迭代循環。&lt;/p&gt;
+&lt;h2&gt;6. 蛋白質體學&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;6-蛋白質體學&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#6-%e8%9b%8b%e7%99%bd%e8%b3%aa%e9%ab%94%e5%ad%b8&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;蛋白質體學（Proteomics）旨在系統性鑑定與定量細胞或組織中的全部蛋白質。主流流程為「由下而上」（bottom-up）策略：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;以胰蛋白酶將蛋白質切割為肽段。&lt;/li&gt;
+&lt;li&gt;以液相層析（LC）分離肽段。&lt;/li&gt;
+&lt;li&gt;以串聯質譜（MS/MS）取得肽段質量與碎片圖譜。&lt;/li&gt;
+&lt;li&gt;與序列資料庫比對以鑑定蛋白質，並以標記（如 TMT）或非標記方法進行定量。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;此外，質譜也被用於分析磷酸化、醣基化等轉譯後修飾，而交聯質譜（XL-MS）與氫氘交換質譜（HDX-MS）則能為結構與動態研究提供互補資訊。&lt;/p&gt;
+&lt;h2&gt;7. 應用領域&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;7-應用領域&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#7-%e6%87%89%e7%94%a8%e9%a0%98%e5%9f%9f&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;藥物開發：以結構為基礎的藥物設計（SBDD）、單株抗體與抗體藥物複合體（ADC）。&lt;/li&gt;
+&lt;li&gt;工業生物技術：用於洗劑、食品加工與生質燃料的耐熱或高活性酵素。&lt;/li&gt;
+&lt;li&gt;診斷與研究工具：螢光蛋白、生物感測器與 CRISPR 相關蛋白的工程改造。&lt;/li&gt;
+&lt;li&gt;疫苗：以結構引導設計穩定的抗原構形，例如預融合態穩定化的病毒棘蛋白。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;8. 未解問題與展望&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;8-未解問題與展望&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#8-%e6%9c%aa%e8%a7%a3%e5%95%8f%e9%a1%8c%e8%88%87%e5%b1%95%e6%9c%9b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;構形動態：如何從靜態結構預測走向描述構形集合與功能性運動。&lt;/li&gt;
+&lt;li&gt;內在無序蛋白質：大量蛋白質缺乏固定結構，需要新的理論與實驗框架。&lt;/li&gt;
+&lt;li&gt;細胞內情境：分子擁擠、相分離與交互作用網絡對結構與功能的影響。&lt;/li&gt;
+&lt;li&gt;功能設計：從「設計可摺疊的結構」進一步走向可靠地設計高效率的催化與調控功能。&lt;/li&gt;
+&lt;li&gt;數據與驗證：高品質實驗數據的累積與預測模型的嚴謹驗證，仍是整個領域的基礎。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;9. 結論&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;9-結論&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#9-%e7%b5%90%e8%ab%96&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;蛋白質科學正處於實驗技術與計算方法相互加速的階段。Cryo-EM 擴展了可觀察的分子尺度，深度學習大幅降低了結構取得的門檻，而生成式設計則讓「依需求打造蛋白質」逐漸成為工程實務。未來的關鍵在於將靜態結構知識延伸至動態與細胞情境，並以嚴謹的實驗驗證，將計算預測轉化為可靠的生物學理解與應用。&lt;/p&gt;
+&lt;h2&gt;延伸閱讀&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;延伸閱讀&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%bb%b6%e4%bc%b8%e9%96%b1%e8%ae%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Anfinsen, C. B. (1973). Principles that govern the folding of protein chains. Science, 181(4096), 223–230.&lt;/li&gt;
+&lt;li&gt;Jumper, J. et al. (2021). Highly accurate protein structure prediction with AlphaFold. Nature, 596, 583–589.&lt;/li&gt;
+&lt;li&gt;Abramson, J. et al. (2024). Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature, 630, 493–500.&lt;/li&gt;
+&lt;li&gt;Watson, J. L. et al. (2023). De novo design of protein structure and function with RFdiffusion. Nature, 620, 1089–1100.&lt;/li&gt;
+&lt;/ul&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>開源生態系：協作、共享與永續的數位基石</title>
+      <link>https://jinchen0316.github.io/article/open-source-ecosystem/</link>
+      <pubDate>Tue, 22 Dec 2026 15:17:33 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/open-source-ecosystem/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從一行程式碼到全球基礎設施，開源如何重塑軟體世界&lt;/strong&gt;&lt;/p&gt;
+&lt;h2&gt;前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;前言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;打開手機、瀏覽網頁、使用雲端服務——在這些日常動作背後，幾乎都有開源軟體的身影。從作業系統 Linux、網頁伺服器、資料庫，到人工智慧框架與程式語言本身，開源早已不再是少數愛好者的實驗，而是支撐現代數位社會的基礎設施。然而，開源的力量並不僅來自程式碼本身，而是來自圍繞著程式碼所形成的「生態系」：由開發者、使用者、企業、基金會與社群共同編織而成的協作網絡。&lt;/p&gt;
+&lt;h2&gt;什麼是開源生態系&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;什麼是開源生態系&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%bb%80%e9%ba%bc%e6%98%af%e9%96%8b%e6%ba%90%e7%94%9f%e6%85%8b%e7%b3%bb&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;「開源」指的是原始碼公開，任何人都能依照授權條款自由地使用、研究、修改與散布。而「生態系」一詞借自生物學，強調各個參與者之間相互依存、彼此影響的關係。一個健康的開源生態系，通常包含以下幾個核心組成：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;專案與程式碼：從大型作業系統到小巧的工具函式庫，構成生態系的主體。&lt;/li&gt;
+&lt;li&gt;貢獻者與維護者：撰寫程式、審查修改、回報問題與撰寫文件的人們。&lt;/li&gt;
+&lt;li&gt;使用者：個人開發者、企業與政府機關，他們的需求與回饋推動專案演進。&lt;/li&gt;
+&lt;li&gt;基金會與治理組織：提供中立的法律、財務與治理框架，例如 Apache 軟體基金會與 Linux 基金會。&lt;/li&gt;
+&lt;li&gt;平台與工具：程式碼託管、套件管理、持續整合等服務，讓協作得以規模化。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;開源生態系的價值&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;開源生態系的價值&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e9%96%8b%e6%ba%90%e7%94%9f%e6%85%8b%e7%b3%bb%e7%9a%84%e5%83%b9%e5%80%bc&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;開源生態系之所以能蓬勃發展，在於它為不同參與者都創造了價值。&lt;/p&gt;
+&lt;h3&gt;加速創新&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;加速創新&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%8a%a0%e9%80%9f%e5%89%b5%e6%96%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;開發者不必從零開始，而是可以「站在巨人的肩膀上」，直接運用成熟的元件組合出新的產品。這大幅降低了創業與研究的門檻，也讓新技術能以更快的速度擴散。&lt;/p&gt;
+&lt;h3&gt;提升品質與安全&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;提升品質與安全&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%8f%90%e5%8d%87%e5%93%81%e8%b3%aa%e8%88%87%e5%ae%89%e5%85%a8&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;公開的原始碼意味著更多雙眼睛可以檢視程式。當社群夠活躍時，錯誤與漏洞往往能更早被發現並修補，形成所謂「足夠多的眼睛，就能讓所有錯誤無所遁形」的效果。&lt;/p&gt;
+&lt;h3&gt;避免供應商鎖定&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;避免供應商鎖定&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e9%81%bf%e5%85%8d%e4%be%9b%e6%87%89%e5%95%86%e9%8e%96%e5%ae%9a&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;採用開放標準與開源軟體，使用者能保有更換供應商、自行維護或分叉專案的自由，在技術選擇上擁有更大的主導權。&lt;/p&gt;
+&lt;h3&gt;促進知識共享與人才培育&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;促進知識共享與人才培育&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%bf%83%e9%80%b2%e7%9f%a5%e8%ad%98%e5%85%b1%e4%ba%ab%e8%88%87%e4%ba%ba%e6%89%8d%e5%9f%b9%e8%82%b2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;開源專案是一座開放的教室。學生與新手可以閱讀真實世界的程式碼、參與討論、提交第一個修改，在實作中累積經驗，也讓個人的能力被公開地看見。&lt;/p&gt;
+&lt;h2&gt;生態系面臨的挑戰&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;生態系面臨的挑戰&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%94%9f%e6%85%8b%e7%b3%bb%e9%9d%a2%e8%87%a8%e7%9a%84%e6%8c%91%e6%88%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;然而，開源生態系並非沒有隱憂。隨著依賴程度愈來愈高，以下問題也逐漸浮上檯面：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;維護者倦怠：許多關鍵專案仰賴少數志願者在業餘時間維護，工作量與壓力常超出負荷。&lt;/li&gt;
+&lt;li&gt;資金不足：被廣泛使用的套件，未必能獲得與其重要性相稱的經濟支持。&lt;/li&gt;
+&lt;li&gt;供應鏈安全：一個深層依賴套件的漏洞或惡意程式碼，可能連帶影響成千上萬的下游系統。&lt;/li&gt;
+&lt;li&gt;授權與商業模式的張力：部分企業調整授權條款以保護商業利益，引發社群對「開放」定義的討論。&lt;/li&gt;
+&lt;li&gt;社群治理：如何在多元參與者之間做出公平、透明的決策，是專案成長後必須面對的課題。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;邁向永續的開源未來&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;邁向永續的開源未來&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e9%82%81%e5%90%91%e6%b0%b8%e7%ba%8c%e7%9a%84%e9%96%8b%e6%ba%90%e6%9c%aa%e4%be%86&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;面對這些挑戰，各方已開始嘗試不同的解方。企業逐步將開源貢獻納入正式工作，設立開源專案辦公室（OSPO）來管理使用與回饋；贊助平台與基金會則讓個人與組織能更直接地支持維護者；在安全方面，軟體物料清單（SBOM）、簽章驗證與自動化弱點掃描等做法，正逐漸成為產業標準。&lt;/p&gt;
+&lt;p&gt;更重要的是觀念上的轉變：使用開源，不應只是「免費取用」，而是加入一個共享的公共財。無論是回報問題、改善文件、贊助維護者，或將內部改良回饋上游，每一份投入都能讓整個生態系更加健全。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;開源生態系證明了一件事：當知識被開放、協作被鼓勵，人類能共同打造出任何單一組織都難以完成的成果。它的未來取決於我們是否願意把它視為需要共同照顧的數位公共財。對每一位開發者、企業與使用者而言，問題已不再是「要不要使用開源」，而是「我們能為開源回饋什麼」。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>好好睡一覺：被我們低估的生命基石</title>
+      <link>https://jinchen0316.github.io/article/sleep/</link>
+      <pubDate>Tue, 22 Dec 2026 15:16:33 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/sleep/</guid>
+      <description>
+        
+        
+        &lt;p&gt;在講求效率的現代社會裡，睡眠常常是第一個被犧牲的東西。為了趕報告、追劇、滑手機，我們一點一點地把夜晚讓給清醒，彷彿睡覺只是一段可以壓縮的「空白時間」。然而，睡眠從來不是空白。它是身體與大腦進行修復、整理與充電的關鍵時刻，也是我們白天能夠清醒思考、穩定情緒的基礎。&lt;/p&gt;
+&lt;h2&gt;睡眠時，身體在做什麼？&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;睡眠時身體在做什麼&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%9d%a1%e7%9c%a0%e6%99%82%e8%ba%ab%e9%ab%94%e5%9c%a8%e5%81%9a%e4%bb%80%e9%ba%bc&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;睡眠並不是一個單調的狀態，而是由數個階段反覆循環組成。大致可分為「非快速動眼期」與「快速動眼期」。在非快速動眼期的深層睡眠中，身體會分泌生長激素，修復肌肉與組織，免疫系統也在此時加緊運作；而在快速動眼期，大腦活動旺盛，我們多半在這個階段做夢，記憶與情緒也在此時被整理、歸檔。&lt;/p&gt;
+&lt;p&gt;一個完整的睡眠循環約為九十分鐘，一夜之中會經歷四到六個循環。這也說明了為什麼「睡得夠久」與「睡得完整」同樣重要——頻繁被打斷的睡眠，即使總時數足夠，醒來後仍可能感到疲憊。&lt;/p&gt;
+&lt;h2&gt;睡不夠的代價&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;睡不夠的代價&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%9d%a1%e4%b8%8d%e5%a4%a0%e7%9a%84%e4%bb%a3%e5%83%b9&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;短期的睡眠不足，最直接的影響是注意力下降、反應變慢、記憶力變差，情緒也更容易煩躁。許多人都有這樣的經驗：前一晚熬夜，隔天看什麼都不順眼，一點小事就容易動怒。&lt;/p&gt;
+&lt;p&gt;若睡眠不足成為長期習慣，影響便不只停留在精神層面。研究普遍發現，長期睡眠不足與肥胖、糖尿病、心血管疾病、免疫力下降以及憂鬱、焦慮等問題有所關聯。換句話說，睡眠欠下的債，身體終究會以其他形式向我們討回。&lt;/p&gt;
+&lt;h2&gt;睡多久才算夠？&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;睡多久才算夠&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%9d%a1%e5%a4%9a%e4%b9%85%e6%89%8d%e7%ae%97%e5%a4%a0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;每個人的需求略有差異，但一般而言，成年人每晚約需七到九小時的睡眠；青少年需要更多，約八到十小時；學齡兒童則需要九到十二小時。與其執著於精確的數字，更好的判斷方式是觀察自己：白天是否精神充足、不必依賴大量咖啡因提神、也不會在安靜時不自覺地打瞌睡。&lt;/p&gt;
+&lt;h2&gt;養成好眠的生活習慣&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;養成好眠的生活習慣&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e9%a4%8a%e6%88%90%e5%a5%bd%e7%9c%a0%e7%9a%84%e7%94%9f%e6%b4%bb%e7%bf%92%e6%85%a3&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;良好的睡眠並非全靠運氣，很多時候可以透過調整日常習慣來改善。以下幾項是常被推薦的做法：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;固定作息：每天在相近的時間上床與起床，連週末也盡量維持，讓生理時鐘保持穩定。&lt;/li&gt;
+&lt;li&gt;睡前遠離螢幕：手機與電腦的藍光會抑制褪黑激素分泌，建議睡前一小時放下3C產品。&lt;/li&gt;
+&lt;li&gt;留意咖啡因與酒精：下午之後減少咖啡、茶等飲品；酒精雖可能讓人較快入睡，卻會破壞後半夜的睡眠品質。&lt;/li&gt;
+&lt;li&gt;營造舒適的睡眠環境：臥室保持安靜、昏暗、涼爽，床鋪只用來睡覺，避免在床上工作或滑手機。&lt;/li&gt;
+&lt;li&gt;白天適度運動與曬太陽：規律運動與充足日照有助於調節生理時鐘，但避免在睡前劇烈運動。&lt;/li&gt;
+&lt;li&gt;建立睡前儀式：泡個溫水澡、閱讀紙本書、做些伸展或深呼吸，讓身心逐漸放慢節奏。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;當失眠找上門&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;當失眠找上門&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%95%b6%e5%a4%b1%e7%9c%a0%e6%89%be%e4%b8%8a%e9%96%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;偶爾一兩晚睡不好是很正常的事，不必過度焦慮——越是擔心「今晚又睡不著」，往往越難入睡。如果躺在床上超過二十分鐘仍無法入睡，不妨起身到另一個空間，做些安靜、不刺激的事，等到有睡意時再回到床上。&lt;/p&gt;
+&lt;p&gt;然而，若失眠持續數週以上，或伴隨嚴重打鼾、睡眠中呼吸暫停、白天極度嗜睡等情況，就應該尋求醫師或睡眠專科的協助。許多睡眠問題都有有效的治療方式，不需要獨自硬撐。&lt;/p&gt;
+&lt;h2&gt;結語：把睡眠還給自己&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語把睡眠還給自己&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e%e6%8a%8a%e7%9d%a1%e7%9c%a0%e9%82%84%e7%b5%a6%e8%87%aa%e5%b7%b1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;我們總以為多醒著一點，就能多完成一些事；但事實上，好好睡一覺，才能讓清醒的時光更有品質。睡眠不是懶惰，也不是浪費時間，而是對自己身心最基本的照顧。今晚，不妨早一點關掉螢幕、調暗燈光，給自己一段完整而安穩的休息。明天醒來的你，會感謝今晚的決定。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>川普：改寫美國政治版圖的爭議人物</title>
+      <link>https://jinchen0316.github.io/article/donald-trump/</link>
+      <pubDate>Tue, 22 Dec 2026 15:15:33 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/donald-trump/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從地產大亨到兩任總統，一位持續撕裂與重塑美國的政治人物（撰於2026年12月）&lt;/strong&gt;&lt;/p&gt;
+&lt;h2&gt;前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;前言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在當代美國政治人物中，很少有人像唐納·川普（Donald J. Trump）一樣，能同時激起如此強烈的擁戴與反對。他是房地產商人、電視名人，也是美國史上第二位非連續兩任的總統。無論支持或批評他，幾乎所有人都同意：川普改變了美國政治的語言、政黨結構與國際關係的運作方式。&lt;/p&gt;
+&lt;h2&gt;從商界到螢光幕&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;從商界到螢光幕&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%be%9e%e5%95%86%e7%95%8c%e5%88%b0%e8%9e%a2%e5%85%89%e5%b9%95&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;川普1946年出生於紐約皇后區，父親弗雷德·川普是當地的房地產開發商。他接手家族事業後，將重心移往曼哈頓，以川普大樓、賭場與高爾夫球場打造出極具辨識度的個人品牌。2004年起主持的實境節目《誰是接班人》（The Apprentice），更讓「你被開除了！」成為家喻戶曉的口頭禪，也為他日後從政累積了巨大的知名度。&lt;/p&gt;
+&lt;h2&gt;第一任期：打破慣例的局外人&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;第一任期打破慣例的局外人&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%ac%ac%e4%b8%80%e4%bb%bb%e6%9c%9f%e6%89%93%e7%a0%b4%e6%85%a3%e4%be%8b%e7%9a%84%e5%b1%80%e5%a4%96%e4%ba%ba&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2016年，毫無從政經驗的川普以「讓美國再次偉大」（Make America Great Again）為口號，擊敗希拉蕊·柯林頓入主白宮。第一任期內，他推動大規模減稅、任命三位最高法院大法官、對中國發動貿易戰，並退出巴黎氣候協定與伊朗核協議。他也是首位與北韓領導人金正恩會面的美國在任總統。&lt;/p&gt;
+&lt;p&gt;然而，這段任期同樣伴隨著巨大爭議：兩度遭眾議院彈劾、新冠疫情的應對方式飽受批評，以及2020年敗選後拒絕承認結果，最終引發2021年1月6日的國會山莊騷亂事件。&lt;/p&gt;
+&lt;h2&gt;捲土重來：2024年的政治奇蹟&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;捲土重來2024年的政治奇蹟&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%8d%b2%e5%9c%9f%e9%87%8d%e4%be%862024%e5%b9%b4%e7%9a%84%e6%94%bf%e6%b2%bb%e5%a5%87%e8%b9%9f&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;卸任後的川普面臨多起刑事與民事訴訟，許多人認為他的政治生涯已經走到盡頭。但他不僅牢牢掌控共和黨，更在2024年大選中擊敗賀錦麗，成為繼格羅弗·克利夫蘭之後，第二位非連任而兩度當選的美國總統。這次勝選顯示，他所代表的民粹主義與經濟民族主義，已在美國社會中扎下深根。&lt;/p&gt;
+&lt;h2&gt;第二任期：關稅、外交與國內挑戰&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;第二任期關稅外交與國內挑戰&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%ac%ac%e4%ba%8c%e4%bb%bb%e6%9c%9f%e9%97%9c%e7%a8%85%e5%a4%96%e4%ba%a4%e8%88%87%e5%9c%8b%e5%85%a7%e6%8c%91%e6%88%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2025年重返白宮後，川普以更快的節奏推動政策：大幅提高關稅、強力執行移民政策、精簡聯邦機構。在外交上，他採取高度個人化的「交易式」風格，以關稅與駐軍作為談判籌碼，要求盟友承擔更多防衛成本。&lt;/p&gt;
+&lt;p&gt;美中關係是2026年的焦點。川普於5月對中國進行國事訪問，這也是他與習近平在2026年四次峰會中的第一次；習近平隨後於9月回訪美國，川普則於11月赴中國出席APEC。12月，川普在自家的佛州度拉爾（Doral）度假村主辦G20峰會，選址本身也因潛在利益衝突而招致批評。&lt;/p&gt;
+&lt;p&gt;國內方面，川普的處境較為艱難。共和黨在2026年11月的期中選舉中遭受重挫，民調顯示他的支持率一度跌至32%，為兩屆任期以來的低點。12月中旬，國會更以眾議院415比5、參議院98比1的壓倒性票數，推翻他對艾普斯坦檔案公開法案的否決，這是他第二任期內首次遭國會推翻否決。儘管如此，川普仍維持一貫的強勢訊息，並已公開表態看好副總統范斯與國務卿盧比歐搭檔角逐2028年大選。&lt;/p&gt;
+&lt;h2&gt;對台灣的意涵&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;對台灣的意涵&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%b0%8d%e5%8f%b0%e7%81%a3%e7%9a%84%e6%84%8f%e6%b6%b5&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;對台灣而言，川普的影響既直接又複雜。他屢次批評台灣「拿走」美國的晶片產業，要求加大對美投資，同時在美中元首頻繁會晤的背景下，台灣議題是否會成為大國交易的一部分，也成為各界關注的焦點。川普的交易式外交意味著，台灣必須更主動地向華府證明自身的戰略與經濟價值。&lt;/p&gt;
+&lt;h2&gt;結語：如何理解川普現象&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語如何理解川普現象&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e%e5%a6%82%e4%bd%95%e7%90%86%e8%a7%a3%e5%b7%9d%e6%99%ae%e7%8f%be%e8%b1%a1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;川普不只是一位政治人物，更是一種現象。他的崛起反映了全球化下被遺忘群體的不滿、對傳統菁英政治的反彈，以及社群媒體時代政治傳播的轉變。支持者視他為敢於挑戰體制的改革者，批評者則擔憂他對民主規範、法治與國際秩序造成長期傷害。&lt;/p&gt;
+&lt;p&gt;距離第二任期結束還有兩年，川普的政治遺產仍在書寫之中。可以確定的是，無論2029年之後由誰入主白宮，美國政治都已難以回到川普出現之前的樣貌。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>麻省理工學院：以「手腦並用」改變世界的學府</title>
+      <link>https://jinchen0316.github.io/article/mit/</link>
+      <pubDate>Tue, 22 Dec 2026 15:14:33 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/mit/</guid>
+      <description>
+        
+        
+        &lt;p&gt;在美國麻薩諸塞州劍橋市的查爾斯河畔，坐落著一所被譽為全球科技創新重鎮的學府——麻省理工學院（Massachusetts Institute of Technology，簡稱 MIT）。從雷達、電腦科學到生物工程，MIT 的研究成果深刻地形塑了現代世界。它不只是一所大學，更是一種解決問題、勇於實驗的精神象徵。&lt;/p&gt;
+&lt;h2&gt;創校歷史與理念&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;創校歷史與理念&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%89%b5%e6%a0%a1%e6%ad%b7%e5%8f%b2%e8%88%87%e7%90%86%e5%bf%b5&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;MIT 由地質學家威廉・巴頓・羅傑斯（William Barton Rogers）於 1861 年創立，並於 1865 年正式招收第一批學生。十九世紀中葉正值美國工業化快速發展的時期，羅傑斯認為傳統大學偏重古典學問，難以回應社會對科學與工程人才的迫切需求，因此主張建立一所結合理論與實作的新型學校。&lt;/p&gt;
+&lt;p&gt;這樣的理念濃縮在校訓「Mens et Manus」之中，意為「手腦並用」（Mind and Hand）。學校最初設於波士頓，1916 年遷至查爾斯河對岸的劍橋現址。校園吉祥物是一隻名叫 Tim 的河狸——因為河狸被視為「大自然的工程師」，恰如其分地呼應了 MIT 的精神。&lt;/p&gt;
+&lt;h2&gt;學術與研究&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;學術與研究&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%ad%b8%e8%a1%93%e8%88%87%e7%a0%94%e7%a9%b6&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;MIT 以工程與自然科學聞名，但其學術版圖遠不止於此。學校設有建築與規劃、工程、人文藝術與社會科學、管理（史隆管理學院）以及理學等學院，並於 2019 年成立蘇世民運算學院（Schwarzman College of Computing），將運算與人工智慧融入各個學科。經濟學、語言學、哲學等領域同樣在國際上享有盛名。&lt;/p&gt;
+&lt;p&gt;學校擁有多個具指標性的研究單位，包括：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;電腦科學與人工智慧實驗室（CSAIL）：人工智慧、機器人與電腦系統研究的先驅之一。&lt;/li&gt;
+&lt;li&gt;媒體實驗室（Media Lab）：成立於 1985 年，以跨領域、前瞻性的科技與設計研究著稱。&lt;/li&gt;
+&lt;li&gt;林肯實驗室（Lincoln Laboratory）：專注於國防與國家安全相關的先進技術研發。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;第二次世界大戰期間，MIT 的輻射實驗室（Radiation Laboratory）在雷達技術的發展上扮演關鍵角色，被認為對盟軍勝利有重要貢獻。此後，從早期電腦、全球資訊網的標準制定，到基因體學與能源研究，MIT 的身影始終出現在科技突破的最前線。&lt;/p&gt;
+&lt;h2&gt;獨特的校園文化&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;獨特的校園文化&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%8d%a8%e7%89%b9%e7%9a%84%e6%a0%a1%e5%9c%92%e6%96%87%e5%8c%96&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;MIT 的校園文化以務實、好奇與幽默著稱。貫穿主要建築群的「無限長廊」（Infinite Corridor）是校園的動脈，每年有兩次，夕陽會恰好沿著長廊方向照射進來，被學生暱稱為「MIThenge」。&lt;/p&gt;
+&lt;p&gt;最為人津津樂道的，莫過於 MIT 的「Hack」傳統——學生以巧妙、無害且富創意的惡作劇展現工程能力。例如有學生曾將一輛警車模型搬上校園地標「大圓頂」（Great Dome）的頂端，令人嘆為觀止。這些作品既是玩笑，也是對工程智慧的禮讚。&lt;/p&gt;
+&lt;p&gt;校園建築同樣風格鮮明：從新古典主義的大圓頂，到由建築師法蘭克・蓋瑞（Frank Gehry）設計、造型奔放的史塔塔中心（Stata Center），新舊建築並存，反映出這所學府兼具傳統與創新的性格。&lt;/p&gt;
+&lt;h2&gt;對世界的影響&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;對世界的影響&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%b0%8d%e4%b8%96%e7%95%8c%e7%9a%84%e5%bd%b1%e9%9f%bf&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;MIT 培育出大量諾貝爾獎得主、太空人、企業創辦人與政策領袖。許多知名科技公司由 MIT 校友創立或共同創立，學校周邊的肯德爾廣場（Kendall Square）更發展為全球生技與科技新創最密集的地區之一。&lt;/p&gt;
+&lt;p&gt;在知識分享方面，MIT 於 2001 年推出「開放式課程」（OpenCourseWare），將大量課程教材免費公開於網路上，成為全球開放教育運動的重要推手，讓世界各地的學習者都能接觸到 MIT 的教學資源。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;一百多年來，麻省理工學院始終堅持「手腦並用」的初衷：不只追求知識本身，更致力於將知識轉化為解決真實問題的力量。從實驗室裡的一次次嘗試，到改變人類生活的重大發明，MIT 證明了好奇心與實踐精神結合時，所能激發出的巨大能量。對無數懷抱夢想的學子而言，MIT 不僅是一所學校，更是一個象徵——象徵著勇於探索、動手創造，並用科技讓世界變得更好。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>歐洲聯盟：在整合與挑戰之間前行</title>
+      <link>https://jinchen0316.github.io/article/european-union/</link>
+      <pubDate>Tue, 22 Dec 2026 15:13:33 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/european-union/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從戰後和平計畫到全球規範力量的七十年旅程&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;第二次世界大戰結束時，歐洲滿目瘡痍。曾經兵戎相見的法國與德國，如何才能避免再次走向戰爭？答案出乎許多人意料：不是更強大的軍備，而是讓彼此的經濟緊密相連，緊密到戰爭在現實上變得不可能。這個構想，正是今日歐洲聯盟（European Union，簡稱歐盟）的起點。&lt;/p&gt;
+&lt;p&gt;如今，歐盟擁有27個會員國、約4億5千萬人口，是全球最大的單一市場之一。它既不是一個國家，也不只是一般的國際組織，而是一種獨特的「超國家」政治經濟共同體。本文將從歷史、制度、經濟整合與當前挑戰四個面向，介紹這個獨一無二的聯盟。&lt;/p&gt;
+&lt;h2&gt;一、從煤鋼共同體到歐洲聯盟&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一從煤鋼共同體到歐洲聯盟&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%80%e5%be%9e%e7%85%a4%e9%8b%bc%e5%85%b1%e5%90%8c%e9%ab%94%e5%88%b0%e6%ad%90%e6%b4%b2%e8%81%af%e7%9b%9f&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;歐洲整合始於1951年。法國、西德、義大利、荷蘭、比利時與盧森堡六國簽署《巴黎條約》，成立「歐洲煤鋼共同體」，將戰爭最關鍵的兩項物資——煤與鋼——交由共同機構管理。1957年，六國再簽《羅馬條約》，建立「歐洲經濟共同體」，目標是逐步打造共同市場。&lt;/p&gt;
+&lt;p&gt;此後數十年，整合不斷加深與擴大，幾個關鍵里程碑如下：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;1993年：《馬斯垂克條約》生效，「歐洲聯盟」正式誕生，合作範圍從經濟延伸至外交、司法與內政。&lt;/li&gt;
+&lt;li&gt;1999年：歐元問世，2002年起紙鈔與硬幣正式流通。&lt;/li&gt;
+&lt;li&gt;2004年：十個中東歐與地中海國家同時加入，是歷來規模最大的一次擴大。&lt;/li&gt;
+&lt;li&gt;2009年：《里斯本條約》生效，強化歐洲議會權力，並設立常任的歐洲理事會主席。&lt;/li&gt;
+&lt;li&gt;2012年：歐盟因推動歐洲和平、和解與民主，獲頒諾貝爾和平獎。&lt;/li&gt;
+&lt;li&gt;2020年：英國正式脫離歐盟，成為首個退出的會員國。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;二、歐盟如何運作&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二歐盟如何運作&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%8c%e6%ad%90%e7%9b%9f%e5%a6%82%e4%bd%95%e9%81%8b%e4%bd%9c&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;歐盟的決策體系兼顧「會員國利益」與「歐洲整體利益」，由數個主要機構分工合作：&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;機構&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;組成&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;主要職能&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;歐洲執行委員會&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;每個會員國各一名委員&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;提出法案、執行政策、監督條約落實，被稱為「條約守護者」&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;歐洲議會&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;由歐盟公民直選的議員&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;與歐盟理事會共同立法、審議預算、監督執委會&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;歐盟理事會&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;各會員國部長&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;代表各國政府參與立法，主席國每半年輪替&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;歐洲理事會&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;各會員國元首或政府首長&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;設定歐盟整體政治方向與優先事項&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;歐盟法院&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;各會員國法官&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;確保歐盟法律在各國被一致解釋與適用&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;歐洲中央銀行&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;歐元區各國央行共同組成&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;制定歐元區貨幣政策，維持物價穩定&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;這套制度的特色在於「共享主權」：會員國將部分權力讓渡給共同機構，換取更大的集體影響力。然而，在外交、國防與稅務等敏感領域，許多決定仍須全體一致同意，這也使歐盟有時被批評行動遲緩。&lt;/p&gt;
+&lt;h2&gt;三、單一市場與歐元：整合的核心成果&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三單一市場與歐元整合的核心成果&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%89%e5%96%ae%e4%b8%80%e5%b8%82%e5%a0%b4%e8%88%87%e6%ad%90%e5%85%83%e6%95%b4%e5%90%88%e7%9a%84%e6%a0%b8%e5%bf%83%e6%88%90%e6%9e%9c&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;歐盟最具體的成就，是建立了商品、服務、資本與人員「四大自由流通」的單一市場。企業只需符合一套歐盟標準，便能在27國銷售產品；公民則可在任何會員國自由居住、求學與工作。加上申根區取消內部邊境管制，歐洲旅行與經商的便利程度在全球少見。&lt;/p&gt;
+&lt;p&gt;歐元則是貨幣整合的象徵。隨著保加利亞於2026年1月1日加入，使用歐元的國家已增至21個。共同貨幣降低了匯兌成本與匯率風險，但也意味著各國放棄獨立的貨幣政策，在經濟體質差異大的情況下，如何協調財政紀律與成長需求，始終是歐元區的難題。&lt;/p&gt;
+&lt;p&gt;單一市場也賦予歐盟強大的規範影響力。從《一般資料保護規則》（GDPR）到人工智慧法案，歐盟制定的標準往往成為全球企業必須遵循的範本，學界稱之為「布魯塞爾效應」。&lt;/p&gt;
+&lt;h2&gt;四、當前面臨的挑戰&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四當前面臨的挑戰&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%9b%9b%e7%95%b6%e5%89%8d%e9%9d%a2%e8%87%a8%e7%9a%84%e6%8c%91%e6%88%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;進入2020年代，歐盟接連面對疫情、能源危機、俄烏戰爭與地緣政治變局，內外壓力前所未有。&lt;/p&gt;
+&lt;h3&gt;經濟與通膨壓力&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;經濟與通膨壓力&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b6%93%e6%bf%9f%e8%88%87%e9%80%9a%e8%86%a8%e5%a3%93%e5%8a%9b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;根據執委會2026年11月發布的經濟預測，歐盟2026年經濟成長率可望達1.4%，優於春季預估；但全年通膨率預估為3.3%，並可能在年底至明年初升破4%後才逐步緩解。同時，國防支出增加、利息負擔上升以及能源補貼措施，使各國財政赤字明顯擴大，債務占GDP比例預計將從2025年的82.6%升至2028年的85.6%。&lt;/p&gt;
+&lt;h3&gt;競爭力與綠色轉型的拉鋸&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;競爭力與綠色轉型的拉鋸&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%ab%b6%e7%88%ad%e5%8a%9b%e8%88%87%e7%b6%a0%e8%89%b2%e8%bd%89%e5%9e%8b%e7%9a%84%e6%8b%89%e9%8b%b8&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;歐盟長期以氣候政策的領頭羊自居，但在能源成本高漲、產業競爭加劇的壓力下，政策方向出現調整。2026年初，歐盟就大幅精簡企業永續報告義務達成初步協議，使多數原本受規範的企業獲得豁免。到了2026年12月，會員國大使仍未能就汽車業減碳目標與旨在扶植本土產業的「工業加速器法案」達成共識，談判延至明年。如何在減碳承諾與產業競爭力之間取得平衡，將是未來數年的核心課題。&lt;/p&gt;
+&lt;h3&gt;安全與擴大&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;安全與擴大&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%ae%89%e5%85%a8%e8%88%87%e6%93%b4%e5%a4%a7&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;俄羅斯全面入侵烏克蘭，徹底改變了歐洲的安全觀。歐盟不僅對俄實施多輪制裁、對烏克蘭提供大規模援助，也開始推動共同國防採購與軍工產能建設，逐步從「經濟共同體」走向更具戰略自主性的角色。同時，烏克蘭、摩爾多瓦及多個西巴爾幹國家正排隊申請入盟，擴大既是地緣政治上的必要選擇，也將考驗歐盟的決策效率與預算分配。&lt;/p&gt;
+&lt;h3&gt;民主與團結&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;民主與團結&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%b0%91%e4%b8%bb%e8%88%87%e5%9c%98%e7%b5%90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;部分會員國的法治爭議、民粹與疑歐勢力的興起，以及移民政策上的分歧，都對歐盟的內部團結構成壓力。英國脫歐的經驗提醒人們，整合並非不可逆轉；但脫歐後的種種困難，也讓多數歐洲人更加珍視聯盟帶來的利益。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;歐盟的故事，是一段以合作取代對抗的實驗。它並不完美：決策冗長、內部矛盾不斷，常被批評為官僚而遙遠。但正是這個不完美的體系，讓歷史上戰火頻仍的歐洲大陸維持了數十年的和平，並以單一市場與共同規範在全球舞台上發揮遠超個別國家的影響力。&lt;/p&gt;
+&lt;p&gt;面對通膨、產業轉型、安全威脅與擴大議題，歐盟正站在新的十字路口。它能否在多樣性中保持團結、在危機中找到共同方向，不僅決定歐洲自身的未來，也將深刻影響整個國際秩序的走向。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>Altos Labs：用三十億美元押注「逆轉老化」</title>
+      <link>https://jinchen0316.github.io/article/altos-labs/</link>
+      <pubDate>Tue, 22 Dec 2026 15:12:33 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/altos-labs/</guid>
+      <description>
+        
+        
+        &lt;p&gt;在矽谷眾多雄心勃勃的新創公司中，很少有哪一家像 Altos Labs 這樣，一出生就站在聚光燈下。它在 2022 年 1 月正式亮相時，宣布募得約 30 億美元，據報導背後的支持者包括 Jeff Bezos 與 Yuri Milner 等科技富豪。它的目標聽起來近乎科幻：不是延緩衰老，而是讓細胞「返老還童」，進而治療甚至逆轉與老化相關的疾病。&lt;/p&gt;
+&lt;h2&gt;一、緣起：從諾貝爾獎到細胞重編程&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一緣起從諾貝爾獎到細胞重編程&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%80%e7%b7%a3%e8%b5%b7%e5%be%9e%e8%ab%be%e8%b2%9d%e7%88%be%e7%8d%8e%e5%88%b0%e7%b4%b0%e8%83%9e%e9%87%8d%e7%b7%a8%e7%a8%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Altos Labs 的科學根基，可以追溯到日本科學家山中伸彌（Shinya Yamanaka）的發現。2006 年，他證明只要在成熟細胞中導入四個轉錄因子（OCT4、SOX2、KLF4 與 c-MYC，後人稱為「山中因子」），就能把細胞重新設定回類似胚胎幹細胞的狀態。這項成果讓他在 2012 年獲得諾貝爾生理學或醫學獎。&lt;/p&gt;
+&lt;p&gt;此後，科學家進一步發現，如果只「短暫、部分地」啟動這些因子，細胞可以恢復年輕時的表觀遺傳特徵，卻不會失去原本的身份——皮膚細胞仍是皮膚細胞，神經細胞仍是神經細胞。這種「部分重編程」（partial reprogramming）在小鼠實驗中展現出改善組織功能的潛力，也成為 Altos Labs 的核心賭注。&lt;/p&gt;
+&lt;h2&gt;二、明星陣容與獨特的組織模式&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二明星陣容與獨特的組織模式&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%8c%e6%98%8e%e6%98%9f%e9%99%a3%e5%ae%b9%e8%88%87%e7%8d%a8%e7%89%b9%e7%9a%84%e7%b5%84%e7%b9%94%e6%a8%a1%e5%bc%8f&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Altos Labs 的構想源自細胞生物學家暨創業家 Richard Klausner，創立時由前葛蘭素史克（GSK）研發主管 Hal Barron 出任執行長。山中伸彌本人擔任科學顧問委員會成員，公司更網羅了多位重量級學者，包括 Juan Carlos Izpisua Belmonte、Wolf Reik、Peter Walter、Manuel Serrano，以及「表觀遺傳時鐘」的提出者 Steve Horvath。&lt;/p&gt;
+&lt;p&gt;與一般生技公司不同，Altos Labs 刻意以「研究機構」的方式運作。它在美國灣區、聖地牙哥以及英國劍橋設立研究所，讓頂尖科學家在不必申請經費、不必急於商業化的環境下，專注於基礎科學問題。據報導，其首席研究員的薪資遠高於一般學術機構，這也讓它被形容為「生物學界的貝爾實驗室」。&lt;/p&gt;
+&lt;h2&gt;三、科學問題：老化到底是什麼？&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三科學問題老化到底是什麼&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%89%e7%a7%91%e5%ad%b8%e5%95%8f%e9%a1%8c%e8%80%81%e5%8c%96%e5%88%b0%e5%ba%95%e6%98%af%e4%bb%80%e9%ba%bc&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Altos Labs 的研究方向圍繞一個核心假設：老化在很大程度上是細胞「資訊」的流失，特別是表觀遺傳層面的混亂。如果能理解細胞如何維持健康與韌性，並找到安全地重設這些資訊的方法，就有機會同時對抗多種與年齡相關的疾病。&lt;/p&gt;
+&lt;p&gt;為此，公司投入的不只是濕式實驗，也包括大規模的計算生物學。Altos 設有專門的計算研究單位，運用單細胞定序與機器學習來建模細胞狀態的變化。此外，公司在 2025 年收購了專注於衰老細胞療法（senotherapeutics）的 Dorian Therapeutics，擴充了清除或調控衰老細胞的能力。&lt;/p&gt;
+&lt;h2&gt;四、從實驗室走向臨床的挑戰&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四從實驗室走向臨床的挑戰&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%9b%9b%e5%be%9e%e5%af%a6%e9%a9%97%e5%ae%a4%e8%b5%b0%e5%90%91%e8%87%a8%e5%ba%8a%e7%9a%84%e6%8c%91%e6%88%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;儘管資源雄厚，Altos Labs 至今仍處於臨床前階段。2025 年，公司延攬曾任職於 Unity Biotechnology 的 Joan Mannick 出任首席醫療官暨產品開發負責人，被外界視為準備邁向人體試驗的訊號。然而截至 2026 年下半年，Altos 尚未公開任何具名的臨床候選藥物、IND 申請，或由其主導的人體試驗。&lt;/p&gt;
+&lt;p&gt;與此同時，競爭對手的步伐正在加快。Life Biosciences 以 AAV 遞送 OCT4、SOX2、KLF4 治療視神經病變的 ER-100 計畫，已於 2026 年 1 月獲美國 FDA 批准進入臨床，並在同年 6 月完成首位患者給藥，成為首家在人體測試部分表觀遺傳重編程的公司。另一家由 Coinbase 共同創辦人支持的 NewLimit 也計劃於 2027 年進入人體試驗。&lt;/p&gt;
+&lt;p&gt;部分重編程本身也有不小的風險。山中因子若控制不當，可能導致細胞失去身份甚至形成腫瘤；如何把基因精準遞送到目標組織、如何控制作用時間與劑量，都是尚待解決的難題。此外，在小鼠以外的動物模型中，延長壽命的證據仍然有限。&lt;/p&gt;
+&lt;h2&gt;五、結語：一場長期的科學豪賭&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五結語一場長期的科學豪賭&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%94%e7%b5%90%e8%aa%9e%e4%b8%80%e5%a0%b4%e9%95%b7%e6%9c%9f%e7%9a%84%e7%a7%91%e5%ad%b8%e8%b1%aa%e8%b3%ad&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Altos Labs 代表的是一種少見的策略：用接近國家級實驗室的資源與耐心，正面挑戰「老化」這個生物學最根本的問題之一。批評者認為這是富豪追求長生不老的昂貴實驗，支持者則相信，即便最終無法「逆轉老化」，對細胞健康與疾病機制的深入理解，也將為醫學帶來深遠影響。&lt;/p&gt;
+&lt;p&gt;在競爭者陸續進入臨床之際，Altos Labs 能否把數年來累積的基礎研究轉化為第一個真正的療法，將是未來幾年最值得關注的焦點。無論結果如何，這場關於時間與細胞的實驗，已經改寫了人們談論老化的方式。&lt;/p&gt;
+
+      </description>
+    </item>
     
     <item>
       <title>縱深防禦：現代軟體系統的計算機安全實務</title>
