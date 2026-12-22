@@ -45,15 +45,15 @@
 摘要 蛋白質是細胞中執行催化、訊號傳遞、結構支撐與物質運輸等功能的主要分子。理解蛋白質如何由一維胺基酸序列摺疊成具功能的三維結構，是分子生物學的核心問題之一。本文依序介紹蛋白質結構的層級、摺疊的熱力學與動力學原理、主要的實驗結構解析技術、以深度學習為代表的計算結構預測、從頭蛋白質設計，以及質譜蛋白質體學，最後討論本領域尚待解決的挑戰。">
 	<meta itemprop="datePublished" content="2026-12-22T15:18:33+08:00">
 	<meta itemprop="dateModified" content="2026-12-22T15:18:33+08:00">
-	<meta itemprop="wordCount" content="2931">
+	<meta itemprop="wordCount" content="2990">
 	<meta itemprop="keywords" content="技術">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="蛋白質科學：從序列、結構到功能的技術全景">
 	<meta name="twitter:description" content="結構解析、摺疊機制、計算預測與蛋白質設計的現況與挑戰
 摘要 蛋白質是細胞中執行催化、訊號傳遞、結構支撐與物質運輸等功能的主要分子。理解蛋白質如何由一維胺基酸序列摺疊成具功能的三維結構，是分子生物學的核心問題之一。本文依序介紹蛋白質結構的層級、摺疊的熱力學與動力學原理、主要的實驗結構解析技術、以深度學習為代表的計算結構預測、從頭蛋白質設計，以及質譜蛋白質體學，最後討論本領域尚待解決的挑戰。">
 
-    <link rel="preload" href="/css/compiled/main.min.ca07a178d82470fabeb93f1930575c0f4377e1b998b9c914f3bc74635346f2cf.css" as="style" integrity="sha256-ygeheNgkcPq&#43;uT8ZMFdcD0N34bmYuckU87x0Y1NG8s8=" />
-    <link href="/css/compiled/main.min.ca07a178d82470fabeb93f1930575c0f4377e1b998b9c914f3bc74635346f2cf.css" rel="stylesheet" integrity="sha256-ygeheNgkcPq&#43;uT8ZMFdcD0N34bmYuckU87x0Y1NG8s8=" />
+    <link rel="preload" href="/css/compiled/main.min.1bade1f624599db9a87a0501bd7c5baddf0ecf1e07d6583a98cd65708cd32a4c.css" as="style" integrity="sha256-G63h9iRZnbmoegUBvXxbrd8Ozx4H1lg6mM1lcIzTKkw=" />
+    <link href="/css/compiled/main.min.1bade1f624599db9a87a0501bd7c5baddf0ecf1e07d6583a98cd65708cd32a4c.css" rel="stylesheet" integrity="sha256-G63h9iRZnbmoegUBvXxbrd8Ozx4H1lg6mM1lcIzTKkw=" />
 
   
 
@@ -907,6 +907,12 @@
 <li>三級結構（Tertiary structure）：單一多肽鏈的整體三維摺疊，由疏水作用、氫鍵、鹽橋、凡得瓦力及雙硫鍵共同穩定。</li>
 <li>四級結構（Quaternary structure）：多條多肽鏈（次單元）組裝成的複合體，例如由兩個 α 與兩個 β 次單元組成的血紅素。</li>
 </ul>
+<figure class="p3d">
+  <div class="p3d-app"><noscript>這裡有一個互動式 3D 模型，需要開啟 JavaScript 才能顯示。</noscript></div>
+  <figcaption>拖曳可旋轉模型。結構資料：RCSB PDB <a href="https://www.rcsb.org/structure/1UBQ" target="_blank" rel="noopener">1UBQ</a>（泛素）、<a href="https://www.rcsb.org/structure/4HHB" target="_blank" rel="noopener">4HHB</a>（血紅素）。</figcaption>
+</figure>
+<script defer src="/js/protein-3d.min.404a65ce83329808a78bbb53c21b808b9da0fb655f731b2000530d30deebd5ed.js" integrity="sha256-QEplzoMymAini7tTwhuAi52g&#43;2VfcxsgAFMNMN7r1e0="></script>
+
 <p>主鏈的構形可由二面角 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\phi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ϕ</span></span></span></span>（phi）與 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\psi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span></span></span></span>（psi）描述；Ramachandran 圖顯示了立體障礙所允許的角度區域，至今仍是驗證結構模型品質的基本工具。</p>
 <h2>2. 蛋白質摺疊：熱力學與動力學<span class="hx:absolute hx:-mt-20" id="2-蛋白質摺疊熱力學與動力學"></span>
     <a href="#2-%e8%9b%8b%e7%99%bd%e8%b3%aa%e6%91%ba%e7%96%8a%e7%86%b1%e5%8a%9b%e5%ad%b8%e8%88%87%e5%8b%95%e5%8a%9b%e5%ad%b8" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3>2.1 Anfinsen 法則<span class="hx:absolute hx:-mt-20" id="21-anfinsen-法則"></span>
