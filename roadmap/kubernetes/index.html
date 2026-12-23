@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/site.webmanifest" rel="manifest" />
+<title>Kubernetes – Jin Chen</title>
+  <meta name="description" content="從容器基礎到正式環境維運，一步一步學會 Kubernetes。" /><link rel="canonical" href="https://jinchen0316.github.io/roadmap/kubernetes/" itemprop="url" />
+
+<meta property="og:title" content="Kubernetes">
+<meta
+  property="og:description"
+  content="
+    從容器基礎到正式環境維運，一步一步學會 Kubernetes。
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://jinchen0316.github.io/roadmap/kubernetes/"><meta property="article:section" content="roadmap">
+
+<meta
+  property="article:published_time"
+  content="2026-12-23T00:00:00+08:00">
+
+
+<meta
+  property="article:modified_time"
+  content="2026-12-23T00:00:00+08:00">
+
+
+
+	<meta itemprop="name" content="Kubernetes">
+	<meta itemprop="description" content="從容器基礎到正式環境維運，一步一步學會 Kubernetes。">
+	<meta itemprop="datePublished" content="2026-12-23T00:00:00+08:00">
+	<meta itemprop="dateModified" content="2026-12-23T00:00:00+08:00">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Kubernetes">
+	<meta name="twitter:description" content="從容器基礎到正式環境維運，一步一步學會 Kubernetes。">
+
+    <link rel="preload" href="/css/compiled/main.min.5a6b66949efc3a1ab6152ccc1a206f5c3a7a2c169b6cc696a7831663aa696a50.css" as="style" integrity="sha256-WmtmlJ78Ohq2FSzMGiBvXDp6LBabbMaWp4MWY6ppalA=" />
+    <link href="/css/compiled/main.min.5a6b66949efc3a1ab6152ccc1a206f5c3a7a2c169b6cc696a7831663aa696a50.css" rel="stylesheet" integrity="sha256-WmtmlJ78Ohq2FSzMGiBvXDp6LBabbMaWp4MWY6ppalA=" />
+
+  
+
+
+
+
+
+
+<script src="/js/main-head.min.94da6f95b126542222dab3a6e07ffefe1aaf63ec3ca555e827b58b80e7d3f0b7.js" integrity="sha256-lNpvlbEmVCIi2rOm4H/&#43;/hqvY&#43;w8pVXoJ7WLgOfT8Lc="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-2 hx:h-16 hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/">
+    <img class="hx:mr-2 hx:block hx:dark:hidden" src="/images/logo.svg" alt="Logo" height="20" width="20" />
+    <img class="hx:mr-2 hx:hidden hx:dark:block" src="/images/logo.svg" alt="Dark Logo" height="20" width="20" />
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">Jin Chen</span>
+</a>
+<a
+  title=""
+  href="/newsletter"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Newsletter</span>
+</a><a
+  title=""
+  href="/article"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Article</span>
+</a><a
+  title=""
+  href="/roadmap"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Roadmap</span>
+</a><a
+  title=""
+  href="/about"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">About</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-2 hx:rounded-sm hx:p-2 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+<aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-16 hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] hx:md:hidden">
+    <div class="hx:px-4 hx:pt-4 hx:md:hidden">
+      <div class="hextra-search-wrapper hx:relative hx:md:w-64">
+  <div class="hx:relative hx:flex hx:items-center hx:text-gray-900 hx:contrast-more:text-gray-800 hx:dark:text-gray-300 hx:contrast-more:dark:text-gray-300">
+    <input
+      placeholder="Search..."
+      aria-label="Search..."
+      class="hextra-search-input hx:hextra-focus-visible hx:block hx:w-full hx:appearance-none hx:rounded-lg hx:px-3 hx:py-2 hx:transition-colors hx:text-base hx:leading-tight hx:md:text-sm hx:bg-black/[.05] hx:dark:bg-gray-50/10 hx:focus-visible:bg-white hx:dark:focus-visible:bg-dark hx:placeholder:text-gray-500 hx:dark:placeholder:text-gray-400 hx:contrast-more:border hx:contrast-more:border-current"
+      type="search"
+      autocomplete="off"
+      value=""
+      spellcheck="false"
+    />
+    <kbd
+      class="hx:absolute hx:my-1.5 hx:select-none hx:ltr:right-1.5 hx:rtl:left-1.5 hx:h-5 hx:rounded-sm hx:bg-white hx:px-1.5 hx:font-mono hx:text-[10px] hx:font-medium hx:text-gray-500 hx:border hx:border-gray-200 hx:dark:border-gray-100/20 hx:dark:bg-dark/50 hx:contrast-more:border-current hx:contrast-more:text-current hx:contrast-more:dark:border-current hx:items-center hx:gap-1 hx:transition-opacity hx:pointer-events-none hx:hidden hx:sm:flex"
+    >
+      CTRL K
+    </kbd>
+  </div>
+
+  <div>
+    <ul
+      class="hextra-search-results hextra-scrollbar hx:hidden hx:border hx:border-gray-200 hx:bg-white hx:text-gray-100 hx:dark:border-neutral-800 hx:dark:bg-neutral-900 hx:absolute hx:top-full hx:z-20 hx:mt-2 hx:overflow-auto hx:overscroll-contain hx:rounded-xl hx:py-2.5 hx:shadow-xl hx:max-h-[min(calc(50vh-11rem-env(safe-area-inset-bottom)),400px)] hx:md:max-h-[min(calc(100vh-5rem-env(safe-area-inset-bottom)),400px)] hx:inset-x-0 hx:ltr:md:left-auto hx:rtl:md:right-auto hx:contrast-more:border hx:contrast-more:border-gray-900 hx:contrast-more:dark:border-gray-50 hx:w-screen hx:min-h-[100px] hx:max-w-[min(calc(100vw-2rem),calc(100%+20rem))]"
+      aria-label="Search results"
+      style="transition: max-height 0.2s ease 0s;"
+    ></ul>
+    <div class="hextra-search-status hx:sr-only" aria-live="polite" role="status"></div>
+  </div>
+</div>
+
+    </div><div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--navbar-height)-var(--menu-height))]">
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
+      
+      
+              <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/newsletter/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Newsletter</span>
+    </a>
+  </div></li>
+              <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Article</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div><div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/waseda-university/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">都之西北的學問殿堂：早稻田大學</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/nasa/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">仰望星空的追夢者：NASA與人類的太空之旅</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/fei-fei-li/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">李飛飛：讓機器學會「看見」世界的人</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/formula-one-group/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">從賽道到華爾街：Formula One Group 的商業版圖</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/leadership/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">論領導：在影響力中成就他人</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/dna-sequencing/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">基因定序技術：原理、平台演進與資料分析</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/agricultural-ecosystem/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">農業生態系：在土地上找回自然的平衡</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/protein-science/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">蛋白質科學：從序列、結構到功能的技術全景</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/open-source-ecosystem/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">開源生態系：協作、共享與永續的數位基石</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/sleep/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">好好睡一覺：被我們低估的生命基石</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/donald-trump/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">川普：改寫美國政治版圖的爭議人物</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/mit/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">麻省理工學院：以「手腦並用」改變世界的學府</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/european-union/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">歐洲聯盟：在整合與挑戰之間前行</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/altos-labs/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Altos Labs：用三十億美元押注「逆轉老化」</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/computer-security/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">縱深防禦：現代軟體系統的計算機安全實務</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/dario-amodei/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">在加速與煞車之間：Dario Amodei 的人工智慧之路</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/living-with-emotions/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">與情緒同行</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/tourism-ecosystem/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">旅遊生態系：串連人、地方與產業的共生網絡</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/circle/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Circle：打造「網際網路金融系統」的穩定幣巨頭</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/federal-reserve/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">全球經濟的掌舵者：認識美國聯準會</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/stanford-university/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">史丹佛大學：從紀念之愛到創新之都</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/healthcare-ecosystem/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">醫療生態系：從單點照護走向全人健康網絡</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/computer-architecture/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">從電晶體到資料中心：現代計算機結構技術解析</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/debate-argument-and-rebuttal/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">立論與破論：談辯論中的闡述與反駁</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/peter-thiel/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">彼得・提爾：矽谷最具爭議的逆向思考者</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/a16z/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">a16z：重新定義創投的矽谷巨擘</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/photography/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">光與時間的凝視：談攝影</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/apple/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">從車庫到世界：蘋果公司的創新之路</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/elon-musk/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">伊隆・馬斯克：在爭議中改寫未來的夢想家</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/computer-networks/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">現代電腦網路技術解析：從分層架構到新世代協定</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/mental-energy/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">精神能量的提升與回復：在耗損的時代，學會為自己充電</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/education-research-ecosystem/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">教育研究生態系：從知識孤島走向共生網絡</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/nuclear-power/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">核能發電技術概論：從核分裂原理到新世代反應爐</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/divergent-and-convergent-thinking/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">先放開，再收攏：談討論中的發散與收斂</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/government-ecosystem/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">從治理者到協作者：打造共生共榮的政府生態系</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/first-principles/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">回到原點：談第一性原理</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/quantum-computing/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">量子計算技術概論：從量子位元到容錯計算</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/hormones-and-the-brain/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">看不見的指揮家：人體激素如何影響大腦</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/financial-ecosystem/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">金融生態系：從單點服務到共生網絡</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/industry-ecosystem/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">從單點突破到系統共榮：論產業生態系的建立</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/distributed-systems/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">分散式系統的核心原理：從一致性、共識到容錯設計</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/motivation-and-execution/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">從想做到做到：談動力與執行力</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/pareto-principle/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">80/20法則：用更少的努力，創造更大的成果</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/adjacent-possible/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">鄰近可能：創新為何總在「下一步」發生</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/startup-ecosystem/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">創業生態系：讓創新生根茁壯的土壤</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/learning-and-memory/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">學習與記憶：從神經元到人生的知識之旅</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/wireless-ofdm-to-6g/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">現代無線通訊技術解析：從 OFDM 到 6G</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/image-recognition-overview/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">影像辨識技術綜論：從手工特徵到視覺基礎模型</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/knowledge-and-output/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">知識與輸出：從「知道」到「做到」的距離</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/article/asking-at-the-edge-of-the-known/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">在已知的邊緣提問：論產生問題與認知邊界</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div></li>
+              <li class="open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/roadmap/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Roadmap</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="true"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div><div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="true">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hextra-sidebar-active-item hx:bg-primary-100 hx:font-semibold hx:text-primary-800 hx:contrast-more:border hx:contrast-more:border-primary-500 hx:dark:bg-primary-400/10 hx:dark:text-primary-600 hx:contrast-more:dark:border-primary-500"
+      href="/roadmap/kubernetes/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Kubernetes</span>
+    </a>
+  </div>
+  
+              
+            </li></ul>
+      </div></li>
+              <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/about/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">About</span>
+    </a>
+  </div></li>
+    </ul>
+
+    </div>
+  
+  
+    <div class="hx:md:hidden  hx:sticky hx:bottom-0 hx:max-h-(--menu-height) hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-4 hx:shadow-[0_-12px_16px_#fff] hx:flex hx:items-center hx:gap-2 hx:border-gray-200 hx:dark:border-neutral-800 hx:dark:shadow-[0_-12px_16px_#111] hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:shadow-none hx:border-t" data-toggle-animation="show"><div class="hx:flex hx:grow hx:flex-col"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div></div></aside>
+  <main id="content" class="rm hextra-max-page-width" data-roadmap="kubernetes">
+    <header class="rm-head">
+      <a class="rm-back" href="/roadmap/"><span aria-hidden="true">←</span> 所有主題</a>
+      <h1>Kubernetes</h1>
+      <p>從容器基礎到正式環境維運，一步一步學會 Kubernetes。</p>
+    </header>
+
+    <div class="rm-bar">
+      <ul class="rm-legend">
+        <li><span class="rm-tag rm-tag-core" aria-hidden="true">必</span> 必學</li><li><span class="rm-tag rm-tag-alt" aria-hidden="true">選</span> 擇一即可</li><li><span class="rm-tag rm-tag-later" aria-hidden="true">進</span> 進階，之後再學</li>
+      </ul>
+      <div class="rm-progress">
+        <span class="rm-progress-text">必學已完成 <b data-rm-done>0</b> / 46</span>
+        <progress max="46" value="0" aria-label="必學項目的學習進度"></progress>
+      </div>
+    </div>
+
+    <div class="rm-map">
+      <svg class="rm-lines" aria-hidden="true"></svg>
+      
+        <section class="rm-stage" aria-labelledby="prerequisites-name">
+          <h2 class="rm-center"><button type="button" class="rm-main" data-id="prerequisites" id="prerequisites-name">事前準備</button></h2>
+          
+  <div class="rm-side rm-left">
+    
+      <div class="rm-group">
+        
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="linux"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Linux 基礎</span></button>
+              <div hidden data-info="linux">
+                <p>熟悉命令列、行程、檔案權限與系統服務。容器本質上是受到隔離的 Linux 行程，登入節點或容器除錯時都會用到。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/architecture/cgroups/" target="_blank" rel="noopener">Linux cgroup 與 Kubernetes（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="networking-basics"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">網路基礎</span></button>
+              <div hidden data-info="networking-basics">
+                <p>了解 IP、連接埠、DNS、HTTP 與負載平衡。Kubernetes 的 Service 和對外流量都是這些觀念的組合。</p>
+                
+                  <ul>
+                    <li><span>站內文章</span><a href="/article/computer-networks/">現代電腦網路技術解析：從分層架構到新世代協定</a></li>
+                    
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="yaml"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">YAML</span></button>
+              <div hidden data-info="yaml">
+                <p>Kubernetes 的物件幾乎都用 YAML 描述。先弄懂縮排、清單與鍵值，可以避開很多初學者的錯誤。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/overview/working-with-objects/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="distributed-basics"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">分散式觀念</span></button>
+              <div hidden data-info="distributed-basics">
+                <p>共識、複寫與容錯可以解釋 etcd 為什麼需要多數節點存活，以及叢集為什麼採用最終一致的做法。</p>
+                
+                  <ul>
+                    <li><span>站內文章</span><a href="/article/distributed-systems/">分散式系統的核心原理：從一致性、共識到容錯設計</a></li>
+                    
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          
+  <div class="rm-side rm-right">
+    
+      <div class="rm-group rm-box">
+        <h3>容器</h3>
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="container-image"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">映像檔</span></button>
+              <div hidden data-info="container-image">
+                <p>映像檔把程式和執行環境包在一起。練習寫 Dockerfile、使用多階段建置縮小體積，並用明確的版本標籤。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/containers/images/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="docker"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Docker</span></button>
+              <div hidden data-info="docker">
+                <p>最常見的入門工具。先能在本機建置、執行並查看容器，再進到叢集。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://docs.docker.com/learn/" target="_blank" rel="noopener">Docker 入門（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="registry"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">映像檔倉庫</span></button>
+              <div hidden data-info="registry">
+                <p>叢集會從倉庫下載映像檔。了解如何推送映像檔，以及如何讓叢集取得私有倉庫的權限。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          <div hidden data-info="prerequisites"><p>Kubernetes 建立在 Linux、網路和容器之上。先有這些底子，後面遇到問題時才知道該往哪一層找。</p></div>
+        </section>
+      
+        <section class="rm-stage" aria-labelledby="architecture-name">
+          <h2 class="rm-center"><button type="button" class="rm-main" data-id="architecture" id="architecture-name">叢集架構</button></h2>
+          
+  <div class="rm-side rm-left">
+    
+      <div class="rm-group rm-box">
+        <h3>控制平面</h3>
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="api-server"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">API Server</span></button>
+              <div hidden data-info="api-server">
+                <p>所有操作的唯一入口。kubectl、控制器和節點都透過它讀寫叢集狀態。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/architecture/#kube-apiserver" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="etcd"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">etcd</span></button>
+              <div hidden data-info="etcd">
+                <p>存放叢集所有狀態的鍵值資料庫。它的資料遺失，等於整個叢集的設定遺失。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/architecture/#etcd" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="scheduler"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Scheduler</span></button>
+              <div hidden data-info="scheduler">
+                <p>替尚未分配的 Pod 挑選合適的節點，依據包括資源需求、親和性與污點等條件。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="controller-manager"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Controller Manager</span></button>
+              <div hidden data-info="controller-manager">
+                <p>執行各種控制器，例如維持副本數量、處理失聯的節點，讓現況趨近你宣告的狀態。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/architecture/controller/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          
+  <div class="rm-side rm-right">
+    
+      <div class="rm-group rm-box">
+        <h3>工作節點</h3>
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="kubelet"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">kubelet</span></button>
+              <div hidden data-info="kubelet">
+                <p>每個節點上的代理程式，負責啟動 Pod 裡的容器、執行健康檢查並回報狀態。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/architecture/#kubelet" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="kube-proxy"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">kube-proxy</span></button>
+              <div hidden data-info="kube-proxy">
+                <p>在節點上設定轉送規則，讓送到 Service 的流量抵達正確的 Pod。有些網路外掛會取代它。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/reference/networking/virtual-ips/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="container-runtime"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">容器執行環境</span></button>
+              <div hidden data-info="container-runtime">
+                <p>真正執行容器的軟體，例如 containerd 與 CRI-O，透過 CRI 介面和 kubelet 溝通。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/setup/production-environment/container-runtimes/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          <div hidden data-info="architecture"><p>叢集分成控制平面和工作節點。你宣告想要的狀態，控制平面持續比對現況並把差距補上，這個循環是整個系統的核心。</p></div>
+        </section>
+      
+        <section class="rm-stage" aria-labelledby="setup-name">
+          <h2 class="rm-center"><button type="button" class="rm-main" data-id="setup" id="setup-name">建立環境</button></h2>
+          
+  <div class="rm-side rm-left">
+    
+      <div class="rm-group rm-box">
+        <h3>本機叢集</h3>
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="minikube"><span class="rm-tag rm-tag-alt" aria-hidden="true">選</span><span class="rm-name">minikube</span></button>
+              <div hidden data-info="minikube">
+                <p>適合第一次接觸的人，內建儀表板和多種附加元件，一行指令就能啟動。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://minikube.sigs.k8s.io/docs/start/" target="_blank" rel="noopener">minikube 入門（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="kind"><span class="rm-tag rm-tag-alt" aria-hidden="true">選</span><span class="rm-name">kind</span></button>
+              <div hidden data-info="kind">
+                <p>用容器模擬節點，啟動很快，也常用在自動化測試。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kind.sigs.k8s.io/docs/user/quick-start/" target="_blank" rel="noopener">kind 快速開始（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="k3s"><span class="rm-tag rm-tag-alt" aria-hidden="true">選</span><span class="rm-name">k3s</span></button>
+              <div hidden data-info="k3s">
+                <p>輕量的 Kubernetes 發行版，適合小型主機、邊緣裝置和家用實驗環境。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://docs.k3s.io/quick-start" target="_blank" rel="noopener">k3s 快速開始（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="kubeadm"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">kubeadm</span></button>
+              <div hidden data-info="kubeadm">
+                <p>自己動手組出叢集的官方工具。想深入了解各元件或準備 CKA 時再學。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          
+  <div class="rm-side rm-right">
+    
+      <div class="rm-group">
+        
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="kubectl"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">kubectl</span></button>
+              <div hidden data-info="kubectl">
+                <p>操作叢集的主要工具。先熟悉 get、describe、apply、logs、exec 這幾個指令，就能完成大部分日常工作。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/reference/kubectl/quick-reference/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="declarative"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">宣告式管理</span></button>
+              <div hidden data-info="declarative">
+                <p>把想要的狀態寫成檔案再用 kubectl apply 套用，而不是逐步下指令。檔案可以放進版本控制，也能重複執行。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+      <div class="rm-group rm-box">
+        <h3>雲端託管</h3>
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="gke"><span class="rm-tag rm-tag-alt" aria-hidden="true">選</span><span class="rm-name">GKE</span></button>
+              <div hidden data-info="gke">
+                <p>Google Cloud 的託管服務，由雲端業者維護控制平面。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://docs.cloud.google.com/kubernetes-engine/docs" target="_blank" rel="noopener">GKE 文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="eks"><span class="rm-tag rm-tag-alt" aria-hidden="true">選</span><span class="rm-name">EKS</span></button>
+              <div hidden data-info="eks">
+                <p>AWS 的託管服務，與 IAM、VPC 等 AWS 服務整合。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html" target="_blank" rel="noopener">EKS 文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="aks"><span class="rm-tag rm-tag-alt" aria-hidden="true">選</span><span class="rm-name">AKS</span></button>
+              <div hidden data-info="aks">
+                <p>Azure 的託管服務，與 Microsoft Entra ID 等 Azure 服務整合。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://learn.microsoft.com/en-us/azure/aks/what-is-aks" target="_blank" rel="noopener">AKS 文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          <div hidden data-info="setup"><p>先在自己的電腦上開一個小叢集練習。本機工具挑一個就好，不需要全部學會。</p></div>
+        </section>
+      
+        <section class="rm-stage" aria-labelledby="workloads-name">
+          <h2 class="rm-center"><button type="button" class="rm-main" data-id="workloads" id="workloads-name">工作負載</button></h2>
+          
+  <div class="rm-side rm-left">
+    
+      <div class="rm-group">
+        
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="pod"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Pod</span></button>
+              <div hidden data-info="pod">
+                <p>Kubernetes 最小的部署單位，包含一個或多個共用網路與儲存空間的容器。Pod 隨時可能被換掉，所以不要把它當成固定的主機。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/workloads/pods/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="deployment"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Deployment</span></button>
+              <div hidden data-info="deployment">
+                <p>執行無狀態服務最常用的方式，負責維持副本數量、滾動更新與回復舊版本。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="replicaset"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">ReplicaSet</span></button>
+              <div hidden data-info="replicaset">
+                <p>Deployment 在背後用它維持副本數量。了解它的角色即可，通常不需要直接建立。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          
+  <div class="rm-side rm-right">
+    
+      <div class="rm-group rm-box">
+        <h3>其他控制器</h3>
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="statefulset"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">StatefulSet</span></button>
+              <div hidden data-info="statefulset">
+                <p>給資料庫這類有狀態的程式使用，每個 Pod 都有固定名稱與專屬的儲存空間。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="daemonset"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">DaemonSet</span></button>
+              <div hidden data-info="daemonset">
+                <p>讓每個節點都執行一份，常用於收集日誌、監控和網路外掛。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="job"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Job</span></button>
+              <div hidden data-info="job">
+                <p>執行一次就結束的工作，失敗時可以自動重試。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/workloads/controllers/job/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="cronjob"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">CronJob</span></button>
+              <div hidden data-info="cronjob">
+                <p>依照排程定期建立 Job，例如每天凌晨備份。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+      <div class="rm-group">
+        
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="sidecar"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">Init 與 Sidecar 容器</span></button>
+              <div hidden data-info="sidecar">
+                <p>Init 容器在主程式啟動前完成準備工作；Sidecar 則陪著主程式一起執行，例如轉送日誌或代理流量。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          <div hidden data-info="workloads"><p>這裡開始真正執行程式。先徹底弄懂 Pod 和 Deployment，再依照程式的性質選用其他控制器。</p></div>
+        </section>
+      
+        <section class="rm-stage" aria-labelledby="configuration-name">
+          <h2 class="rm-center"><button type="button" class="rm-main" data-id="configuration" id="configuration-name">設定與組織</button></h2>
+          
+  <div class="rm-side rm-left">
+    
+      <div class="rm-group">
+        
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="configmap"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">ConfigMap</span></button>
+              <div hidden data-info="configmap">
+                <p>存放非機密的設定，可以用環境變數或檔案的形式提供給容器。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/configuration/configmap/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="secret"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Secret</span></button>
+              <div hidden data-info="secret">
+                <p>存放密碼與金鑰。內容預設只是 Base64 編碼，並沒有加密，所以還要搭配存取權限與靜態加密。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/configuration/secret/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          
+  <div class="rm-side rm-right">
+    
+      <div class="rm-group">
+        
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="labels"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">標籤與選擇器</span></button>
+              <div hidden data-info="labels">
+                <p>標籤是貼在物件上的鍵值，選擇器用它找到一組物件。Service 與 Deployment 都靠它認出自己的 Pod。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="namespace"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Namespace</span></button>
+              <div hidden data-info="namespace">
+                <p>在同一個叢集內劃分區域，方便依團隊或專案管理權限與資源配額。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          <div hidden data-info="configuration"><p>把設定從映像檔抽離，同一份映像檔就能用在不同環境；再用標籤與命名空間整理愈來愈多的物件。</p></div>
+        </section>
+      
+        <section class="rm-stage" aria-labelledby="networking-name">
+          <h2 class="rm-center"><button type="button" class="rm-main" data-id="networking" id="networking-name">網路</button></h2>
+          
+  <div class="rm-side rm-left">
+    
+      <div class="rm-group rm-box">
+        <h3>叢集內部</h3>
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="service"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Service</span></button>
+              <div hidden data-info="service">
+                <p>替一組 Pod 提供固定的位址與名稱，並把流量分配給它們。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/services-networking/service/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="service-types"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Service 類型</span></button>
+              <div hidden data-info="service-types">
+                <p>ClusterIP 只供叢集內部使用，NodePort 在每個節點開一個連接埠，LoadBalancer 則向雲端要一個對外的負載平衡器。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="dns"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">叢集 DNS</span></button>
+              <div hidden data-info="dns">
+                <p>讓程式用名稱互相連線，不必記住 IP。常見的實作是 CoreDNS。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="cni"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">CNI 網路外掛</span></button>
+              <div hidden data-info="cni">
+                <p>負責讓不同節點上的 Pod 互通，例如 Calico、Cilium 與 Flannel。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          
+  <div class="rm-side rm-right">
+    
+      <div class="rm-group">
+        
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="gateway-api"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Gateway API</span></button>
+              <div hidden data-info="gateway-api">
+                <p>新一代的對外流量標準，把基礎設施與應用程式路由的職責分開。新專案建議優先考慮。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/services-networking/gateway/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="ingress"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Ingress</span></button>
+              <div hidden data-info="ingress">
+                <p>用網域與路徑把 HTTP 流量導到不同的 Service。它的 API 已經凍結、不再新增功能，但現有系統仍很常見，需要看得懂。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/services-networking/ingress/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="network-policy"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">NetworkPolicy</span></button>
+              <div hidden data-info="network-policy">
+                <p>限制哪些 Pod 可以互相連線。預設是全部互通；要有支援的網路外掛，規則才會生效。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          <div hidden data-info="networking"><p>Pod 的位址會變，所以需要穩定的入口。先學叢集內部的連線，再學怎麼讓外部流量進來。</p></div>
+        </section>
+      
+        <section class="rm-stage" aria-labelledby="storage-name">
+          <h2 class="rm-center"><button type="button" class="rm-main" data-id="storage" id="storage-name">儲存</button></h2>
+          
+  <div class="rm-side rm-left">
+    
+      <div class="rm-group">
+        
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="volume"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Volume</span></button>
+              <div hidden data-info="volume">
+                <p>掛載到容器裡的儲存空間，也可以讓同一個 Pod 的容器共用檔案。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/storage/volumes/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="pv-pvc"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">PV 與 PVC</span></button>
+              <div hidden data-info="pv-pvc">
+                <p>PersistentVolume 是實際的儲存空間，PersistentVolumeClaim 是使用者的申請單，兩者把提供與使用分開。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/storage/persistent-volumes/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          
+  <div class="rm-side rm-right">
+    
+      <div class="rm-group">
+        
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="storage-class"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">StorageClass</span></button>
+              <div hidden data-info="storage-class">
+                <p>定義儲存的種類，並在有人提出申請時自動建立對應的空間。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/storage/storage-classes/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="snapshot"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">CSI 與快照</span></button>
+              <div hidden data-info="snapshot">
+                <p>CSI 是儲存廠商接入 Kubernetes 的標準介面；支援快照的驅動程式可以替磁碟區保留某個時間點的副本。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/storage/volume-snapshots/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          <div hidden data-info="storage"><p>容器重新啟動後，寫在裡面的檔案就會消失。需要保留的資料要放在獨立於 Pod 的儲存空間。</p></div>
+        </section>
+      
+        <section class="rm-stage" aria-labelledby="reliability-name">
+          <h2 class="rm-center"><button type="button" class="rm-main" data-id="reliability" id="reliability-name">資源與可靠度</button></h2>
+          
+  <div class="rm-side rm-left">
+    
+      <div class="rm-group rm-box">
+        <h3>排程與資源</h3>
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="requests-limits"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Requests 與 Limits</span></button>
+              <div hidden data-info="requests-limits">
+                <p>Requests 影響 Pod 會被排到哪裡，Limits 限制最多能用多少。記憶體超過上限時，容器可能會被終止。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="probes"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">健康檢查</span></button>
+              <div hidden data-info="probes">
+                <p>Liveness 決定是否重啟容器，Readiness 決定是否接收流量，Startup 則保護啟動較慢的程式。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="affinity"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">親和性</span></button>
+              <div hidden data-info="affinity">
+                <p>控制 Pod 要靠近或避開哪些節點與其他 Pod，例如把副本分散到不同節點。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="taints"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">污點與容忍</span></button>
+              <div hidden data-info="taints">
+                <p>節點用污點拒絕一般的 Pod，只有設定對應容忍的 Pod 才能排上去，常用來保留 GPU 節點。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          
+  <div class="rm-side rm-right">
+    
+      <div class="rm-group rm-box">
+        <h3>自動擴展</h3>
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="hpa"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">HPA</span></button>
+              <div hidden data-info="hpa">
+                <p>依照 CPU、記憶體或自訂指標增減 Pod 數量。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="vpa"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">VPA</span></button>
+              <div hidden data-info="vpa">
+                <p>依照實際用量調整每個 Pod 的資源需求，需要另外安裝。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="node-autoscaling"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">節點自動擴展</span></button>
+              <div hidden data-info="node-autoscaling">
+                <p>Pod 排不下時自動增加節點，閒置時再收回。常見工具有 Cluster Autoscaler 與 Karpenter。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/cluster-administration/node-autoscaling/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+      <div class="rm-group">
+        
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="pdb"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">PodDisruptionBudget</span></button>
+              <div hidden data-info="pdb">
+                <p>在節點維護或升級時，限制同一時間最多能中斷幾個 Pod，避免服務整個停擺。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/workloads/pods/disruptions/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          <div hidden data-info="reliability"><p>程式能執行之後，下一步是讓它穩定。設定資源、健康檢查與自動擴展，系統才能承受流量變化和節點故障。</p></div>
+        </section>
+      
+        <section class="rm-stage" aria-labelledby="security-name">
+          <h2 class="rm-center"><button type="button" class="rm-main" data-id="security" id="security-name">安全</button></h2>
+          
+  <div class="rm-side rm-left">
+    
+      <div class="rm-group">
+        
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="rbac"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">RBAC</span></button>
+              <div hidden data-info="rbac">
+                <p>用角色定義誰可以對哪些資源做什麼。只給需要的權限，並避免隨意使用 cluster-admin。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/reference/access-authn-authz/rbac/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="service-account"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">ServiceAccount</span></button>
+              <div hidden data-info="service-account">
+                <p>給程式使用的身分。不需要呼叫 Kubernetes API 的 Pod，可以關閉自動掛載憑證。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/security/service-accounts/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="defense-in-depth"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">縱深防禦</span></button>
+              <div hidden data-info="defense-in-depth">
+                <p>雲端、叢集、容器與程式碼每一層都要有自己的防護，不能只靠其中一層。</p>
+                
+                  <ul>
+                    <li><span>站內文章</span><a href="/article/computer-security/">縱深防禦：現代軟體系統的計算機安全實務</a></li>
+                    
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          
+  <div class="rm-side rm-right">
+    
+      <div class="rm-group rm-box">
+        <h3>Pod 與供應鏈</h3>
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="security-context"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Security Context</span></button>
+              <div hidden data-info="security-context">
+                <p>設定容器用什麼身分執行，例如禁止使用 root、把根檔案系統設成唯讀。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/tasks/configure-pod-container/security-context/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="pod-security"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Pod 安全標準</span></button>
+              <div hidden data-info="pod-security">
+                <p>官方定義的三個等級：Privileged、Baseline 與 Restricted，可以依 Namespace 套用。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/security/pod-security-standards/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="admission-policy"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">准入政策</span></button>
+              <div hidden data-info="admission-policy">
+                <p>在物件寫入叢集前檢查或修改內容，例如拒絕沒有設定資源上限的 Pod。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="image-scanning"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">映像檔掃描</span></button>
+              <div hidden data-info="image-scanning">
+                <p>在建置流程中檢查映像檔的已知漏洞。Trivy 是常見的開源工具。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://trivy.dev/" target="_blank" rel="noopener">Trivy 官網（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          <div hidden data-info="security"><p>預設設定偏向方便，不等於安全。從權限最小化開始，再逐步收緊 Pod 能做的事。</p></div>
+        </section>
+      
+        <section class="rm-stage" aria-labelledby="observability-name">
+          <h2 class="rm-center"><button type="button" class="rm-main" data-id="observability" id="observability-name">觀測與除錯</button></h2>
+          
+  <div class="rm-side rm-left">
+    
+      <div class="rm-group">
+        
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="debug"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">除錯流程</span></button>
+              <div hidden data-info="debug">
+                <p>從 kubectl get、describe、事件與 logs 依序往下查。常見狀況包括 Pending、CrashLoopBackOff 和 ImagePullBackOff。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="logging"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">日誌收集</span></button>
+              <div hidden data-info="logging">
+                <p>Pod 被刪除後日誌也會消失，所以正式環境要集中保存。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/cluster-administration/logging/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          
+  <div class="rm-side rm-right">
+    
+      <div class="rm-group rm-box">
+        <h3>指標與追蹤</h3>
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="metrics-server"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Metrics Server</span></button>
+              <div hidden data-info="metrics-server">
+                <p>提供 CPU 與記憶體用量，kubectl top 和 HPA 都會用到，但不負責長期保存。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="prometheus"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Prometheus</span></button>
+              <div hidden data-info="prometheus">
+                <p>收集並查詢時間序列指標，是 Kubernetes 監控最常見的選擇，也能設定告警。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://prometheus.io/docs/introduction/overview/" target="_blank" rel="noopener">Prometheus 文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="grafana"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Grafana</span></button>
+              <div hidden data-info="grafana">
+                <p>把指標與日誌做成儀表板，通常和 Prometheus 搭配使用。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://grafana.com/docs/grafana/latest/" target="_blank" rel="noopener">Grafana 文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="opentelemetry"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">OpenTelemetry</span></button>
+              <div hidden data-info="opentelemetry">
+                <p>產生與傳送追蹤、指標和日誌的開放標準，可以看出一個請求經過了哪些服務。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://opentelemetry.io/docs/what-is-opentelemetry/" target="_blank" rel="noopener">OpenTelemetry 文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          <div hidden data-info="observability"><p>出問題時要能快速回答三件事：哪裡壞了、什麼時候開始、為什麼。先練熟手動除錯，再建立完整的監控。</p></div>
+        </section>
+      
+        <section class="rm-stage" aria-labelledby="delivery-name">
+          <h2 class="rm-center"><button type="button" class="rm-main" data-id="delivery" id="delivery-name">部署流程</button></h2>
+          
+  <div class="rm-side rm-left">
+    
+      <div class="rm-group rm-box">
+        <h3>設定管理</h3>
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="helm"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Helm</span></button>
+              <div hidden data-info="helm">
+                <p>Kubernetes 的套件管理工具，用範本與參數產生設定。安裝第三方軟體時幾乎都會遇到。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://helm.sh/docs/intro/quickstart/" target="_blank" rel="noopener">Helm 快速開始（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="kustomize"><span class="rm-tag rm-tag-core" aria-hidden="true">必</span><span class="rm-name">Kustomize</span></button>
+              <div hidden data-info="kustomize">
+                <p>不用範本，直接在基礎設定上疊加各環境的差異。kubectl 已經內建。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          
+  <div class="rm-side rm-right">
+    
+      <div class="rm-group rm-box">
+        <h3>GitOps</h3>
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="argo-cd"><span class="rm-tag rm-tag-alt" aria-hidden="true">選</span><span class="rm-name">Argo CD</span></button>
+              <div hidden data-info="argo-cd">
+                <p>持續把叢集狀態同步成 Git 裡的內容，並提供清楚的圖形介面。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://argo-cd.readthedocs.io/en/stable/" target="_blank" rel="noopener">Argo CD 文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="flux"><span class="rm-tag rm-tag-alt" aria-hidden="true">選</span><span class="rm-name">Flux</span></button>
+              <div hidden data-info="flux">
+                <p>同樣以 Git 為準同步叢集，由一組可以各自搭配的控制器組成。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://fluxcd.io/flux/" target="_blank" rel="noopener">Flux 文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+      <div class="rm-group">
+        
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="release-strategy"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">發布策略</span></button>
+              <div hidden data-info="release-strategy">
+                <p>滾動更新之外，還有藍綠部署與金絲雀發布，可以先讓少量流量試用新版本。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/workloads/management/#canary-deployments" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          <div hidden data-info="delivery"><p>手動套用檔案很快就會失控。用套件與 Git 管理部署，每次變更才有紀錄、可以審查，也能還原。</p></div>
+        </section>
+      
+        <section class="rm-stage" aria-labelledby="advanced-name">
+          <h2 class="rm-center"><button type="button" class="rm-main" data-id="advanced" id="advanced-name">進階與維運</button></h2>
+          
+  <div class="rm-side rm-left">
+    
+      <div class="rm-group rm-box">
+        <h3>擴充 Kubernetes</h3>
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="crd"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">CRD</span></button>
+              <div hidden data-info="crd">
+                <p>新增自己的資源類型，讓它和內建物件一樣可以用 kubectl 操作。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="operator"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">Operator</span></button>
+              <div hidden data-info="operator">
+                <p>把維運知識寫成控制器，自動處理資料庫備份、升級這類工作。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/concepts/extend-kubernetes/operator/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="service-mesh"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">Service Mesh</span></button>
+              <div hidden data-info="service-mesh">
+                <p>在服務之間統一處理加密、重試與流量控制，例如 Istio 與 Linkerd。服務數量多時再考慮。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://istio.io/latest/about/service-mesh/" target="_blank" rel="noopener">Istio 說明（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          
+  <div class="rm-side rm-right">
+    
+      <div class="rm-group rm-box">
+        <h3>叢集維運</h3>
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="upgrade"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">版本升級</span></button>
+              <div hidden data-info="upgrade">
+                <p>Kubernetes 一年大約有三個次要版本，要在支援期內安排升級，並先檢查即將移除的 API。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/tasks/administer-cluster/cluster-upgrade/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="etcd-backup"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">etcd 備份</span></button>
+              <div hidden data-info="etcd-backup">
+                <p>自行管理控制平面時，要定期備份 etcd，並實際演練還原。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/" target="_blank" rel="noopener">Kubernetes 官方文件（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+      <div class="rm-group">
+        
+        <ul>
+          
+            <li>
+              <button type="button" class="rm-node" data-id="certification"><span class="rm-tag rm-tag-later" aria-hidden="true">進</span><span class="rm-name">CKA／CKAD／CKS</span></button>
+              <div hidden data-info="certification">
+                <p>三張實作型認證，分別對應管理員、應用程式開發者與安全專家，可以用來檢驗學習成果。</p>
+                
+                  <ul>
+                    
+                    <li><span>延伸閱讀</span><a href="https://www.cncf.io/training/certification/" target="_blank" rel="noopener">CNCF 認證（英文）</a></li>
+                  </ul>
+                
+              </div>
+            </li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+          <div hidden data-info="advanced"><p>走到這裡，已經能把服務放上 Kubernetes。接下來依照工作需要選擇方向，不必全部學完。</p></div>
+        </section>
+      
+    </div>
+  </main>
+
+  <dialog class="rm-panel" aria-labelledby="rm-panel-title">
+    <div class="rm-panel-body">
+      <button type="button" class="rm-close" aria-label="關閉">×</button>
+      <p class="rm-panel-kind"></p>
+      <h2 id="rm-panel-title"></h2>
+      <div class="rm-panel-info"></div>
+      <div class="rm-status" role="group" aria-label="學習狀態">
+        <button type="button" data-status="">還沒開始</button>
+        <button type="button" data-status="learning">學習中</button>
+        <button type="button" data-status="done">已完成</button>
+      </div>
+      <p class="rm-note">進度只存在這個瀏覽器裡。</p>
+    </div>
+  </dialog>
+  <script defer src="/js/roadmap.min.bbc0738a4432a04ef5586b4c57173f0fd81af53554017efe5cbc7d217d0441b3.js" integrity="sha256-u8BzikQyoE71WGtMVxc/D9ga9TVUAX7&#43;XLx9IX0EQbM="></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hx:mx-auto hx:flex hx:gap-2 hx:py-2 hx:px-4 hextra-max-footer-width"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div><hr class="hx:border-gray-200 hx:dark:border-neutral-800" /><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div><div
+      class="hextra-max-footer-width hx:mx-auto hx:flex hx:justify-center hx:py-12 hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400 hx:md:justify-start"
+    >
+      <div class="hx:flex hx:w-full hx:flex-col hx:items-center hx:sm:items-start"><div class="hx:font-semibold"><a class="hx:flex hx:text-sm hx:items-center hx:gap-1 hx:text-current" target="_blank" rel="noopener noreferrer" title="Hextra GitHub Homepage" href="https://github.com/imfing/hextra">
+    <span>Powered by Hextra<svg height=1em class="hx:inline-block hx:ltr:ml-1 hx:rtl:mr-1 hx:align-[-2.5px]" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="m 105.50024,22.224647 c -9.59169,-5.537563 -21.40871,-5.537563 -31.000093,0 L 39.054693,42.689119 C 29.463353,48.226675 23.55484,58.460531 23.55484,69.535642 v 40.928918 c 0,11.07542 5.908513,21.3092 15.499853,26.84652 l 35.445453,20.46446 c 9.591313,5.53732 21.408404,5.53732 31.000094,0 l 35.44507,-20.46446 c 9.59131,-5.53732 15.49985,-15.7711 15.49985,-26.84652 V 69.535642 c 0,-11.075111 -5.90854,-21.308967 -15.49985,-26.846523 z M 34.112797,85.737639 c -1.384445,2.397827 -1.384445,5.352099 0,7.749927 l 24.781554,42.922974 c 1.38437,2.39783 3.942853,3.87496 6.711592,3.87496 h 49.563107 c 2.76905,0 5.3273,-1.47713 6.71144,-3.87496 l 24.78194,-42.922974 c 1.38414,-2.397828 1.38414,-5.3521 0,-7.749927 L 121.88049,42.814746 c -1.38414,-2.397828 -3.94239,-3.874964 -6.71144,-3.874964 H 65.605944 c -2.768739,0 -5.327223,1.477059 -6.711592,3.874964 z" style="stroke-width:0.774993" /></svg></span>
+  </a></div></div>
+    </div></footer>
+    
+    <script defer src="/js/main.min.d9fbefbbac8caeb66025dbb14d569c30defac0effcba45486a78209fba9360af.js" integrity="sha256-2fvvu6yMrrZgJduxTVacMN76wO/8ukVIanggn7qTYK8="></script>
+<script defer src="/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/en.search.min.423a47566acadc2f8b92bbb4ca95334500545268040247c4966cf47d6d0eb1b3.js" integrity="sha256-QjpHVmrK3C&#43;Lkru0ypUzRQBUUmgEAkfElmz0fW0OsbM="></script>
+  </body>
+</html>
