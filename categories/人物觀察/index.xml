@@ -5,7 +5,7 @@
     <description>Recent content in 人物觀察 on Jin Chen</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 15:15:33 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 20:12:13 +0800</lastBuildDate>
     
 	  <atom:link href="https://jinchen0316.github.io/categories/%E4%BA%BA%E7%89%A9%E8%A7%80%E5%AF%9F/index.xml" rel="self" type="application/rss+xml" />
     
@@ -14,6 +14,42 @@
         
       
     
+    
+    <item>
+      <title>李飛飛：讓機器學會「看見」世界的人</title>
+      <link>https://jinchen0316.github.io/article/fei-fei-li/</link>
+      <pubDate>Wed, 23 Dec 2026 20:12:13 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/fei-fei-li/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從乾洗店到矽谷——一位電腦視覺先驅的科學與人文之路&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;在人工智慧的發展史上，很少有人能像李飛飛（Fei-Fei Li）一樣，同時在學術、產業與公共政策三個領域留下深刻印記。她主導建立的 ImageNet 資料庫，為 2010 年代的深度學習革命鋪好了跑道，因而被許多人稱為「AI 教母」。而她始終強調的「以人為本」理念，也讓她成為科技界少見、兼具技術深度與人文關懷的聲音。&lt;/p&gt;
+&lt;h2&gt;一、跨越太平洋的少女&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一跨越太平洋的少女&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%80%e8%b7%a8%e8%b6%8a%e5%a4%aa%e5%b9%b3%e6%b4%8b%e7%9a%84%e5%b0%91%e5%a5%b3&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;李飛飛 1976 年生於北京，在四川成都長大。十五歲那年，她隨母親移民美國，與先行一步的父親在新澤西州的帕西帕尼（Parsippany）團聚。初到異鄉時，她幾乎不會說英語，家境也相當拮据：課餘在中餐館打工，後來家裡開了一間乾洗店，她從高中到研究所時期，週末都要回去幫忙。&lt;/p&gt;
+&lt;p&gt;困頓之中，高中數學老師的鼓勵與支持成為她生命中重要的力量。1995 年，她以優異成績獲獎學金進入普林斯頓大學主修物理，1999 年畢業。隨後她前往加州理工學院攻讀博士，結合計算神經科學與電腦視覺，探索人類與機器如何「看見」世界，並於 2005 年取得電機工程博士學位。&lt;/p&gt;
+&lt;h2&gt;二、ImageNet：一場關於資料的豪賭&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二imagenet一場關於資料的豪賭&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%8cimagenet%e4%b8%80%e5%a0%b4%e9%97%9c%e6%96%bc%e8%b3%87%e6%96%99%e7%9a%84%e8%b1%aa%e8%b3%ad&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2000 年代中期，電腦視覺研究的主流聚焦於改良演算法本身。李飛飛卻提出了一個在當時頗為「離經叛道」的看法：真正的瓶頸不在演算法，而在資料。孩子在成長過程中看過無數影像，機器若要理解世界，也需要規模相當的視覺經驗。&lt;/p&gt;
+&lt;p&gt;受語言學資料庫 WordNet 的啟發，她從 2007 年起帶領團隊從網路上蒐集數以億計的圖片，並借助亞馬遜的群眾外包平台 Mechanical Turk，動員全球大量標註者逐一分類。最終完成的 ImageNet 收錄超過 1,400 萬張圖片、逾 2 萬個類別，規模遠超過當時任何同類資料庫。&lt;/p&gt;
+&lt;p&gt;然而，ImageNet 於 2009 年發表時反應冷淡。為了讓研究社群真正用起來，團隊自 2010 年起舉辦「ImageNet 大規模視覺辨識挑戰賽」（ILSVRC）。轉折點出現在 2012 年：多倫多大學 Geoffrey Hinton 團隊以卷積神經網路 AlexNet 大幅降低辨識錯誤率，一舉震驚學界。這場比賽普遍被視為深度學習時代的起點，也證明了李飛飛「資料驅動」的遠見。&lt;/p&gt;
+&lt;h2&gt;三、從實驗室走向產業&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三從實驗室走向產業&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%89%e5%be%9e%e5%af%a6%e9%a9%97%e5%ae%a4%e8%b5%b0%e5%90%91%e7%94%a2%e6%a5%ad&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2009 年，李飛飛加入史丹佛大學，並於 2013 至 2018 年間擔任史丹佛人工智慧實驗室（SAIL）主任。她的門下培養出許多日後在業界舉足輕重的人才，例如曾任特斯拉 AI 總監的 Andrej Karpathy，以及後來與她共同創業的 Justin Johnson。&lt;/p&gt;
+&lt;p&gt;2017 年，她利用學術休假出任 Google Cloud 人工智慧與機器學習首席科學家，致力推動 AI 技術普及化，讓更多企業能夠使用。這段經歷讓她親身體會到 AI 進入真實社會後所牽動的倫理與治理難題，也促使她在 2018 年回到史丹佛後，將重心更多放在 AI 對人類社會的影響上。&lt;/p&gt;
+&lt;h2&gt;四、「以人為本」的人工智慧&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四以人為本的人工智慧&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%9b%9b%e4%bb%a5%e4%ba%ba%e7%82%ba%e6%9c%ac%e7%9a%84%e4%ba%ba%e5%b7%a5%e6%99%ba%e6%85%a7&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;李飛飛常說，AI 本身沒有價值觀，價值觀來自打造它的人。正因如此，她相當重視 AI 人才的多元性。2017 年，她共同創辦非營利組織 AI4ALL，為女性及弱勢族群背景的高中生提供接觸人工智慧的機會。&lt;/p&gt;
+&lt;p&gt;2019 年，她與史丹佛前教務長 John Etchemendy 共同創立「史丹佛以人為本人工智慧研究院」（Stanford HAI），並擔任共同院長，推動跨領域研究，把哲學、法律、醫學與社會科學帶進 AI 的討論。她也多次赴美國國會作證，倡議建立國家級的 AI 研究資源，讓學術界不至於在算力競賽中被產業界遠遠拋在後面。在研究上，她將電腦視覺應用於醫療照護，例如以「環境智慧」（ambient intelligence）協助醫院監測手部衛生與病患安全。&lt;/p&gt;
+&lt;p&gt;她的貢獻獲得廣泛肯定：先後當選美國國家工程院、國家醫學院及美國藝術與科學院院士，2023 年入選《時代》雜誌 AI 百大人物，2025 年更與 Geoffrey Hinton、Yoshua Bengio、Yann LeCun、黃仁勳等人共同獲頒伊莉莎白女王工程獎。&lt;/p&gt;
+&lt;p&gt;2023 年，她出版回憶錄《The Worlds I See》（中譯《我看見的世界》），將 AI 的發展歷程與自己的移民經歷、多年照顧久病母親的生命故事交織在一起，讓讀者看見一位科學家背後的堅韌與溫度。&lt;/p&gt;
+&lt;h2&gt;五、空間智慧與 World Labs&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五空間智慧與-world-labs&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%94%e7%a9%ba%e9%96%93%e6%99%ba%e6%85%a7%e8%88%87-world-labs&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;當大型語言模型席捲全球之際，李飛飛把目光投向下一個疆界——「空間智慧」（spatial intelligence）。她認為，語言只是世界的一部分；真正的智慧必須能理解、推理，並與三維的物理世界互動。這種能力將是機器人、擴增與虛擬實境、設計與創作等領域的關鍵。&lt;/p&gt;
+&lt;p&gt;2024 年，她與 Justin Johnson、Christoph Lassner、Ben Mildenhall 共同創辦 World Labs，同年 9 月正式亮相即募得 2.3 億美元。公司推出的「世界模型」Marble，能從文字或圖片生成可供探索的 3D 世界。2026 年 2 月，World Labs 再完成 10 億美元融資，設計軟體公司 Autodesk 也投資了 2 億美元。&lt;/p&gt;
+&lt;p&gt;2026 年 9 月 28 日，晶片大廠 AMD 宣布以約 82 億美元的全股票交易收購 World Labs，並於 11 月中旬完成交易。李飛飛隨之出任 AMD 執行副總裁暨首席科學家，直接向執行長蘇姿丰匯報，同時保留史丹佛教職。兩位華裔女性科技領袖的攜手，被外界視為「世界模型」與運算硬體結合的重要一步。正如李飛飛所言，宇宙不是由文字構成，而是由真實的事物構成。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;從成都的少女、新澤西乾洗店裡的移民女孩，到改寫 AI 歷史的科學家與企業家，李飛飛的故事本身就是一段關於「看見」的旅程：她先讓機器學會看見影像，再讓世界看見 AI 背後的人性課題，如今又試圖讓機器看見並理解整個立體的世界。在技術日新月異的今天，她始終提醒我們：人工智慧最終要服務的，是人。&lt;/p&gt;
+
+      </description>
+    </item>
     
     <item>
       <title>川普：改寫美國政治版圖的爭議人物</title>

@@ -5,7 +5,7 @@
     <description>Recent content in 技術 on Jin Chen</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 15:18:33 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 20:09:13 +0800</lastBuildDate>
     
 	  <atom:link href="https://jinchen0316.github.io/categories/%E6%8A%80%E8%A1%93/index.xml" rel="self" type="application/rss+xml" />
     
@@ -14,6 +14,150 @@
         
       
     
+    
+    <item>
+      <title>基因定序技術：原理、平台演進與資料分析</title>
+      <link>https://jinchen0316.github.io/article/dna-sequencing/</link>
+      <pubDate>Wed, 23 Dec 2026 20:09:13 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/dna-sequencing/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從 Sanger 法到長讀長單分子定序的技術綜述&lt;/strong&gt;&lt;/p&gt;
+&lt;h2&gt;摘要&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;摘要&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%91%98%e8%a6%81&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;基因定序（DNA sequencing）是測定核酸分子中鹼基（A、T、C、G）排列順序的技術，是現代分子生物學、臨床醫學與生物資訊學的基礎。自 1977 年 Sanger 鏈終止法問世以來，定序技術歷經三個世代的演進：通量從每次反應數百個鹼基提升至每次運行數兆個鹼基，人類全基因體定序成本則從人類基因體計畫（HGP）時期的數十億美元降至數百美元等級。本文說明各世代定序技術的化學原理與儀器架構、比較其效能特性，並介紹定序資料的生物資訊分析流程、品質指標、主要應用與目前面臨的技術挑戰。&lt;/p&gt;
+&lt;h2&gt;1. 引言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;1-引言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#1-%e5%bc%95%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;DNA 由四種去氧核糖核苷酸組成，其序列承載生物體的遺傳資訊。人類單倍體基因體約有 31 億個鹼基對，任何一種定序技術都必須解決三個核心問題：如何將長鏈 DNA 轉化為可讀取的片段、如何以物理或化學訊號辨識每一個鹼基，以及如何將大量片段重新組裝或比對回完整基因體。不同世代技術對這三個問題的解法不同，也決定了它們在讀長、準確度、通量與成本之間的取捨。&lt;/p&gt;
+&lt;h2&gt;2. 第一代定序：Sanger 鏈終止法&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;2-第一代定序sanger-鏈終止法&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#2-%e7%ac%ac%e4%b8%80%e4%bb%a3%e5%ae%9a%e5%ba%8fsanger-%e9%8f%88%e7%b5%82%e6%ad%a2%e6%b3%95&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;2.1 原理&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;21-原理&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#21-%e5%8e%9f%e7%90%86&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Sanger 法利用 DNA 聚合酶以單股模板合成互補股，反應中除了一般的 dNTP，還加入少量缺少 3′-OH 基團的雙去氧核苷酸（ddNTP）。當聚合酶摻入 ddNTP 時，鏈延伸即終止，因此會產生一系列長度相差一個鹼基、且末端為特定鹼基的片段。&lt;/p&gt;
+&lt;h3&gt;2.2 自動化毛細管電泳&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;22-自動化毛細管電泳&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#22-%e8%87%aa%e5%8b%95%e5%8c%96%e6%af%9b%e7%b4%b0%e7%ae%a1%e9%9b%bb%e6%b3%b3&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;現代 Sanger 定序以四種不同螢光染料分別標記四種 ddNTP，將所有片段於單一毛細管中依長度電泳分離，再由雷射激發並偵測螢光顏色，依序讀出鹼基。其讀長可達約 800–1,000 bp，單鹼基準確度超過 99.99%，至今仍是驗證突變與小規模定序的「黃金標準」，但通量低、單位成本高，不適合大規模基因體研究。&lt;/p&gt;
+&lt;h2&gt;3. 第二代定序：次世代定序（NGS）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;3-第二代定序次世代定序ngs&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#3-%e7%ac%ac%e4%ba%8c%e4%bb%a3%e5%ae%9a%e5%ba%8f%e6%ac%a1%e4%b8%96%e4%bb%a3%e5%ae%9a%e5%ba%8fngs&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;第二代定序的關鍵突破在於「大規模平行化」：將數億至數十億個 DNA 片段固定在固相表面，同時進行定序反應並以影像擷取訊號。其中以 Illumina 的合成定序法（Sequencing by Synthesis, SBS）最為普及。&lt;/p&gt;
+&lt;h3&gt;3.1 標準工作流程&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;31-標準工作流程&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#31-%e6%a8%99%e6%ba%96%e5%b7%a5%e4%bd%9c%e6%b5%81%e7%a8%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ol&gt;
+&lt;li&gt;核酸萃取與品質檢測：以螢光定量與片段分析儀確認 DNA 濃度與完整性。&lt;/li&gt;
+&lt;li&gt;文庫建構（Library preparation）：以超音波或酵素將 DNA 打斷成約 200–600 bp 片段，進行末端修復、加 A 尾，並接上含有引子結合序列與樣本索引（index）的接頭（adapter）。&lt;/li&gt;
+&lt;li&gt;叢集生成（Cluster generation）：文庫分子雜合至流通槽（flow cell）表面的寡核苷酸，經橋式擴增（bridge amplification）或排他性擴增，使每個分子形成數百至上千個相同拷貝的叢集，以放大螢光訊號。&lt;/li&gt;
+&lt;li&gt;合成定序：每個循環加入帶有螢光標記與可逆終止基團的 dNTP，聚合酶每次僅摻入一個鹼基；成像後切除螢光基團與終止基團，進入下一個循環。&lt;/li&gt;
+&lt;li&gt;鹼基判讀（Base calling）：軟體依各循環的螢光影像判定鹼基並給予品質分數，輸出 FASTQ 檔案。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;3.2 技術特點&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;32-技術特點&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#32-%e6%8a%80%e8%a1%93%e7%89%b9%e9%bb%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Illumina 平台的讀長通常為 2 × 150 bp（雙端定序），單鹼基錯誤率約 0.1%，錯誤型態以替換（substitution）為主。其優勢為極高通量與低單位成本；限制則包括讀長短、難以解析重複序列與結構變異，以及 PCR 擴增造成的 GC 偏差與重複讀段。其他第二代技術尚包括以 pH 變化偵測鹼基摻入的 Ion Torrent 半導體定序，以及以 DNA 奈米球（DNB）與組合式探針錨定合成為基礎的 MGI/DNBSEQ 平台。&lt;/p&gt;
+&lt;h2&gt;4. 第三代定序：單分子長讀長定序&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;4-第三代定序單分子長讀長定序&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#4-%e7%ac%ac%e4%b8%89%e4%bb%a3%e5%ae%9a%e5%ba%8f%e5%96%ae%e5%88%86%e5%ad%90%e9%95%b7%e8%ae%80%e9%95%b7%e5%ae%9a%e5%ba%8f&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;第三代技術直接讀取單一 DNA 分子，不需 PCR 擴增，讀長可達數萬至數百萬個鹼基，能有效跨越重複區域並解析複雜的結構變異。&lt;/p&gt;
+&lt;h3&gt;4.1 PacBio 單分子即時定序（SMRT）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;41-pacbio-單分子即時定序smrt&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#41-pacbio-%e5%96%ae%e5%88%86%e5%ad%90%e5%8d%b3%e6%99%82%e5%ae%9a%e5%ba%8fsmrt&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;PacBio 將單一 DNA 聚合酶固定於零模波導（Zero-Mode Waveguide, ZMW）奈米孔底部。ZMW 的孔徑小於入射光波長，僅孔底極小體積能被照亮，因此可即時偵測聚合酶摻入螢光核苷酸時的單分子訊號。透過將 DNA 環化（SMRTbell）並反覆讀取同一分子，可產生環形一致性序列（Circular Consensus Sequencing, CCS），即 HiFi 讀段，讀長約 15–25 kb，準確度可達 Q30 以上。聚合酶動力學的變化亦可用來直接偵測 DNA 甲基化等鹼基修飾。&lt;/p&gt;
+&lt;h3&gt;4.2 Oxford Nanopore 奈米孔定序&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;42-oxford-nanopore-奈米孔定序&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#42-oxford-nanopore-%e5%a5%88%e7%b1%b3%e5%ad%94%e5%ae%9a%e5%ba%8f&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Oxford Nanopore Technologies（ONT）將蛋白質奈米孔嵌入電阻性膜中，並於膜兩側施加電壓。馬達蛋白控制單股 DNA 或 RNA 通過奈米孔時，孔內數個鹼基組合會造成特定的離子電流擾動；神經網路模型再將電流訊號轉譯為鹼基序列。奈米孔定序的讀長理論上僅受限於分子長度，已有超過 1 Mb 的超長讀段紀錄；它可直接定序 RNA 並偵測修飾鹼基，且裝置從可攜式 MinION 到高通量 PromethION 皆有，適合現場與即時定序。早期錯誤率較高，主要集中於同聚物區域的插入與缺失，但隨新一代化學試劑與鹼基判讀模型改良，單讀段準確度已大幅提升。&lt;/p&gt;
+&lt;h2&gt;5. 各世代技術比較&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;5-各世代技術比較&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#5-%e5%90%84%e4%b8%96%e4%bb%a3%e6%8a%80%e8%a1%93%e6%af%94%e8%bc%83&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;表 1 整理各代主要定序平台的典型特性（實際數值依儀器型號、化學試劑與運行設定而異）。&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;特性&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;Sanger&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;Illumina（SBS）&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;PacBio HiFi&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;Oxford Nanopore&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;偵測原理&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;螢光 ddNTP＋毛細管電泳&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;可逆終止子螢光成像&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;ZMW 單分子即時螢光&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;離子電流變化&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;典型讀長&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;800–1,000 bp&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;50–300 bp&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;15–25 kb&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;10 kb 至 &amp;gt;1 Mb&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;單讀段準確度&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&amp;gt;99.99%&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;約 99.9%&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&amp;gt;99.9%（Q30+）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;約 99%以上（依化學與模型）&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;主要錯誤型態&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;極低&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;替換&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;隨機、低&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;同聚物插入/缺失&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;通量&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;極低&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;極高&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;中至高&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;中至高&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;需 PCR 擴增&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;是&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;是（叢集擴增）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;否&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;否&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;直接偵測甲基化&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;否&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;否（需亞硫酸鹽轉換）&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;是&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;是&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;代表用途&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;突變驗證、質體確認&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;全基因體/外顯子、RNA-seq&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;從頭組裝、結構變異&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;即時監測、超長讀長組裝&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;表 1　主要定序平台特性比較&lt;/p&gt;
+&lt;h2&gt;6. 定序資料的生物資訊分析流程&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;6-定序資料的生物資訊分析流程&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#6-%e5%ae%9a%e5%ba%8f%e8%b3%87%e6%96%99%e7%9a%84%e7%94%9f%e7%89%a9%e8%b3%87%e8%a8%8a%e5%88%86%e6%9e%90%e6%b5%81%e7%a8%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;定序儀產生的原始資料需經一系列運算步驟才能轉化為生物學意義。以人類全基因體變異分析為例，典型流程如下：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;原始資料品質控制：以 FastQC 等工具檢視鹼基品質分布、GC 含量與接頭污染，並以 Trimmomatic 或 fastp 修剪低品質鹼基與接頭序列。&lt;/li&gt;
+&lt;li&gt;序列比對（Alignment）：將讀段比對至參考基因體（如 GRCh38 或 T2T-CHM13），短讀長常用 BWA-MEM，長讀長則常用 minimap2，輸出 SAM/BAM 檔。&lt;/li&gt;
+&lt;li&gt;比對後處理：排序、標記 PCR 重複讀段，並視需要進行鹼基品質分數重校正（BQSR）。&lt;/li&gt;
+&lt;li&gt;變異偵測（Variant calling）：以 GATK HaplotypeCaller、DeepVariant 等工具偵測單核苷酸變異（SNV）與小片段插入缺失（indel）；結構變異則可用 Manta、Sniffles 等工具，輸出 VCF 檔。&lt;/li&gt;
+&lt;li&gt;變異註解與解讀：以 VEP 或 ANNOVAR 註解變異對基因與蛋白質的影響，並比對 gnomAD、ClinVar 等資料庫評估族群頻率與臨床意義。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;若無合適參考基因體，則需進行從頭組裝（de novo assembly），長讀長資料常搭配 hifiasm、Flye 等組裝器，以 N50、BUSCO 完整度等指標評估組裝品質。&lt;/p&gt;
+&lt;h2&gt;7. 關鍵品質指標&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;7-關鍵品質指標&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#7-%e9%97%9c%e9%8d%b5%e5%93%81%e8%b3%aa%e6%8c%87%e6%a8%99&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Phred 品質分數（Q 值）：&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;Q&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;mn&gt;10&lt;/mn&gt;&lt;msub&gt;&lt;mrow&gt;&lt;mi&gt;log&lt;/mi&gt;&lt;mo&gt;⁡&lt;/mo&gt;&lt;/mrow&gt;&lt;mn&gt;10&lt;/mn&gt;&lt;/msub&gt;&lt;mo stretchy=&#34;false&#34;&gt;(&lt;/mo&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&#34;false&#34;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;Q = -10 \log_{10}(P)&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8778em;vertical-align:-0.1944em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34;&gt;Q&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:1em;vertical-align:-0.25em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;−&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;10&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.1667em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mop&#34;&gt;&lt;span class=&#34;mop&#34;&gt;lo&lt;span style=&#34;margin-right:0.0139em;&#34;&gt;g&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t vlist-t2&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.207em;&#34;&gt;&lt;span style=&#34;top:-2.4559em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;10&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-s&#34;&gt;​&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.2441em;&#34;&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mopen&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.1389em;&#34;&gt;P&lt;/span&gt;&lt;span class=&#34;mclose&#34;&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;，&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;P&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.1389em;&#34;&gt;P&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 為鹼基判讀錯誤機率。Q20 代表 99% 準確度，Q30 代表 99.9%，Q40 代表 99.99%。&lt;/li&gt;
+&lt;li&gt;定序深度（Depth）：基因體上每個位置平均被讀段覆蓋的次數。人類胚系全基因體定序常以 30× 為標準，腫瘤體細胞突變偵測則常需 100× 以上。&lt;/li&gt;
+&lt;li&gt;覆蓋率（Coverage breadth）：目標區域中達到最低深度門檻的比例，例如「≥20× 的位置佔 95%」。&lt;/li&gt;
+&lt;li&gt;重複率與比對率：反映文庫複雜度與樣本污染程度，是評估實驗品質的重要參考。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;8. 主要應用領域&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;8-主要應用領域&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#8-%e4%b8%bb%e8%a6%81%e6%87%89%e7%94%a8%e9%a0%98%e5%9f%9f&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;臨床遺傳診斷：全外顯子（WES）與全基因體定序（WGS）用於罕見疾病診斷，可大幅縮短診斷歷程。&lt;/li&gt;
+&lt;li&gt;精準腫瘤醫學：腫瘤基因組合檢測（panel）找出可用標靶藥物的驅動突變；液態切片則分析血液中的循環腫瘤 DNA（ctDNA）以監測治療反應與復發。&lt;/li&gt;
+&lt;li&gt;生殖醫學：非侵入性產前檢測（NIPT）透過母血中游離胎兒 DNA 篩檢染色體非整倍體。&lt;/li&gt;
+&lt;li&gt;轉錄體學與單細胞定序：RNA-seq 量化基因表現，單細胞與空間轉錄體技術則揭示組織內細胞異質性。&lt;/li&gt;
+&lt;li&gt;表觀遺傳學：全基因體亞硫酸鹽定序或長讀長直接偵測，可描繪 DNA 甲基化圖譜。&lt;/li&gt;
+&lt;li&gt;微生物與公共衛生：宏基因體定序分析微生物群落組成；病原體全基因體定序則用於疫情溯源與變異株監測。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;9. 技術挑戰與未來展望&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;9-技術挑戰與未來展望&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#9-%e6%8a%80%e8%a1%93%e6%8c%91%e6%88%b0%e8%88%87%e6%9c%aa%e4%be%86%e5%b1%95%e6%9c%9b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;儘管定序技術已高度成熟，仍有數項挑戰待解決。首先，人類基因體中的著絲粒、片段重複與高度多型區域，以單一線性參考基因體難以完整表示；T2T（Telomere-to-Telomere）聯盟發表的首個完整人類基因體，以及以多族群樣本建構的泛基因體（pangenome）參考，正逐步改善此問題。其次，資料量的急遽成長帶來儲存、傳輸與運算成本壓力，GPU 加速分析與資料壓縮格式（如 CRAM）因此日益重要。再者，變異的臨床解讀仍高度依賴專家判斷，意義未明變異（VUS）的比例偏高。最後，基因資料具高度識別性，其隱私保護、知情同意與資料共享規範需與技術同步發展。&lt;/p&gt;
+&lt;p&gt;展望未來，定序技術將朝向更長讀長、更高準確度、更低成本與更快速度發展，並結合多體學（multi-omics）整合分析與人工智慧模型，使基因定序從研究工具進一步成為常規臨床檢驗的一部分。&lt;/p&gt;
+&lt;h2&gt;10. 結論&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;10-結論&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#10-%e7%b5%90%e8%ab%96&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;從 Sanger 法的精確讀取，到 NGS 的大規模平行化，再到單分子長讀長定序，各世代技術並非彼此取代，而是依讀長、準確度、通量與成本的取捨互補共存。在實務上，研究者應依研究問題選擇適當平台，例如以短讀長進行大規模族群變異篩檢、以長讀長解析結構變異與完成基因體組裝，再以 Sanger 法驗證關鍵結果。隨著定序與分析技術持續進步，基因資訊將更深入地應用於疾病預防、診斷與治療之中。&lt;/p&gt;
+
+      </description>
+    </item>
     
     <item>
       <title>蛋白質科學：從序列、結構到功能的技術全景</title>
