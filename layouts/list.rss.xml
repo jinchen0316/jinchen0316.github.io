@@ -1,4 +1,4 @@
-{{- /* 複製自 Hextra v0.12.3；改用 Section（資料夾）而非 Type 篩選，因為 article 沿用 blog 的 type */ -}}
+{{- /* 複製自 Hextra v0.12.3；改用 Section（資料夾）而非 Type 篩選，因為 article 與 newsletter 沿用 blog 的 type */ -}}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>{{ .Site.Title }} – {{ .Title }}</title>
@@ -14,7 +14,7 @@
 	  {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
     {{ end }}
     {{ if not $.Section }}
-      {{ $sections := .Site.Params.rss.sections | default (slice "blog" "article") }}
+      {{ $sections := .Site.Params.rss.sections | default (slice "newsletter" "article") }}
       {{ .Store.Set "rssPages" (first 50 (where $.Site.RegularPages "Section" "in" $sections )) }}
     {{ else }}
       {{ if $.Parent.IsHome }}

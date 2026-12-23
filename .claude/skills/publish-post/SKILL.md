@@ -1,6 +1,6 @@
 ---
 name: publish-post
-description: Turn a finished document into a Blog or Article post (or update an existing post) and publish it to jinchen0316.github.io. Use when the user gives a Google Docs link, a Word/Markdown file or pasted text and wants it on the site, or says things like「發佈這篇」「幫我放上部落格」「放到 article」「放到行為學」「文件有更新，更新文章」「push 上去」.
+description: Turn a finished document into a Newsletter or Article post (or update an existing post) and publish it to jinchen0316.github.io. Use when the user gives a Google Docs link, a Word/Markdown file or pasted text and wants it on the site, or says things like「發佈這篇」「放到 newsletter」「放到 article」「放到行為學」「文件有更新，更新文章」「push 上去」.
 ---
 
 # Publish a post
@@ -10,13 +10,17 @@ one `categories` entry: 技術, 行為學, 個股, 產業, 總經, 生態系, �
 `content/article/_index.md` is the current list and sets the tab order). For a new
 category, add its name there and create `content/categories/<name>/_index.md` with
 just a `title`.
-`content/blog/` is a separate section the user keeps for other posts; use it only
-when they say blog. Posts there get no category. Below, `<section>` is `article`
-or `blog`.
+`content/newsletter/` (formerly Blog) is a separate section the user keeps for other posts; use it only
+when they say newsletter or blog. Posts there get no category. Below, `<section>` is `article`
+or `newsletter`.
+
+`content/roadmap/<topic>.md` files are learning maps, not posts: all content is in the
+`stages` front matter (format explained at the top of `kubernetes.md`). The build fails
+on a duplicate id, a missing field or an unknown article. Check that new links work.
 
 Asking to publish a document is the go-ahead to push it live; do not ask again.
 Stop and ask only if it is unclear which post to update, the user has not said
-which category (or blog) a new post belongs in (never guess), the document looks
+which category (or newsletter) a new post belongs in (never guess), the document looks
 unfinished, or it contains something that seems private (the site and its
 repository are both public).
 

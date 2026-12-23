@@ -1,0 +1,23 @@
+{{- /* 回傳一張 roadmap 的所有節點，順便檢查資料。參數：頁面 */ -}}
+{{- $page := . -}}
+{{- $nodes := slice -}}
+{{- $ids := slice -}}
+{{- range $stage := $page.Params.stages -}}
+  {{- $ids = $ids | append $stage.id -}}
+  {{- range $side := slice "left" "right" -}}
+    {{- range $group := index $stage $side -}}
+      {{- range $group.nodes -}}
+        {{- if not (and .id .name .text (in (slice "core" "alt" "later") .tag)) -}}
+          {{- errorf "%s：節點「%v」需要 id、name、text，tag 要是 core、alt 或 later" $page.File.Path (.name | default .id) -}}
+        {{- end -}}
+        {{- if and .article (not (site.GetPage (printf "/article/%s" .article))) -}}
+          {{- errorf "%s：節點「%s」指定的文章「%s」不存在" $page.File.Path .name .article -}}
+        {{- end -}}
+        {{- $ids = $ids | append .id -}}
+        {{- $nodes = $nodes | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if ne (len $ids) (len (uniq $ids)) -}}{{- errorf "%s：有重複的 id" $page.File.Path -}}{{- end -}}
+{{- return $nodes -}}

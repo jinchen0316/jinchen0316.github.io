@@ -1,0 +1,81 @@
+{{/*
+  一張 roadmap：中間是主線，左右是子主題。內容在 content/roadmap/<主題>.md 的 stages。
+  連接線、說明面板與學習進度由 assets/js/roadmap.js 處理；樣式在 assets/css/custom.css。
+*/}}
+{{ define "main" }}
+  {{- $core := where (partial "roadmap/nodes.html" .) "tag" "core" -}}
+  {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+  <main id="content" class="rm hextra-max-page-width" data-roadmap="{{ .File.ContentBaseName }}">
+    <header class="rm-head">
+      <a class="rm-back" href="{{ .Parent.RelPermalink }}"><span aria-hidden="true">←</span> 所有主題</a>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    </header>
+
+    <div class="rm-bar">
+      <ul class="rm-legend">
+        {{ range slice "core" "alt" "later" }}<li>{{ template "rm-tag" . }} {{ index (dict "core" "必學" "alt" "擇一即可" "later" "進階，之後再學") . }}</li>{{ end }}
+      </ul>
+      <div class="rm-progress">
+        <span class="rm-progress-text">必學已完成 <b data-rm-done>0</b> / {{ len $core }}</span>
+        <progress max="{{ len $core }}" value="0" aria-label="必學項目的學習進度"></progress>
+      </div>
+    </div>
+
+    <div class="rm-map">
+      <svg class="rm-lines" aria-hidden="true"></svg>
+      {{ range .Params.stages }}
+        <section class="rm-stage" aria-labelledby="{{ .id }}-name">
+          <h2 class="rm-center"><button type="button" class="rm-main" data-id="{{ .id }}" id="{{ .id }}-name">{{ .name }}</button></h2>
+          {{ template "rm-side" (dict "groups" .left "side" "left") }}
+          {{ template "rm-side" (dict "groups" .right "side" "right") }}
+          <div hidden data-info="{{ .id }}"><p>{{ .text }}</p></div>
+        </section>
+      {{ end }}
+    </div>
+  </main>
+
+  <dialog class="rm-panel" aria-labelledby="rm-panel-title">
+    <div class="rm-panel-body">
+      <button type="button" class="rm-close" aria-label="關閉">×</button>
+      <p class="rm-panel-kind"></p>
+      <h2 id="rm-panel-title"></h2>
+      <div class="rm-panel-info"></div>
+      <div class="rm-status" role="group" aria-label="學習狀態">
+        <button type="button" data-status="">還沒開始</button>
+        <button type="button" data-status="learning">學習中</button>
+        <button type="button" data-status="done">已完成</button>
+      </div>
+      <p class="rm-note">進度只存在這個瀏覽器裡。</p>
+    </div>
+  </dialog>
+  {{ partial "roadmap/script.html" . }}
+{{ end }}
+
+{{ define "rm-tag" }}<span class="rm-tag rm-tag-{{ . }}" aria-hidden="true">{{ index (dict "core" "必" "alt" "選" "later" "進") . }}</span>{{ end }}
+
+{{ define "rm-side" }}
+  <div class="rm-side rm-{{ .side }}">
+    {{ range .groups }}
+      <div class="rm-group{{ if .title }} rm-box{{ end }}">
+        {{ with .title }}<h3>{{ . }}</h3>{{ end }}
+        <ul>
+          {{ range .nodes }}
+            <li>
+              <button type="button" class="rm-node" data-id="{{ .id }}">{{ template "rm-tag" .tag }}<span class="rm-name">{{ .name }}</span></button>
+              <div hidden data-info="{{ .id }}">
+                <p>{{ .text }}</p>
+                {{ if or .url .article }}
+                  <ul>
+                    {{ with .article }}{{ with site.GetPage (printf "/article/%s" .) }}<li><span>站內文章</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
+                    {{ if .url }}<li><span>延伸閱讀</span><a href="{{ .url }}" target="_blank" rel="noopener">{{ .label | default "Kubernetes 官方文件" }}（英文）</a></li>{{ end }}
+                  </ul>
+                {{ end }}
+              </div>
+            </li>
+          {{ end }}
+        </ul>
+      </div>
+    {{ end }}
+  </div>
+{{ end }}
