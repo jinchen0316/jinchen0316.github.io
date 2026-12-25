@@ -1,0 +1,34 @@
+---
+title: '人物與機構'
+description: '從具體的人和組織，看見想法怎麼變成現實。'
+date: '2026-12-24T00:00:00+08:00'
+atlas:
+  - - id: tech-people
+      name: 科技人物
+      text: 把新技術帶進世界的人。
+      topics: [{name: 伊隆・馬斯克, article: elon-musk}, {name: 李飛飛, article: fei-fei-li}, {name: Dario Amodei, article: dario-amodei}]
+    - id: finance-people
+      name: 投資與金融人物
+      text: 用資本與紀律影響市場的人。
+      links: [{id: tech-people, why: 創投與創業者經常一起決定技術的方向。}]
+      topics: [{name: 彼得・提爾, article: peter-thiel}, {name: 傑米・戴蒙, article: jamie-dimon}, {name: 瑞・達利歐, article: ray-dalio}]
+    - id: political-people
+      name: 政治人物
+      text: 改變國家與國際局勢的人。
+      topics: [{name: 川普, article: donald-trump}]
+  - - id: universities
+      name: 學研機構
+      text: 培養人才、產生新知識的地方。
+      links: [{id: tech-people, why: 許多科技人物和技術都從大學出發。}]
+      topics: [{name: 麻省理工, article: mit}, {name: 史丹佛, article: stanford-university}, {name: 早稻田, article: waseda-university}, {name: 蘇黎世聯邦理工, article: eth-zurich}, {name: INSEAD, article: insead}]
+    - id: companies
+      name: 企業
+      text: 不同公司怎麼找到自己的位置並持續創新。
+      links: [{id: finance-people, why: 企業的成長離不開資本。}, {id: universities, why: 研究成果和人才會流向企業。}]
+      topics: [{name: 蘋果, article: apple}, {name: 3M, article: 3m}, {name: 米其林指南, article: michelin-guide}, {name: F1, article: formula-one-group}, {name: a16z, article: a16z}, {name: Circle, article: circle}, {name: Altos Labs, article: altos-labs}]
+    - id: public-institutions
+      name: 政府與國際組織
+      text: 處理單一國家或企業無法獨自解決的問題。
+      links: [{id: political-people, why: 政治人物的決策透過這些機構落實。}, {id: companies, why: 政策與監理會影響企業怎麼經營。}]
+      topics: [{name: 聯準會, article: federal-reserve}, {name: 歐盟, article: european-union}, {name: NASA, article: nasa}, {name: APEC, article: apec}, {name: IMF, article: international-monetary-fund}]
+---
