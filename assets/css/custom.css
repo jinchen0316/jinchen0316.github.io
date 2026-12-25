@@ -186,7 +186,7 @@
 .rm-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; max-width: 1080px; margin: 32px auto 0; }
 .rm-topics a { display: block; height: 100%; padding: 20px; border: 2px solid var(--edge); border-radius: 8px; background: var(--node); }
 .rm-topics a:hover { background: var(--node-hover); }
-.rm-topics h2 { font-size: 21px; font-weight: 800; }
+.rm-topics h3 { font-size: 21px; font-weight: 800; }
 .rm-topics p { margin-top: 6px; line-height: 1.7; }
 .rm-topics .rm-topic-meta { margin-top: 14px; font-size: 14px; opacity: .8; }
 
@@ -269,3 +269,46 @@
   .rm-box ul { gap: 8px 16px; }
   .rm-node { padding-inline: 14px 8px; font-size: 14px; }
 }
+
+/* 總地圖（layouts/_partials/roadmap/atlas.html） */
+.at-legend { max-width: 1080px; margin: 24px auto 28px; font-size: 14px; }
+.at-hint { color: var(--muted); }
+.at-key { width: 22px; height: 16px; border: 2px solid var(--edge); border-radius: 4px; }
+.at-map { position: relative; display: grid; gap: 84px; max-width: 1080px; margin: 0 auto; }
+.at-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 72px; }
+.at-area { position: relative; padding: 0 14px 14px; border: 2.5px solid var(--edge); border-radius: 8px; background: var(--paper); transition: opacity .15s; }
+.at-area.is-target { outline: 4px solid var(--line); outline-offset: 4px; }
+.at-area h2 { margin: 0 -14px 14px; }
+.at-area .rm-main { width: 100%; border-width: 0 0 2.5px; border-radius: 5px 5px 0 0; }
+.at-topics { display: flex; flex-wrap: wrap; gap: 8px; }
+.at-topic { display: grid; place-items: center; min-height: 40px; padding: 4px 12px; border: 2px solid var(--edge); border-radius: 6px; font-size: 15px; font-weight: 500; }
+.at-roadmap { background: var(--main); }
+.at-topic.at-roadmap { color: #17191f; font-weight: 700; }
+.at-article { background: var(--node); }
+a.at-article:hover { background: var(--node-hover); }
+a.at-roadmap:hover { filter: brightness(.95); }
+.at-empty { border: 1.5px dashed color-mix(in srgb, var(--muted) 60%, transparent); }
+.at-topic.at-empty { color: var(--muted); }
+a.at-empty:hover { border-style: solid; color: var(--ink); }
+.at-needs { display: none; }
+.at-lines path { stroke-width: 2.5; transition: opacity .15s; }
+.at-lines marker path { fill: var(--line); stroke: none; }
+.at-map[data-active] .at-area:not(.is-on) { opacity: .35; }
+.at-map[data-active] .at-lines > path:not(.is-on) { opacity: .12; }
+.at-heading { max-width: 1080px; margin: 72px auto 0; font-size: 24px; font-weight: 800; }
+.at-heading + .rm-topics { margin-top: 16px; }
+.rm-panel-info .at-enter { display: block; margin-top: 20px; padding: 10px 16px; border: 2px solid var(--edge); border-radius: 6px; background: var(--main); color: #17191f; font-weight: 700; text-align: center; text-decoration: none; }
+.at-enter:hover { filter: brightness(.95); }
+.at-panel h3 { margin-top: 28px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.at-panel .rm-panel-info ul { margin-top: 10px; }
+.at-panel .rm-panel-info li button { min-height: 32px; font-size: 17px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.at-panel .rm-panel-info li p { line-height: 1.7; }
+
+@media (max-width: 860px) {
+  .at-map, .at-row { gap: 20px; }
+  .at-row { grid-template-columns: 1fr; }
+  .at-lines { display: none; }
+  .at-area h2 { margin-bottom: 10px; }
+  .at-needs { display: block; margin-bottom: 10px; color: var(--muted); font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .at-area, .at-lines path { transition: none; } }

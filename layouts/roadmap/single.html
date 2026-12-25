@@ -1,13 +1,34 @@
 {{/*
-  一張 roadmap：中間是主線，左右是子主題。內容在 content/roadmap/<主題>.md 的 stages。
+  content/roadmap/ 底下的檔案有兩種：有 atlas 的是一個領域的地圖，有 stages 的是一張 roadmap。
+  roadmap：中間是主線，左右是子主題。內容在 content/roadmap/<主題>.md 的 stages。
   連接線、說明面板與學習進度由 assets/js/roadmap.js 處理；樣式在 assets/css/custom.css。
 */}}
-{{ define "main" }}
+{{ define "main" }}{{ if .Params.atlas }}{{ template "rm-area" . }}{{ else }}{{ template "rm-roadmap" . }}{{ end }}{{ end }}
+
+{{ define "rm-area" }}
+  {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+  <main id="content" class="rm hextra-max-page-width">
+    <header class="rm-head">
+      <a class="rm-back" href="{{ .Parent.RelPermalink }}"><span aria-hidden="true">←</span> 總地圖</a>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    </header>
+    {{ partial "roadmap/atlas.html" . }}
+  </main>
+{{ end }}
+
+{{ define "rm-roadmap" }}
+  {{- /* 回到收錄這張 roadmap 的領域地圖 */ -}}
+  {{- $up := .Parent -}}{{- $slug := .File.ContentBaseName -}}
+  {{- range $area := where site.RegularPages "Section" "roadmap" -}}{{- range .Params.atlas -}}{{- range . -}}{{- range .topics -}}
+    {{- if eq .roadmap $slug -}}{{- $up = $area -}}{{- end -}}
+  {{- end -}}{{- end -}}{{- end -}}{{- end -}}
+  {{- if eq $up .Parent -}}{{- warnf "%s 還沒放進任何領域的地圖" .File.Path -}}{{- end }}
   {{- $core := where (partial "roadmap/nodes.html" .) "tag" "core" -}}
   {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
   <main id="content" class="rm hextra-max-page-width" data-roadmap="{{ .File.ContentBaseName }}">
     <header class="rm-head">
-      <a class="rm-back" href="{{ .Parent.RelPermalink }}"><span aria-hidden="true">←</span> 所有主題</a>
+      <a class="rm-back" href="{{ $up.RelPermalink }}"><span aria-hidden="true">←</span> {{ if eq $up .Parent }}總地圖{{ else }}{{ $up.Title }}{{ end }}</a>
       <h1>{{ .Title }}</h1>
       {{ with .Description }}<p>{{ . }}</p>{{ end }}
     </header>

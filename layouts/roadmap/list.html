@@ -1,4 +1,4 @@
-{{/* Roadmap 首頁：列出所有主題。每個主題是 content/roadmap/ 底下的一個檔案。 */}}
+{{/* Roadmap 首頁：總地圖（第一層）和所有路線圖（第三層）的列表。 */}}
 {{ define "main" }}
   {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
   <main id="content" class="rm hextra-max-page-width">
@@ -6,11 +6,13 @@
       <h1>{{ .Title }}</h1>
       {{ with .Description }}<p>{{ . }}</p>{{ end }}
     </header>
+    {{ partial "roadmap/atlas.html" . }}
+    <h2 class="at-heading">所有路線圖</h2>
     <ul class="rm-topics">
-      {{ range .RegularPages.ByDate }}
+      {{ range where .RegularPages.ByDate "Params.stages" "ne" nil }}
         {{ $total := partial "roadmap/nodes.html" . | len }}
         <li><a href="{{ .RelPermalink }}">
-          <h2>{{ .Title }}</h2>
+          <h3>{{ .Title }}</h3>
           <p>{{ .Description }}</p>
           <p class="rm-topic-meta">{{ len .Params.stages }} 個階段 · {{ $total }} 個主題<span data-rm-summary="{{ .File.ContentBaseName }}"></span></p>
         </a></li>

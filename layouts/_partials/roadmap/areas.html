@@ -1,0 +1,46 @@
+{{- /*
+  把一張地圖的 atlas 整理成統一格式並檢查資料，回傳每一列（areas 是那一列的領域）。參數：頁面
+  總地圖（_index.md）的格子只寫 area，內容從那個領域自己的檔案讀取。
+*/ -}}
+{{- $page := . -}}
+{{- $seen := slice -}}
+{{- $rows := slice -}}
+{{- range $page.Params.atlas -}}
+  {{- if gt (len .) 3 -}}{{- errorf "%s：atlas 一列最多三格" $page.File.Path -}}{{- end -}}
+  {{- $row := slice -}}
+  {{- range . -}}
+    {{- $id := .id -}}{{- $name := .name -}}{{- $text := .text -}}{{- $href := "" -}}{{- $topics := slice -}}
+    {{- with .area -}}
+      {{- $id = . -}}
+      {{- $sub := site.GetPage (printf "/roadmap/%s" .) -}}
+      {{- if not $sub -}}{{- errorf "%s：找不到 content/roadmap/%s.md" $page.File.Path . -}}{{- end -}}
+      {{- $name = $sub.Title -}}{{- $text = $sub.Description -}}{{- $href = $sub.RelPermalink -}}
+      {{- range $sub.Params.atlas -}}{{- range . -}}
+        {{- $kind := "empty" -}}
+        {{- range .topics -}}{{- if or .article .roadmap -}}{{- $kind = "article" -}}{{- end -}}{{- end -}}
+        {{- $topics = $topics | append (dict "name" .name "kind" $kind "href" (printf "%s#%s" $href .id)) -}}
+      {{- end -}}{{- end -}}
+    {{- else -}}
+      {{- range .topics -}}
+        {{- $kind := "empty" -}}{{- $path := "" -}}{{- $url := "" -}}{{- $title := "" -}}
+        {{- with .article -}}{{- $kind = "article" -}}{{- $path = printf "/article/%s" . -}}{{- end -}}
+        {{- with .roadmap -}}{{- $kind = "roadmap" -}}{{- $path = printf "/roadmap/%s" . -}}{{- end -}}
+        {{- if $path -}}
+          {{- with site.GetPage $path -}}{{- $url = .RelPermalink -}}{{- $title = .Title -}}
+          {{- else -}}{{- errorf "%s：主題「%s」指定的「%s」不存在" $page.File.Path .name $path -}}{{- end -}}
+        {{- end -}}
+        {{- $topics = $topics | append (dict "name" .name "kind" $kind "href" $url "title" $title) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if or (not (and $id $name $text $topics)) (in $seen $id) -}}
+      {{- errorf "%s：領域「%v」需要 name、text、topics 和不重複的 id" $page.File.Path $id -}}
+    {{- end -}}
+    {{- range .links -}}
+      {{- if not (and .why (in $seen .id)) -}}{{- errorf "%s：「%s」的相關領域「%v」沒寫原因、不存在，或排在它後面" $page.File.Path $name .id -}}{{- end -}}
+    {{- end -}}
+    {{- $seen = $seen | append $id -}}
+    {{- $row = $row | append (dict "id" $id "name" $name "text" $text "href" $href "topics" $topics "links" (.links | default slice)) -}}
+  {{- end -}}
+  {{- $rows = $rows | append (dict "areas" $row) -}}
+{{- end -}}
+{{- return $rows -}}

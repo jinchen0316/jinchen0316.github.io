@@ -1,0 +1,60 @@
+{{- /* 領域地圖：總地圖和各領域的地圖共用。資料說明見 content/roadmap/_index.md 與 science-and-technology.md。參數：頁面 */ -}}
+{{- $rows := partial "roadmap/areas.html" . -}}
+{{- $ordered := .Params.ordered -}}
+{{- $names := dict -}}{{- $back := dict -}}
+{{- range $rows -}}{{- range $area := .areas -}}
+  {{- $names = merge $names (dict .id .name) -}}
+  {{- range .links -}}
+    {{- $back = merge $back (dict .id (index $back .id | default slice | append (dict "id" $area.id "why" .why))) -}}
+  {{- end -}}
+{{- end -}}{{- end -}}
+<ul class="rm-legend at-legend">
+  {{ if .IsPage }}<li><span class="at-key at-roadmap"></span>有路線圖</li>{{ end }}
+  <li><span class="at-key at-article"></span>{{ if .IsPage }}有文章{{ else }}已有內容{{ end }}</li>
+  <li><span class="at-key at-empty"></span>還沒寫</li>
+  <li class="at-hint">點領域名稱，看它和其他領域的關係</li>
+</ul>
+<div class="at-map"{{ if $ordered }} data-ordered{{ end }}>
+  <svg class="rm-lines at-lines" aria-hidden="true"></svg>
+  {{ range $rows }}
+    <div class="at-row">
+      {{ range $area := .areas }}
+        {{- $related := slice -}}
+        {{- range .links }}{{ $related = $related | append (dict "id" .id "why" .why) }}{{ end -}}
+        {{- if not $ordered }}{{ range index $back .id }}{{ $related = $related | append . }}{{ end }}{{ end }}
+        <section class="at-area" data-area="{{ .id }}" data-links="{{ range $i, $n := .links }}{{ if $i }} {{ end }}{{ $n.id }}{{ end }}" aria-labelledby="{{ .id }}-name">
+          <h2><button type="button" class="rm-main" data-open="{{ .id }}" id="{{ .id }}-name">{{ .name }}</button></h2>
+          {{ with $related }}<p class="at-needs">{{ cond (eq $ordered true) "先懂" "相關" }}：{{ range $i, $n := . }}{{ if $i }}、{{ end }}{{ index $names $n.id }}{{ end }}</p>{{ end }}
+          <ul class="at-topics">
+            {{ range .topics }}
+              <li>{{ if .href }}<a class="at-topic at-{{ .kind }}" href="{{ .href }}"{{ with .title }} title="{{ . }}"{{ end }}>{{ .name }}</a>{{ else }}<span class="at-topic at-empty">{{ .name }}</span>{{ end }}</li>
+            {{ end }}
+          </ul>
+          <div hidden data-info="{{ .id }}">
+            <p>{{ .text }}</p>
+            {{ with .href }}<a class="at-enter" href="{{ . }}">打開「{{ $area.name }}」的地圖</a>{{ end }}
+            {{ if $ordered }}
+              {{ template "at-links" (dict "title" "先懂這些" "links" .links "names" $names) }}
+              {{ template "at-links" (dict "title" "接著可以走向" "links" (index $back .id) "names" $names) }}
+            {{ else }}
+              {{ template "at-links" (dict "title" "相關領域" "links" $related "names" $names) }}
+            {{ end }}
+          </div>
+        </section>
+      {{ end }}
+    </div>
+  {{ end }}
+</div>
+<dialog class="rm-panel at-panel" aria-labelledby="at-panel-title">
+  <div class="rm-panel-body">
+    <button type="button" class="rm-close" aria-label="關閉">×</button>
+    <h2 id="at-panel-title"></h2>
+    <div class="rm-panel-info"></div>
+  </div>
+</dialog>
+{{ $js := resources.Get "js/roadmap-atlas.js" | minify | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+
+{{ define "at-links" }}
+  {{ with .links }}<h3>{{ $.title }}</h3><ul>{{ range . }}<li><button type="button" data-open="{{ .id }}">{{ index $.names .id }}</button><p>{{ .why }}</p></li>{{ end }}</ul>{{ end }}
+{{ end }}

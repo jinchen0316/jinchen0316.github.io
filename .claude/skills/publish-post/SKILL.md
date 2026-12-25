@@ -17,6 +17,9 @@ or `newsletter`.
 `content/roadmap/<topic>.md` files are learning maps, not posts: all content is in the
 `stages` front matter (format explained at the top of `kubernetes.md`). The build fails
 on a duplicate id, a missing field or an unknown article. Check that new links work.
+Files with `atlas` instead are area maps (one per 母領域, format explained in
+`science-and-technology.md`); `_index.md` is the overview that links them. Add a new roadmap or
+article to the matching area's `topics` (reuse an unwritten topic if it is the same thing).
 
 Asking to publish a document is the go-ahead to push it live; do not ask again.
 Stop and ask only if it is unclear which post to update, the user has not said
