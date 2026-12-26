@@ -6,12 +6,12 @@ atlas:
   - - id: tech-people
       name: 科技人物
       text: 把新技術帶進世界的人。
-      topics: [{name: 伊隆・馬斯克, article: elon-musk}, {name: 李飛飛, article: fei-fei-li}, {name: Dario Amodei, article: dario-amodei}]
+      topics: [{name: 伊隆・馬斯克, article: elon-musk}, {name: 李飛飛, article: fei-fei-li}, {name: Dario Amodei, article: dario-amodei}, {name: Andrej Karpathy, article: andrej-karpathy}, {name: John Schulman, article: john-schulman}, {name: Boris Cherny, article: boris-cherny}, {name: Lauren Tan, article: lauren-tan}]
     - id: finance-people
       name: 投資與金融人物
       text: 用資本與紀律影響市場的人。
       links: [{id: tech-people, why: 創投與創業者經常一起決定技術的方向。}]
-      topics: [{name: 彼得・提爾, article: peter-thiel}, {name: 傑米・戴蒙, article: jamie-dimon}, {name: 瑞・達利歐, article: ray-dalio}]
+      topics: [{name: 彼得・提爾, article: peter-thiel}, {name: 傑米・戴蒙, article: jamie-dimon}, {name: 瑞・達利歐, article: ray-dalio}, {name: Naval Ravikant, article: naval-ravikant}, {name: Elad Gil, article: elad-gil}]
     - id: political-people
       name: 政治人物
       text: 改變國家與國際局勢的人。
@@ -31,4 +31,9 @@ atlas:
       text: 處理單一國家或企業無法獨自解決的問題。
       links: [{id: political-people, why: 政治人物的決策透過這些機構落實。}, {id: companies, why: 政策與監理會影響企業怎麼經營。}]
       topics: [{name: 聯準會, article: federal-reserve}, {name: 歐盟, article: european-union}, {name: NASA, article: nasa}, {name: APEC, article: apec}, {name: IMF, article: international-monetary-fund}]
+  - - id: creators
+      name: 寫作者與創作者
+      text: 用文字、影片和節目分享想法，影響許多人的人。
+      links: [{id: companies, why: 他們常分析企業怎麼運作，也把創作經營成自己的事業。}]
+      topics: [{name: Dan Koe, article: dan-koe}, {name: Lenny Rachitsky, article: lenny-rachitsky}, {name: Packy McCormick, article: packy-mccormick}]
 ---
