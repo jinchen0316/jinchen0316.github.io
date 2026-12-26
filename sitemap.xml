@@ -2,11 +2,41 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://jinchen0316.github.io/article/andrej-karpathy/</loc>
+    <lastmod>2026-12-26T15:24:28+08:00</lastmod>
+  </url><url>
     <loc>https://jinchen0316.github.io/article/</loc>
-    <lastmod>2026-12-25T19:16:24+08:00</lastmod>
+    <lastmod>2026-12-26T15:24:28+08:00</lastmod>
   </url><url>
     <loc>https://jinchen0316.github.io/categories/</loc>
-    <lastmod>2026-12-25T19:16:24+08:00</lastmod>
+    <lastmod>2026-12-26T15:24:28+08:00</lastmod>
+  </url><url>
+    <loc>https://jinchen0316.github.io/categories/%E4%BA%BA%E7%89%A9%E8%A7%80%E5%AF%9F/</loc>
+    <lastmod>2026-12-26T15:24:28+08:00</lastmod>
+  </url><url>
+    <loc>https://jinchen0316.github.io/article/dan-koe/</loc>
+    <lastmod>2026-12-26T15:23:28+08:00</lastmod>
+  </url><url>
+    <loc>https://jinchen0316.github.io/article/lenny-rachitsky/</loc>
+    <lastmod>2026-12-26T15:22:28+08:00</lastmod>
+  </url><url>
+    <loc>https://jinchen0316.github.io/article/naval-ravikant/</loc>
+    <lastmod>2026-12-26T15:21:28+08:00</lastmod>
+  </url><url>
+    <loc>https://jinchen0316.github.io/article/elad-gil/</loc>
+    <lastmod>2026-12-26T15:20:28+08:00</lastmod>
+  </url><url>
+    <loc>https://jinchen0316.github.io/article/lauren-tan/</loc>
+    <lastmod>2026-12-26T15:19:28+08:00</lastmod>
+  </url><url>
+    <loc>https://jinchen0316.github.io/article/packy-mccormick/</loc>
+    <lastmod>2026-12-26T15:18:28+08:00</lastmod>
+  </url><url>
+    <loc>https://jinchen0316.github.io/article/boris-cherny/</loc>
+    <lastmod>2026-12-26T15:17:28+08:00</lastmod>
+  </url><url>
+    <loc>https://jinchen0316.github.io/article/john-schulman/</loc>
+    <lastmod>2026-12-26T15:16:28+08:00</lastmod>
   </url><url>
     <loc>https://jinchen0316.github.io/categories/%E5%AD%B8%E7%A0%94%E6%A9%9F%E6%A7%8B/</loc>
     <lastmod>2026-12-25T19:16:24+08:00</lastmod>
@@ -25,9 +55,6 @@
   </url><url>
     <loc>https://jinchen0316.github.io/article/international-monetary-fund/</loc>
     <lastmod>2026-12-25T19:13:24+08:00</lastmod>
-  </url><url>
-    <loc>https://jinchen0316.github.io/categories/%E4%BA%BA%E7%89%A9%E8%A7%80%E5%AF%9F/</loc>
-    <lastmod>2026-12-25T19:12:24+08:00</lastmod>
   </url><url>
     <loc>https://jinchen0316.github.io/article/jamie-dimon/</loc>
     <lastmod>2026-12-25T19:12:24+08:00</lastmod>

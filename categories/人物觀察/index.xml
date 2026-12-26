@@ -5,7 +5,7 @@
     <description>Recent content in 人物觀察 on Jin Chen</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 19:12:24 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 15:24:28 +0800</lastBuildDate>
     
 	  <atom:link href="https://jinchen0316.github.io/categories/%E4%BA%BA%E7%89%A9%E8%A7%80%E5%AF%9F/index.xml" rel="self" type="application/rss+xml" />
     
@@ -14,6 +14,361 @@
         
       
     
+    
+    <item>
+      <title>Andrej Karpathy：把人工智慧講給所有人聽的工程師</title>
+      <link>https://jinchen0316.github.io/article/andrej-karpathy/</link>
+      <pubDate>Sat, 26 Dec 2026 15:24:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/andrej-karpathy/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從史丹佛課堂、OpenAI、Tesla 到 Anthropic，一位研究者兼教育者的軌跡&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;在當代人工智慧領域，很少有人能像 Andrej Karpathy 一樣，同時在頂尖研究、產業落地與公眾教育三個戰場都留下深刻印記。他是 OpenAI 的創始成員之一，曾領導 Tesla 自動駕駛的電腦視覺團隊，也是「vibe coding」一詞的發明者；但對無數工程師與學生而言，他最重要的身分或許是一位老師——一位願意從零開始、一行一行寫程式，把神經網路的奧祕拆解給所有人看的老師。&lt;/p&gt;
+&lt;h2&gt;早年與求學：從布拉提斯拉瓦到史丹佛&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;早年與求學從布拉提斯拉瓦到史丹佛&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%97%a9%e5%b9%b4%e8%88%87%e6%b1%82%e5%ad%b8%e5%be%9e%e5%b8%83%e6%8b%89%e6%8f%90%e6%96%af%e6%8b%89%e7%93%a6%e5%88%b0%e5%8f%b2%e4%b8%b9%e4%bd%9b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Karpathy 於 1986 年 10 月 23 日出生於捷克斯洛伐克的布拉提斯拉瓦（今斯洛伐克首都），十五歲時隨家人移居加拿大多倫多。他在多倫多大學取得電腦科學與物理學士學位，期間接觸到深度學習先驅 Geoffrey Hinton 的課程與研究，這段經歷成為他投身神經網路的起點。之後他在英屬哥倫比亞大學取得碩士，再進入史丹佛大學，師從李飛飛教授攻讀博士。&lt;/p&gt;
+&lt;p&gt;博士期間，他的研究聚焦於電腦視覺與自然語言的交會處，例如讓神經網路「看圖說話」、自動為影像產生描述文字。更具影響力的是，他與李飛飛共同設計並主講了史丹佛的 CS231n「卷積神經網路與視覺辨識」課程。這門課很快成為全球最受歡迎的深度學習入門課程之一，講義與錄影在網路上廣為流傳，培育了一整個世代的 AI 工程師。&lt;/p&gt;
+&lt;h2&gt;OpenAI 與 Tesla：從研究室走向真實世界&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;openai-與-tesla從研究室走向真實世界&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#openai-%e8%88%87-tesla%e5%be%9e%e7%a0%94%e7%a9%b6%e5%ae%a4%e8%b5%b0%e5%90%91%e7%9c%9f%e5%af%a6%e4%b8%96%e7%95%8c&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2015 年，Karpathy 成為 OpenAI 的創始研究成員之一，參與了這個後來改變整個產業的組織的早期建設。2017 年，他接受 Elon Musk 的邀請，出任 Tesla 人工智慧總監，負責 Autopilot 的電腦視覺系統。&lt;/p&gt;
+&lt;p&gt;在 Tesla 的五年間，他推動了以攝影機與神經網路為核心的「純視覺」自動駕駛路線，並建立起一套「資料引擎」：從龐大車隊蒐集真實路況、找出模型出錯的情境、標註後再回饋訓練，使系統不斷自我改進。這段經驗讓他深刻體會到，真正困難的往往不是模型架構，而是資料、基礎設施與長尾問題。2022 年他離開 Tesla，2023 年初短暫回到 OpenAI，並於 2024 年初再度離開。&lt;/p&gt;
+&lt;h2&gt;思想家：Software 2.0 與 Software 3.0&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;思想家software-20-與-software-30&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%80%9d%e6%83%b3%e5%ae%b6software-20-%e8%88%87-software-30&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Karpathy 擅長用簡潔的概念框架描述技術典範的轉移。2017 年，他發表〈Software 2.0〉一文，主張神經網路不只是一種工具，而是一種新的寫程式方式：工程師不再手寫每一條規則，而是準備資料、設定目標，讓最佳化演算法「寫出」程式的權重。&lt;/p&gt;
+&lt;p&gt;大型語言模型興起後，他進一步提出「Software 3.0」的說法——自然語言本身成了程式語言，提示詞就是程式。他那句「最熱門的新程式語言是英文」廣為流傳，精準捕捉了這個時代的轉變。&lt;/p&gt;
+&lt;h2&gt;教育者：Zero to Hero 與開源精神&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;教育者zero-to-hero-與開源精神&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%95%99%e8%82%b2%e8%80%85zero-to-hero-%e8%88%87%e9%96%8b%e6%ba%90%e7%b2%be%e7%a5%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;離開大公司後，Karpathy 把大量心力投入公開教學。他在 YouTube 上的「Neural Networks: Zero to Hero」系列，從只有百來行程式的自動微分引擎 micrograd 講起，一路帶觀眾親手實作語言模型，最後從零重建 GPT。他的開源專案如 nanoGPT、llm.c 與 nanochat，以極簡、可讀的程式碼示範如何訓練一個完整的語言模型，成為許多人理解 Transformer 的最佳教材。&lt;/p&gt;
+&lt;p&gt;他的教學風格有幾個鮮明特點：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;從零開始：不依賴高階框架，親手實作每個元件，讓學習者真正理解底層原理。&lt;/li&gt;
+&lt;li&gt;程式碼即講義：用最少、最乾淨的程式碼呈現核心概念。&lt;/li&gt;
+&lt;li&gt;誠實面對細節：不迴避訓練中的陷阱與除錯過程，展示真實的工程思維。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;2024 年 7 月，他創立 Eureka Labs，目標是打造「AI 原生」的學校，讓 AI 助教陪伴每位學生學習，首個規劃中的課程為 LLM101n。&lt;/p&gt;
+&lt;h2&gt;Vibe Coding 與 Agentic Engineering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;vibe-coding-與-agentic-engineering&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#vibe-coding-%e8%88%87-agentic-engineering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2025 年 2 月，Karpathy 在社群媒體上隨手創造了「vibe coding」一詞，描述一種完全順著感覺、讓 AI 生成程式碼而幾乎不看細節的開發方式。這個詞迅速爆紅，成為描述 AI 輔助程式設計的代名詞。&lt;/p&gt;
+&lt;p&gt;然而他本人對這股風潮保持清醒。2026 年春天在 Sequoia 的 AI Ascent 活動上，他明確區分了「vibe coding」與「agentic engineering」：前者是下提示然後祈禱，後者則強調規格設計、審查差異與建立評估迴圈。他也坦言，AI 生成的程式碼仍常顯得笨拙，若沒有人類把關，難以直接上線。同年他陸續發表了 autoresearch（讓 AI 代理自主執行模型訓練實驗的專案）與「LLM Wiki」（由語言模型持續維護個人知識庫的模式）等構想。&lt;/p&gt;
+&lt;h2&gt;新篇章：加入 Anthropic&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;新篇章加入-anthropic&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%96%b0%e7%af%87%e7%ab%a0%e5%8a%a0%e5%85%a5-anthropic&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2026 年 5 月 19 日，Karpathy 在 X 上宣布加入 Anthropic，進入由 Nick Joseph 領導的預訓練團隊，並將組建一支運用 Claude 來加速預訓練研究的新團隊。他表示，未來幾年大型語言模型前沿的發展將格外關鍵，因此選擇重返第一線研究。這也使他繼 John Schulman 之後，成為又一位加入 Anthropic 的 OpenAI 創始成員。&lt;/p&gt;
+&lt;h2&gt;結語：讓複雜變得可以理解&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語讓複雜變得可以理解&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e%e8%ae%93%e8%a4%87%e9%9b%9c%e8%ae%8a%e5%be%97%e5%8f%af%e4%bb%a5%e7%90%86%e8%a7%a3&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;回顧 Karpathy 的職涯，最一致的主線也許不是他待過哪家公司，而是他始終相信：再複雜的技術，都可以被拆解、被理解、被親手重建。在一個 AI 能力突飛猛進、多數人只能旁觀的時代，他堅持把黑盒子打開給大家看。無論他接下來在前沿研究中做出什麼成果，他留給世界最珍貴的資產之一，可能正是那些讓成千上萬人第一次真正「看懂」神經網路的課程與程式碼。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>Dan Koe：在 AI 時代重新定義「一人事業」的數位哲學家</title>
+      <link>https://jinchen0316.github.io/article/dan-koe/</link>
+      <pubDate>Sat, 26 Dec 2026 15:23:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/dan-koe/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從自由接案者到數百萬人追隨的創作者，他談的不只是賺錢，而是如何活出一個「屬於自己」的人生&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;如果你曾在 X（Twitter）、YouTube 或 Substack 上搜尋過「一人公司」、「個人品牌」或「創作者經濟」，你很可能已經看過 Dan Koe 這個名字。他留著一頭長髮、說話節奏緩慢，影片裡常是極簡的書房與一杯咖啡。他被許多人稱為「數位哲學家」——因為他把商業、寫作、心理學與哲學揉在一起，試圖回答一個古老又現代的問題：在一個快速變動的世界裡，一個普通人該如何找到方向，並靠自己的興趣過活？&lt;/p&gt;
+&lt;h2&gt;從平凡起點出發&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;從平凡起點出發&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%be%9e%e5%b9%b3%e5%87%a1%e8%b5%b7%e9%bb%9e%e5%87%ba%e7%99%bc&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Dan Koe 的故事之所以吸引人，是因為它的起點並不特別。他早年從自由接案做起，嘗試過各種網路賺錢的方式，也經歷過與室友擠在狹小公寓、對未來毫無把握的日子。他沒有名校背景、沒有創投資金，也沒有一支團隊。&lt;/p&gt;
+&lt;p&gt;他做的事情其實很單純：持續學習、持續寫作，並把自己學到的東西公開分享。隨著時間累積，這些內容替他吸引了大量讀者，最後演變成電子報 The Koe Letter、Podcast The Koe Cast、線上課程，以及一本名為《The Art of Focus》的書。他至今仍以「一人事業」的形式經營，這本身就是他理念最有力的證明。&lt;/p&gt;
+&lt;h2&gt;核心理念一：一人事業（One-Person Business）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;核心理念一一人事業one-person-business&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%a0%b8%e5%bf%83%e7%90%86%e5%bf%b5%e4%b8%80%e4%b8%80%e4%ba%ba%e4%ba%8b%e6%a5%adone-person-business&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Dan Koe 最廣為人知的概念是「一人事業」。他認為，網路與數位工具已經大幅降低了創業門檻，一個人只要擁有技能、觀點與一群信任他的受眾，就能建立一門可持續的生意，而不必經營傳統意義上的公司。&lt;/p&gt;
+&lt;p&gt;他的典型模式可以簡化為三個環節：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;內容：透過寫作與影片分享觀點，吸引對同樣問題感興趣的人。&lt;/li&gt;
+&lt;li&gt;受眾：以電子報等「自己擁有」的管道，與讀者建立長期關係，而不是只依賴演算法。&lt;/li&gt;
+&lt;li&gt;產品：把自己解決問題的經驗整理成數位產品、課程或服務，提供給需要的人。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;這套模式的關鍵不在於規模，而在於槓桿：用最少的人力與時間，創造最大的價值與自由。他常說自己每天只專注工作幾個小時，其餘時間留給閱讀、散步與思考。&lt;/p&gt;
+&lt;h2&gt;核心理念二：專注是這個時代最稀缺的資源&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;核心理念二專注是這個時代最稀缺的資源&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%a0%b8%e5%bf%83%e7%90%86%e5%bf%b5%e4%ba%8c%e5%b0%88%e6%b3%a8%e6%98%af%e9%80%99%e5%80%8b%e6%99%82%e4%bb%a3%e6%9c%80%e7%a8%80%e7%bc%ba%e7%9a%84%e8%b3%87%e6%ba%90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在《The Art of Focus》中，Dan Koe 把焦點從「如何賺錢」拉回到更根本的問題：你的注意力去了哪裡？他認為，現代人之所以感到迷惘，不是因為缺乏機會，而是因為注意力被無止盡的資訊、通知與他人的期待切割得支離破碎。&lt;/p&gt;
+&lt;p&gt;他主張，人應該先釐清自己真正想要的生活樣貌，再讓目標、習慣與工作圍繞它來設計。當一個人擁有清晰的願景，專注就不再是靠意志力硬撐的苦差事，而是自然而然的結果。&lt;/p&gt;
+&lt;h2&gt;核心理念三：寫作是最高槓桿的技能&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;核心理念三寫作是最高槓桿的技能&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%a0%b8%e5%bf%83%e7%90%86%e5%bf%b5%e4%b8%89%e5%af%ab%e4%bd%9c%e6%98%af%e6%9c%80%e9%ab%98%e6%a7%93%e6%a1%bf%e7%9a%84%e6%8a%80%e8%83%bd&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Dan Koe 一再強調，學會寫作會改變你的人生。對他來說，寫作不只是一種表達工具，更是一種思考工具——把模糊的想法寫下來，你才真正理解它。&lt;/p&gt;
+&lt;p&gt;他提出「內容生態系統」的概念：從一個核心想法出發，先寫成一篇深度長文，再拆解成社群貼文、短影片與 Podcast 段落，讓同一份思考在不同平台上反覆發揮價值。這也是他能以極小的時間投入，維持大量內容輸出的原因。&lt;/p&gt;
+&lt;h2&gt;面對 AI：品味與經驗才是護城河&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;面對-ai品味與經驗才是護城河&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e9%9d%a2%e5%b0%8d-ai%e5%93%81%e5%91%b3%e8%88%87%e7%b6%93%e9%a9%97%e6%89%8d%e6%98%af%e8%ad%b7%e5%9f%8e%e6%b2%b3&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;進入 2026 年，Dan Koe 的關注焦點明顯轉向 AI 對工作與創作的衝擊。他在電子報中直言，舊有的資訊型產品正在失效，因為 AI 讓每個人都能快速寫文章、做課程，甚至模仿他人。&lt;/p&gt;
+&lt;p&gt;但他並不悲觀。他認為，當「速度」變得廉價，真正難以複製的會是一個人多年累積的品味、經驗與好奇心。換句話說，未來最有價值的不是會做某件事的人，而是知道什麼值得做、並且能以獨特方式去做的人。他甚至鼓勵擁有多重興趣的人善用這個時期——過去被視為「不夠專一」的特質，在 AI 時代反而可能成為最大的優勢。&lt;/p&gt;
+&lt;h2&gt;值得思考的另一面&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;值得思考的另一面&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%80%bc%e5%be%97%e6%80%9d%e8%80%83%e7%9a%84%e5%8f%a6%e4%b8%80%e9%9d%a2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;當然，Dan Koe 也並非沒有爭議。批評者認為，他所推廣的成功模式帶有一定的倖存者偏差：能靠個人品牌致富的人終究是少數，而許多課程的主題本身就是「如何販賣課程」，形成某種自我循環。此外，「每天只工作兩小時」的生活方式，往往建立在多年高強度累積之上，並不容易被直接複製。&lt;/p&gt;
+&lt;p&gt;因此，閱讀 Dan Koe 的內容時，比較好的態度或許是：把他當成一個提供框架與啟發的思考者，而不是一份保證成功的公式。&lt;/p&gt;
+&lt;h2&gt;我們可以從 Dan Koe 身上學到什麼&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;我們可以從-dan-koe-身上學到什麼&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%88%91%e5%80%91%e5%8f%af%e4%bb%a5%e5%be%9e-dan-koe-%e8%ba%ab%e4%b8%8a%e5%ad%b8%e5%88%b0%e4%bb%80%e9%ba%bc&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ol&gt;
+&lt;li&gt;先想清楚想過什麼樣的生活，再決定要做什麼工作。&lt;/li&gt;
+&lt;li&gt;把學習公開化：分享你正在研究的東西，就是最好的作品集。&lt;/li&gt;
+&lt;li&gt;投資寫作能力，它同時會提升你的思考、溝通與影響力。&lt;/li&gt;
+&lt;li&gt;保護你的注意力，把最好的精力留給最重要的事。&lt;/li&gt;
+&lt;li&gt;在 AI 時代，培養別人無法複製的品味與經驗。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Dan Koe 之所以能引起這麼多人的共鳴，或許不是因為他教了什麼新奇的賺錢技巧，而是因為他說出了許多人心中的不安：穩定的職涯正在消失，標準答案已不再可靠。他給出的回應是——與其等待別人替你規劃人生，不如開始為自己而建造。無論你是否認同他的每一個觀點，這份「掌握自己人生」的邀請，都值得我們認真思考。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>Lenny Rachitsky：把產品智慧變成一門生意的人</title>
+      <link>https://jinchen0316.github.io/article/lenny-rachitsky/</link>
+      <pubDate>Sat, 26 Dec 2026 15:22:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/lenny-rachitsky/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從 Airbnb 成長團隊到百萬訂閱電子報與頂尖科技 Podcast&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;在矽谷的產品經理圈子裡，幾乎沒有人不知道 Lenny Rachitsky 這個名字。他不是大型科技公司的執行長，也沒有推出過家喻戶曉的消費產品，卻憑著一份每週發行的電子報與一檔長篇訪談 Podcast，成為全球產品、成長與職涯領域最具影響力的聲音之一。他的故事本身，就是一堂關於「如何打造產品」的課。&lt;/p&gt;
+&lt;h2&gt;從創業者到 Airbnb 成長負責人&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;從創業者到-airbnb-成長負責人&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%be%9e%e5%89%b5%e6%a5%ad%e8%80%85%e5%88%b0-airbnb-%e6%88%90%e9%95%b7%e8%b2%a0%e8%b2%ac%e4%ba%ba&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Lenny 的職涯起點是創業。他曾共同創辦本地問答服務 Localmind，這家公司後來被 Airbnb 收購，他也因此加入 Airbnb，並在那裡待了約七年。在 Airbnb 期間，他參與並帶領多個成長相關團隊，親身經歷了這家公司從新創走向全球平台的關鍵階段。&lt;/p&gt;
+&lt;p&gt;這段經歷奠定了他日後寫作的核心優勢：他不是從理論出發談產品，而是從真實的成長實驗、團隊管理與商業取捨中提煉方法。這種「做過的人」的視角，正是讀者信任他的原因。&lt;/p&gt;
+&lt;h2&gt;一份從零開始的電子報&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一份從零開始的電子報&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%80%e4%bb%bd%e5%be%9e%e9%9b%b6%e9%96%8b%e5%a7%8b%e7%9a%84%e9%9b%bb%e5%ad%90%e5%a0%b1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;離開 Airbnb 後，Lenny 在 Substack 上創辦了 Lenny&amp;rsquo;s Newsletter。他的定位非常清楚：每週回答讀者關於打造產品、推動成長與加速職涯的問題。與一般意見型專欄不同，他的文章以「深度研究」著稱——大量訪談業界操盤手、蒐集數據、整理框架，讓每篇內容都能直接被拿去用。&lt;/p&gt;
+&lt;p&gt;這份電子報後來成長為百萬級訂閱的規模，網站標示的訂閱人數已超過 120 萬，也是 Substack 上收入最高的付費刊物之一。付費訂閱方案為每月 28 美元或每年 275 美元，另有更高階的 Insider 方案。在 2026 年 3 月的一集節目中，他的妻子 Michelle Rial 反過來訪問他，分享了打造百萬訂閱電子報與頂尖科技 Podcast 背後的故事，包括何時加上付費牆、每週出刊的壓力，以及他如何刻意讓事業「保持小規模」。&lt;/p&gt;
+&lt;h2&gt;Lenny&amp;rsquo;s Podcast：與頂尖產品人的長篇對話&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;lennys-podcast與頂尖產品人的長篇對話&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#lennys-podcast%e8%88%87%e9%a0%82%e5%b0%96%e7%94%a2%e5%93%81%e4%ba%ba%e7%9a%84%e9%95%b7%e7%af%87%e5%b0%8d%e8%a9%b1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在電子報站穩腳步後，Lenny 推出了 Lenny&amp;rsquo;s Podcast，邀請產品、成長、設計與創業領域的頂尖人物進行長篇深度對談。節目風格一如他的文章：問題具體、追問細節、重視可操作的經驗，而非空泛的成功學。&lt;/p&gt;
+&lt;p&gt;這檔節目迅速躋身科技類 Podcast 前段班，據報導其收入甚至已超越電子報本身。如今它更擴展為「Lenny&amp;rsquo;s Podcast Network」，旗下包括由 Claire Vo 主持、專注於 AI 實際應用的《How I AI》等節目。&lt;/p&gt;
+&lt;h2&gt;內容之外的生態系&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;內容之外的生態系&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%85%a7%e5%ae%b9%e4%b9%8b%e5%a4%96%e7%9a%84%e7%94%9f%e6%85%8b%e7%b3%bb&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Lenny 最值得產品人學習的地方，在於他把一份電子報經營成了一整套產品生態系：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;會員專屬社群：付費訂閱者可加入 Slack 社群，每週六還有整理社群精華討論的「Community Wisdom」專刊。&lt;/li&gt;
+&lt;li&gt;Product Pass：付費訂閱附贈數十款產品工具的一年免費使用權，總價值達數萬美元。&lt;/li&gt;
+&lt;li&gt;Lenny&amp;rsquo;s Jobs：連結企業與產品人才的職缺平台。&lt;/li&gt;
+&lt;li&gt;Lennybot：以他累積多年的文章與訪談內容訓練而成的 AI 助手。&lt;/li&gt;
+&lt;li&gt;就業市場報告：定期追蹤科技業產品、工程與設計職缺的變化趨勢。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;他自己也強調，核心價值始終是電子報、Podcast 與社群，其他福利只是錦上添花。這種清楚的主次之分，本身就是優秀產品思維的體現。&lt;/p&gt;
+&lt;h2&gt;擁抱 AI 時代的轉向&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;擁抱-ai-時代的轉向&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%93%81%e6%8a%b1-ai-%e6%99%82%e4%bb%a3%e7%9a%84%e8%bd%89%e5%90%91&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;近兩年，Lenny 的內容明顯向 AI 傾斜。從「每個人都應該更常使用 Claude Code」、「人們實際在 vibe coding 什麼」，到 AI 產品評估（evals）的實務指南，他持續幫助讀者理解 AI 如何改變產品開發的方式。&lt;/p&gt;
+&lt;p&gt;他在 2026 年 11 月發布的科技業就業市場報告中指出：產品經理需求上升、工程職缺成長趨於停滯、設計職缺持續低迷，而最大的 AI 招聘熱潮並不在軟體業。這類以數據說話的觀察，讓他的內容不只是知識分享，更成為業界判斷趨勢的參考座標。&lt;/p&gt;
+&lt;h2&gt;我們能從 Lenny 身上學到什麼&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;我們能從-lenny-身上學到什麼&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%88%91%e5%80%91%e8%83%bd%e5%be%9e-lenny-%e8%ba%ab%e4%b8%8a%e5%ad%b8%e5%88%b0%e4%bb%80%e9%ba%bc&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;持續穩定的輸出：每週固定出刊多年，信任是靠長期累積而來。&lt;/li&gt;
+&lt;li&gt;傾聽使用者：他定期進行讀者調查，並根據回饋調整出刊頻率、邀請更多矽谷以外的來賓，以及為每集節目整理重點摘要。&lt;/li&gt;
+&lt;li&gt;以實用為最高標準：每篇內容都追求讀者「讀完就能用」。&lt;/li&gt;
+&lt;li&gt;小而美的經營哲學：在高速成長中刻意保持精簡團隊，守住品質與個人風格。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Lenny Rachitsky 證明了一件事：在內容爆炸的時代，真正稀缺的不是資訊，而是經過驗證、值得信任的洞見。他把產品經理的工作方法——理解使用者、反覆迭代、專注核心價值——應用在自己的內容事業上，最終打造出一個影響數百萬科技人的平台。對於任何想在產品、成長或創作領域有所建樹的人來說，他既是老師，也是最好的案例。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>Naval Ravikant：在矽谷談財富，也談內心的平靜</title>
+      <link>https://jinchen0316.github.io/article/naval-ravikant/</link>
+      <pubDate>Sat, 26 Dec 2026 15:21:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/naval-ravikant/</guid>
+      <description>
+        
+        
+        &lt;p&gt;在矽谷，談論如何致富的人很多，談論如何快樂的人也不少，但能同時把這兩件事講得清楚、而且讓人願意反覆咀嚼的人，並不多見。Naval Ravikant 正是其中之一。他是創業家、天使投資人、AngelList 的共同創辦人，也是一位在網路上以簡短語句引發廣泛討論的思想者。他的觀點被整理成書、被製成無數筆記與影片，影響了一整代的創業者與上班族。&lt;/p&gt;
+&lt;h2&gt;從移民少年到矽谷創業家&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;從移民少年到矽谷創業家&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%be%9e%e7%a7%bb%e6%b0%91%e5%b0%91%e5%b9%b4%e5%88%b0%e7%9f%bd%e8%b0%b7%e5%89%b5%e6%a5%ad%e5%ae%b6&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Naval 於 1974 年出生於印度新德里，童年時隨家人移民美國，在紐約皇后區長大。家境並不寬裕，他曾提到自己大量的時間都泡在圖書館裡，書本成為他認識世界的主要窗口。後來他考進紐約知名的史岱文森高中（Stuyvesant High School），之後在達特茅斯學院（Dartmouth College）攻讀電腦科學與經濟學。&lt;/p&gt;
+&lt;p&gt;畢業後他投入矽谷，1999 年共同創辦了消費者評論網站 Epinions。這段經歷並不全然美好：公司後來與其他企業合併，創辦團隊認為自己在交易中權益受損，進而與投資方對簿公堂。這次經驗讓他深刻體會到創業者在資本遊戲中的弱勢，也埋下了日後創辦 AngelList 的種子。&lt;/p&gt;
+&lt;h2&gt;AngelList：讓創業者擁有更多籌碼&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;angellist讓創業者擁有更多籌碼&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#angellist%e8%ae%93%e5%89%b5%e6%a5%ad%e8%80%85%e6%93%81%e6%9c%89%e6%9b%b4%e5%a4%9a%e7%b1%8c%e7%a2%bc&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2007 年，Naval 與 Babak Nivi 開設部落格 Venture Hacks，向創業者解釋投資條款、估值與談判技巧，試圖拉平創業者與創投之間的資訊落差。2010 年，這個理念發展成 AngelList——一個連結新創公司與天使投資人的平台。AngelList 後來推出的「Syndicates」等機制，讓一般投資人也能跟隨經驗豐富的領投人參與早期投資，大幅降低了創投的門檻。&lt;/p&gt;
+&lt;p&gt;作為天使投資人，Naval 也早早押注了許多後來家喻戶曉的公司，例如 Twitter 與 Uber。不過，真正讓他的名字走出科技圈的，並不是這些投資成績，而是一串推文。&lt;/p&gt;
+&lt;h2&gt;〈如何致富（而不靠運氣）〉&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;如何致富而不靠運氣&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%a6%82%e4%bd%95%e8%87%b4%e5%af%8c%e8%80%8c%e4%b8%8d%e9%9d%a0%e9%81%8b%e6%b0%a3&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2018 年，Naval 在 Twitter 上發表了一串名為「How to Get Rich (without getting lucky)」的推文。短短數十則推文，濃縮了他對財富的理解，迅速在網路上爆紅。其中幾個核心概念，至今仍被廣泛引用：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;追求財富，而非金錢或地位：財富是在你睡覺時仍能為你賺錢的資產；金錢只是轉移財富的工具，而地位是零和的排名遊戲。&lt;/li&gt;
+&lt;li&gt;專屬知識（Specific Knowledge）：那些無法透過訓練輕易複製、往往源自個人天賦與好奇心的知識。對你來說像玩，對別人來說像工作。&lt;/li&gt;
+&lt;li&gt;槓桿（Leverage）：傳統的槓桿是人力與資本，而新時代的槓桿是程式碼與媒體——它們複製的邊際成本幾乎為零，且不需要任何人的許可。&lt;/li&gt;
+&lt;li&gt;承擔責任（Accountability）：願意以自己的名字承擔風險的人，社會也會回報以信任、聲譽與更大的槓桿。&lt;/li&gt;
+&lt;li&gt;與長期的人玩長期的遊戲：財富、人際關係與知識，所有的回報都來自複利。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;這套框架之所以引起共鳴，是因為它打破了「努力工作就會致富」的單純想像。Naval 指出，出賣時間永遠無法讓人真正富有；關鍵在於擁有股權、找到自己的專屬知識，並善用可以無限放大的槓桿。在一個人人都能寫程式、做內容的時代，這番話給了許多普通人一條看得見的路。&lt;/p&gt;
+&lt;h2&gt;快樂是一種可以練習的技能&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;快樂是一種可以練習的技能&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%bf%ab%e6%a8%82%e6%98%af%e4%b8%80%e7%a8%ae%e5%8f%af%e4%bb%a5%e7%b7%b4%e7%bf%92%e7%9a%84%e6%8a%80%e8%83%bd&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;如果 Naval 只談財富，他或許只是另一位成功的投資人。但他思想中更獨特的一面，是對快樂與內在平靜的探索。他深受斯多葛哲學、佛學與各種冥想傳統的影響，認為快樂並非外在成就的副產品，而是一種可以透過練習培養的技能，就像健身或學習語言一樣。&lt;/p&gt;
+&lt;p&gt;他有一個常被引用的觀點：欲望，就像是你與自己簽下的一份契約，約定在得到想要的東西之前都不快樂。因此，他主張謹慎挑選自己的欲望，一次只專注於一件真正重要的事。他也談閱讀的重要性——與其追逐最新的資訊，不如反覆閱讀經典與基礎科學，打造穩固的思考根基。&lt;/p&gt;
+&lt;p&gt;在他看來，致富與快樂並不衝突，反而是互補的兩個課題：財富解決的是物質層面的問題，讓人擁有時間與自由；但若沒有內在的平靜，再多的財富也無法帶來滿足。&lt;/p&gt;
+&lt;h2&gt;《納瓦爾寶典》與持續的影響力&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;納瓦爾寶典與持續的影響力&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b4%8d%e7%93%a6%e7%88%be%e5%af%b6%e5%85%b8%e8%88%87%e6%8c%81%e7%ba%8c%e7%9a%84%e5%bd%b1%e9%9f%bf%e5%8a%9b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2020 年，作家 Eric Jorgenson 將 Naval 多年來在推文、Podcast 與訪談中的言論整理成《The Almanack of Naval Ravikant》（中文版譯為《納瓦爾寶典》）。這本書分為「財富」與「快樂」兩大部分，並以免費電子書的形式廣為流傳，成為許多人的案頭書。Naval 本人也經營 Podcast，以極度精簡的方式討論財富、幸福與人生選擇。&lt;/p&gt;
+&lt;p&gt;他的表達方式本身就是一種示範：短句、去除修飾、直指核心。這種風格讓他的觀點極易傳播，也讓讀者能在幾秒內讀完一句話，卻花上好幾年去理解它。&lt;/p&gt;
+&lt;h2&gt;結語：一位矽谷哲學家的啟示&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語一位矽谷哲學家的啟示&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e%e4%b8%80%e4%bd%8d%e7%9f%bd%e8%b0%b7%e5%93%b2%e5%ad%b8%e5%ae%b6%e7%9a%84%e5%95%9f%e7%a4%ba&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Naval Ravikant 的魅力，在於他把看似對立的兩件事——積極地創造財富，與平靜地面對內心——放進同一套人生哲學中。他告訴我們，致富不必靠運氣，而是靠判斷力、專屬知識與槓桿；他也提醒我們，快樂不必等到「有一天」，而是此刻就能開始練習的選擇。&lt;/p&gt;
+&lt;p&gt;在這個焦慮與機會並存的時代，Naval 的思想或許無法提供所有答案，但它提供了一個清晰的起點：認識自己、建立長期的價值，並在追求的路上，別忘了照顧好自己的心。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>Elad Gil：矽谷最具影響力的「一人創投」</title>
+      <link>https://jinchen0316.github.io/article/elad-gil/</link>
+      <pubDate>Sat, 26 Dec 2026 15:20:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/elad-gil/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從 Google、Twitter 到 AI 時代的關鍵押注者&lt;/strong&gt;&lt;/p&gt;
+&lt;h2&gt;前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;前言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在矽谷，大多數頂尖投資人背後都有一家龐大的創投機構、一整個合夥人團隊與分析師。Elad Gil 卻是少見的例外：他幾乎以個人身分運作，卻投出了 Airbnb、Stripe、Figma、Coinbase、Anduril、Perplexity 等一連串重量級公司，並在 AI 浪潮中及早押注 OpenAI 與 Anthropic。Forbes 在 2026 年 Midas List 中將他排名第 6，《Forbes》形容他是最多產的「單人創投投資人」之一。&lt;/p&gt;
+&lt;p&gt;他的故事，結合了科學家的嚴謹、創業者的實戰經驗，以及長期寫作所累積的思想影響力。&lt;/p&gt;
+&lt;h2&gt;從生物學博士到科技創業者&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;從生物學博士到科技創業者&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%be%9e%e7%94%9f%e7%89%a9%e5%ad%b8%e5%8d%9a%e5%a3%ab%e5%88%b0%e7%a7%91%e6%8a%80%e5%89%b5%e6%a5%ad%e8%80%85&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Elad Gil 的學術背景並非資訊工程，而是生命科學。他在加州大學聖地牙哥分校攻讀生物與數學，之後取得麻省理工學院（MIT）生物學博士學位。這段訓練讓他習慣以假設、驗證與數據來思考問題，也為他日後跨足基因檢測與醫療領域埋下伏筆。&lt;/p&gt;
+&lt;p&gt;離開學術界後，他加入 Google，參與行動產品與 Google Maps 等早期行動策略，並涉入公司併購相關工作。在 Google 高速成長的階段，他親身觀察到一家公司如何從新創規模擴張為全球巨頭，這成為他日後最核心的專業：協助公司度過「高速成長期」。&lt;/p&gt;
+&lt;h2&gt;創業與 Twitter 時期&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;創業與-twitter-時期&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%89%b5%e6%a5%ad%e8%88%87-twitter-%e6%99%82%e6%9c%9f&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2008 年前後，Gil 創辦了 Mixer Labs，開發地理位置相關的開發者工具。公司於 2009 年被 Twitter 收購，他隨之加入 Twitter，擔任企業策略副總裁，參與 Twitter 早期的地理位置功能、併購與擴張規劃。當時的 Twitter 正處於用戶與組織都急速膨脹的階段，這段經歷讓他對招募、組織設計與規模化管理的難題有了第一手理解。&lt;/p&gt;
+&lt;p&gt;2013 年，他與夥伴共同創辦 Color Genomics（後更名為 Color Health），以平價基因檢測起家，逐步拓展到大規模的公共衛生與癌症篩檢服務。這家公司體現了他把科學背景與科技產品結合的興趣。近年，他也參與共同創立 Brain Co. 等新事業，持續在創業者與投資人兩種身分之間切換。&lt;/p&gt;
+&lt;h2&gt;投資風格：專注、集中、陪伴高速成長&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;投資風格專注集中陪伴高速成長&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%8a%95%e8%b3%87%e9%a2%a8%e6%a0%bc%e5%b0%88%e6%b3%a8%e9%9b%86%e4%b8%ad%e9%99%aa%e4%bc%b4%e9%ab%98%e9%80%9f%e6%88%90%e9%95%b7&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Elad Gil 的投資路徑頗具特色。他早期以天使投資人身分出手，之後逐漸轉向投資已找到產品市場契合（product-market fit）、正要進入爆發成長的公司。他相信，真正決定一家公司成敗的關鍵，往往在於它能否在用戶與營收快速擴張時，同時把組織、文化與管理系統搭建起來。&lt;/p&gt;
+&lt;p&gt;他所累積的投資組合涵蓋金融科技、企業軟體、國防科技與人工智慧等領域。根據 Dealroom 2026 年的統計，他名列天使投資人前 1%，有 60 筆種子投資的公司估值達到 1 億美元以上；他也曾在 2023 年為第三支基金募集超過 10 億美元。對一位幾乎獨立作業的投資人而言，這樣的資金規模與命中率相當罕見。&lt;/p&gt;
+&lt;p&gt;進入 2026 年，他的投資重心明顯集中在 AI 基礎設施與應用層，例如 AI 客服公司 Decagon、AI 法律平台 Harvey、AI 評測工具 Braintrust，以及 Applied Compute、Method Security 等新興公司，同時也跨足航太與國防領域。&lt;/p&gt;
+&lt;h2&gt;思想領袖：《High Growth Handbook》與部落格&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;思想領袖high-growth-handbook與部落格&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%80%9d%e6%83%b3%e9%a0%98%e8%a2%96high-growth-handbook%e8%88%87%e9%83%a8%e8%90%bd%e6%a0%bc&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;除了投資，Gil 也以寫作聞名。2018 年出版的《High Growth Handbook》（中文常譯為《高成長手冊》）彙整了他與 Reid Hoffman、Marc Andreessen、Patrick Collison 等科技領袖的訪談，系統化地討論 CEO 角色、董事會管理、招募高階主管、組織擴張與併購等主題，至今仍是許多新創創辦人的案頭書。&lt;/p&gt;
+&lt;p&gt;他的個人部落格同樣深受矽谷關注。他擅長以簡潔的框架剖析市場結構，例如討論 AI 市場中哪些層級會由大型公司壟斷、哪些層級仍留有新創空間。2026 年 12 月，他發表〈AI 10X in 2027〉一文，預測 AI 能力將在 2027 年大幅加速，並指出「代理人群」（agent swarms）將成為科技公司的常態運作方式，引發廣泛討論。&lt;/p&gt;
+&lt;h2&gt;給創業者與投資人的啟示&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;給創業者與投資人的啟示&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%a6%e5%89%b5%e6%a5%ad%e8%80%85%e8%88%87%e6%8a%95%e8%b3%87%e4%ba%ba%e7%9a%84%e5%95%9f%e7%a4%ba&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;回顧 Elad Gil 的職涯，可以歸納出幾個值得借鏡的特點：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;跨領域背景是優勢：生物學訓練讓他以科學方法審視市場，也讓他能看懂醫療與生技等專業領域。&lt;/li&gt;
+&lt;li&gt;實戰經驗帶來信任：曾在 Google 與 Twitter 經歷高速成長，使他能為創辦人提供具體、可執行的建議。&lt;/li&gt;
+&lt;li&gt;專注於「成長階段」的難題：他不只挑選好公司，更擅長協助公司跨越規模化的組織門檻。&lt;/li&gt;
+&lt;li&gt;以寫作建立影響力：持續公開分享框架與觀點，使他成為創辦人主動尋求的合作對象。&lt;/li&gt;
+&lt;li&gt;及早辨識典範轉移：從行動網路、金融科技到生成式 AI，他屢次在趨勢成形前就下注。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在由大型機構主導的創投世界裡，Elad Gil 證明了一位兼具科學素養、營運經驗與清晰思考的個人，同樣能深刻影響科技產業的走向。隨著 AI 進入加速期，他的投資判斷與公開論述，勢必仍將是觀察矽谷下一步的重要指標。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>Lauren Tan：從 React Compiler 到 AI 代理工程的工程師</title>
+      <link>https://jinchen0316.github.io/article/lauren-tan/</link>
+      <pubDate>Sat, 26 Dec 2026 15:19:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/lauren-tan/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;人物介紹｜網名 poteto&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;在前端工程圈，「poteto」這個名字並不陌生。這是 Lauren Tan 在 GitHub 與 X 上使用的帳號，唸起來就像英文的「potato」。她是 React Compiler 核心團隊成員，曾任職於 Netflix、Meta 與 Cursor，近年則把重心轉向 AI 代理（agent）工程。她的職涯橫跨金融、產品工程、技術管理與編譯器研究，是一位少見同時具備管理經驗與深度技術功力的工程師。&lt;/p&gt;
+&lt;h2&gt;非典型的起點&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;非典型的起點&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e9%9d%9e%e5%85%b8%e5%9e%8b%e7%9a%84%e8%b5%b7%e9%bb%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Lauren Tan 的正式學歷背景是金融，而非電腦科學。然而她很早就投入科技、設計與商業的交會地帶，累積了十多年的經驗。職涯初期，她曾在 DockYard、Homely.com.au 與 Everperform 等公司擔任工程師，同時積極參與開源社群，維護多個廣受使用的 JavaScript 與 Elixir 函式庫。&lt;/p&gt;
+&lt;p&gt;她也發起了開源清單「Hiring Without Whiteboards」，整理不以白板考題面試工程師的公司，反映她對工程文化與招聘公平性的長期關注。&lt;/p&gt;
+&lt;h2&gt;Netflix：從工程師到管理者&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;netflix從工程師到管理者&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#netflix%e5%be%9e%e5%b7%a5%e7%a8%8b%e5%b8%ab%e5%88%b0%e7%ae%a1%e7%90%86%e8%80%85&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在 Netflix，她任職於 UI 工程部門，參與為內容製作工作室（content studio）打造工具，並擔任技術主管與工程經理。這段經歷讓她熟悉大型組織中的前端架構，也奠定她日後在技術與管理角色之間自如切換的基礎。&lt;/p&gt;
+&lt;h2&gt;Meta：六年的 React 歲月&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;meta六年的-react-歲月&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#meta%e5%85%ad%e5%b9%b4%e7%9a%84-react-%e6%ad%b2%e6%9c%88&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2020 年 3 月，Lauren Tan 加入 Meta，在 React 團隊度過約六年。她的 Meta 生涯大致可分為三個階段：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;2020–2021 年：以資深工程師身份主導 React Server Components 在 Meta 內部的原型開發，並為 Relay 的編譯器與執行環境加入相關支援。&lt;/li&gt;
+&lt;li&gt;2021–2022 年：轉任工程經理，帶領並支援 React 團隊。&lt;/li&gt;
+&lt;li&gt;2022–2026 年：重返個人貢獻者角色，投入 React Compiler 的開發。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;在 React Compiler 上，她參與了編譯器內部表示的重寫，將分析方式從語句層級推進到以自訂控制流程圖（CFG）為基礎的表達式層級，並涉及 SSA、提升（hoisting）、驗證、eslint-plugin-react-compiler 與實驗性的編譯器 LSP 等工作，也負責了開源釋出。&lt;/p&gt;
+&lt;p&gt;React Compiler 是一個建置期工具，能自動為 React 元件進行記憶化（memoization），並檢查程式是否符合 React 的規則。它於 2024 年 10 月 21 日發布 Beta 版，並於 2025 年 10 月 7 日推出 1.0 穩定版；Lauren Tan 與 Joe Savona、Mofei Zhang 共同撰寫了 1.0 的發布文章。她也曾在 React Conf 2024 發表 React Compiler 相關演講。&lt;/p&gt;
+&lt;h2&gt;轉向 AI 代理工程&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;轉向-ai-代理工程&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e8%bd%89%e5%90%91-ai-%e4%bb%a3%e7%90%86%e5%b7%a5%e7%a8%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2026 年 3 月中，她離開 Meta，加入 AI 程式編輯器公司 Cursor 擔任技術人員（Member of Technical Staff），據她的公開資料，她在那裡參與推出了 Cursor 3 與 Grok Bot。目前她以首席工程師（Principal Engineer）身份在 xAI／SpaceXAI 開發 Grok Bot，打造能接手任務、自動化工作的 AI 代理。&lt;/p&gt;
+&lt;p&gt;她也以 MIT 授權開源了 pstack，這是一套收錄約 60 個代理技能（agent skills）的工作流程集合，放在 cursor/plugins 專案中，將她自己與 AI 代理協作的方法整理成可重複使用的工具。&lt;/p&gt;
+&lt;h2&gt;核心理念：先建立信任，再擴大規模&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;核心理念先建立信任再擴大規模&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%a0%b8%e5%bf%83%e7%90%86%e5%bf%b5%e5%85%88%e5%bb%ba%e7%ab%8b%e4%bf%a1%e4%bb%bb%e5%86%8d%e6%93%b4%e5%a4%a7%e8%a6%8f%e6%a8%a1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Lauren Tan 在 AI 代理工程上的觀點，與她多年編譯器經驗一脈相承。她主張把約束盡可能「往上推」：凡是能由型別系統、編譯器、lint 規則或單元測試強制執行的事，就不應只寫在給代理的文字提示裡。冗長的提示文字被她視為一種技術債，文字說明只是最後手段。&lt;/p&gt;
+&lt;p&gt;她甚至提出，程式語言的選擇本身就是一種「代理的框架」（agent harness）：越嚴格的編譯器，越能自動攔截代理犯下的錯誤。她預測 2027 年將出現一波新語言、驗證工具與軟體重寫的浪潮。她曾分享，團隊花了約六個月建立 lint 規則、驗證機制與架構，才足以讓代理穩定地交付數以千計的 pull request。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;從金融背景出發，經歷 Netflix 的管理歷練、Meta 的 React 編譯器研究，再到 AI 代理的前線，Lauren Tan 的職涯貫穿著同一條主線：用工具與系統去保證品質，而不是依賴人或模型的自覺。在 AI 正在改寫軟體開發方式的當下，她的經驗為「如何讓代理寫出值得信賴的程式」提供了一套務實而具體的答案。&lt;/p&gt;
+&lt;h3&gt;參考資料&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;參考資料&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%8f%83%e8%80%83%e8%b3%87%e6%96%99&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;React 官方部落格：React Compiler Beta Release（2024）、React Compiler v1.0（2025）&lt;/li&gt;
+&lt;li&gt;QCon San Francisco 2018 講者介紹&lt;/li&gt;
+&lt;li&gt;Cosign 個人資料頁、Turing Post 訪談、DEV Community 關於 pstack 的文章&lt;/li&gt;
+&lt;/ul&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>不無聊的樂觀主義者：Packy McCormick</title>
+      <link>https://jinchen0316.github.io/article/packy-mccormick/</link>
+      <pubDate>Sat, 26 Dec 2026 15:18:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/packy-mccormick/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;一位把科技分析寫成故事、把投資寫成信念的寫作者&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;在充斥著冷硬數據與艱澀術語的科技評論世界裡，Packy McCormick 是一個異數。他的電子報《Not Boring》正如其名，標語是「科技策略、分析與哲學，但不無聊」。他用輕鬆、親切甚至帶點玩笑的口吻，拆解企業策略、產業趨勢與前沿科技，讓大量原本不會閱讀商業分析的人，也願意花半小時讀完一篇萬字長文。&lt;/p&gt;
+&lt;h2&gt;從疫情中誕生的電子報&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;從疫情中誕生的電子報&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%be%9e%e7%96%ab%e6%83%85%e4%b8%ad%e8%aa%95%e7%94%9f%e7%9a%84%e9%9b%bb%e5%ad%90%e5%a0%b1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;《Not Boring》誕生於 2020 年疫情期間。當時 Packy 離開科技新創的工作，開始在 Substack 上定期寫作。他的文章以「深度剖析」（Deep Dive）見長，一篇文章往往完整梳理一家公司的商業模式、競爭優勢與未來可能性。憑藉清晰的框架、大量的圖表與幽默的文風，訂閱人數在短短數年內快速成長，使《Not Boring》成為科技圈最具影響力的獨立刊物之一。&lt;/p&gt;
+&lt;p&gt;他的成功也揭示了創作者經濟的潛力：一個人、一個電子報平台，就能建立足以與傳統媒體抗衡的讀者群。他早期採用的「贊助式深度分析」模式，與企業合作撰寫內容並公開揭露合作關係，也成為許多獨立寫作者參考的營收模式。&lt;/p&gt;
+&lt;h2&gt;從寫作者到投資人&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;從寫作者到投資人&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%be%9e%e5%af%ab%e4%bd%9c%e8%80%85%e5%88%b0%e6%8a%95%e8%b3%87%e4%ba%ba&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;寫作帶來的影響力，自然延伸到投資領域。Packy 創立了創投基金 Not Boring Capital，投資他在寫作中看好的新創公司。這種「寫作者兼投資人」的身份讓他的觀點更具份量：他不只是旁觀評論，而是真正把資金押注在自己相信的未來上。&lt;/p&gt;
+&lt;p&gt;在投資主題上，他特別關注所謂的「垂直整合者」（Vertical Integrators）——那些結合軟體、硬體與實體營運，直接挑戰傳統產業巨頭的公司，橫跨能源、國防、太空、製造與生物科技等領域。這套論述後來也成為《Not Boring》網站上一個獨立的專欄分類。&lt;/p&gt;
+&lt;h2&gt;每週一劑樂觀&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;每週一劑樂觀&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%af%8f%e9%80%b1%e4%b8%80%e5%8a%91%e6%a8%82%e8%a7%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Packy 最鮮明的標籤，或許是他毫不掩飾的科技樂觀主義。他長期經營的專欄〈Weekly Dose of Optimism〉（每週一劑樂觀），每週整理科學突破、新創進展與工程奇蹟。到了 2026 年，這個專欄已累積超過兩百期，從抗癌新藥、核能、機器人到太空探索，提醒讀者：在悲觀的新聞標題之外，世界其實正在以驚人的速度變好。&lt;/p&gt;
+&lt;p&gt;這種樂觀並非天真。在 2026 年 7 月的文章〈AI is Oil, Not God〉中，他主張 AI 更像石油這類強大但可被商品化的資源，而非無所不能的神祇，並表示自己相信市場勝過「鬼故事」。他支持開放權重模型、反對過度的預防原則，立場鮮明，也因此常引發討論與辯論。&lt;/p&gt;
+&lt;h2&gt;2026 年：不無聊的新篇章&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;2026-年不無聊的新篇章&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#2026-%e5%b9%b4%e4%b8%8d%e7%84%a1%e8%81%8a%e7%9a%84%e6%96%b0%e7%af%87%e7%ab%a0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2026 年初，Packy 推出了《Not Boring》的第一個付費產品「not boring world」，加倍投入文字寫作，並強調原本免費提供的內容將維持免費。這一年他的寫作題材依舊廣泛：從探討 AI 投資回報的〈Return on Tokens〉、反思資訊價值的〈Costless Sacrifice〉，到在演講中闡述「差異化是一種道德義務」的〈Riding the Leopard〉，以及回顧百年汽車產業興衰的〈The Shape of Cars to Come〉。他也越來越常與創辦人或專家共同撰文，讓第一線實踐者的觀點直接進入讀者視野。&lt;/p&gt;
+&lt;h2&gt;為什麼值得關注&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;為什麼值得關注&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%82%ba%e4%bb%80%e9%ba%bc%e5%80%bc%e5%be%97%e9%97%9c%e6%b3%a8&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Packy McCormick 的意義，不只在於他寫了哪些公司或投了哪些新創，而在於他示範了一種新的知識工作方式：以真誠的好奇心理解世界，以易讀的文字分享洞見，再以真金白銀為自己的信念背書。在一個習慣唱衰未來的時代，他堅持提出另一個問題——如果事情變得更好，會是什麼樣子？&lt;/p&gt;
+&lt;p&gt;對於想理解科技產業走向、或單純想在資訊洪流中找到一點希望的讀者而言，《Not Boring》或許正是那份「不無聊」的解藥。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>Boris Cherny：讓 AI 寫程式的工程師</title>
+      <link>https://jinchen0316.github.io/article/boris-cherny/</link>
+      <pubDate>Sat, 26 Dec 2026 15:17:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/boris-cherny/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從 TypeScript 作者到 Claude Code 之父&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;在 2025 至 2026 年的 AI 浪潮中，很少有一款開發工具像 Claude Code 一樣，同時改變了工程師的日常工作與一家 AI 公司的發展軌跡。站在這款產品背後的人，是現年 35 歲的工程師 Boris Cherny。他不只打造了一個工具，更親身示範了「人類與 AI 一起寫軟體」可以走到多遠。&lt;/p&gt;
+&lt;h2&gt;從 Meta 到 Anthropic&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;從-meta-到-anthropic&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%be%9e-meta-%e5%88%b0-anthropic&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在加入 Anthropic 之前，Cherny 於 2017 年 11 月至 2024 年 8 月任職於 Meta，最終成為首席軟體工程師（Principal Software Engineer）。他同時也是 2019 年出版的技術書籍《Programming TypeScript》的作者，在前端與型別系統社群中早已小有名氣。&lt;/p&gt;
+&lt;p&gt;來到 Anthropic 後，他在 2024 年動手打造了 Claude Code，並長期領導這項產品。到了 2026 年 11 月，他的職稱已轉為 Anthropic 的應用部門負責人（Head of Applications）。&lt;/p&gt;
+&lt;h2&gt;Claude Code 的誕生與崛起&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;claude-code-的誕生與崛起&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#claude-code-%e7%9a%84%e8%aa%95%e7%94%9f%e8%88%87%e5%b4%9b%e8%b5%b7&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Claude Code 的核心理念很直接：讓模型進入開發者既有的環境，閱讀程式碼庫、使用工具、修改程式，並檢查結果。它在 2025 年 2 月推出後，迅速在矽谷的工程師與非工程師之間走紅，也讓 Anthropic 在職場應用市場取得了早期的立足點。&lt;/p&gt;
+&lt;p&gt;這款工具對 Anthropic 內部的影響同樣驚人。Cherny 表示，Claude Code 剛推出時，Claude 撰寫的程式碼只占公司合併程式碼的個位數百分比；如今這個比例已接近百分之百。Anthropic 甚至只用了 10 天，就以 Claude Code 打造出另一款產品 Claude Cowork——其構想正是來自 Cherny 觀察到許多人把 Claude Code 用在非技術工作上。&lt;/p&gt;
+&lt;h2&gt;工作方式的演變&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;工作方式的演變&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%b7%a5%e4%bd%9c%e6%96%b9%e5%bc%8f%e7%9a%84%e6%bc%94%e8%ae%8a&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Cherny 樂於公開分享自己的工作流程，也幾乎每週在 X 上回覆使用者的問題。2026 年 1 月，他曾表示自己的設定「出奇地樸素」，強調 Claude Code 開箱即用、沒有唯一正確的用法。當時他會在終端機中同時開啟多個 Claude 工作階段，先以規劃模式（plan mode）擬好計畫，再讓模型一次完成實作。&lt;/p&gt;
+&lt;p&gt;不到一年後，他的做法已大幅改變。在 2026 年 12 月分享的 12 個使用習慣中，他提到自己約 95% 的工作都在 Projects 功能中完成，並且幾乎全部在雲端執行、預設開啟自動模式。他會交給 Claude 更大的任務，並安排每週例行工作，例如刪除無用程式碼、修復不穩定的測試、加速建置與更新文件。當 Claude 做出錯誤判斷時，他會反問：Claude 缺少了什麼脈絡，才沒能做得更好？&lt;/p&gt;
+&lt;h2&gt;「軟體奇點」的主張&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;軟體奇點的主張&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e8%bb%9f%e9%ab%94%e5%a5%87%e9%bb%9e%e7%9a%84%e4%b8%bb%e5%bc%b5&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2026 年底，Cherny 提出了一個引人注目的觀點：軟體已經進入「奇點」——也就是開發軟體的速度，已經快過人類規劃該做什麼的速度。他認為，如今一位產品工程師的產出，可以相當於幾年前 10 到 100 位工程師。與傳統奇點理論不同的是，這個版本並不需要比人類更聰明的機器，只需要 AI 能比人類更快地把想法變成可運作的軟體。&lt;/p&gt;
+&lt;p&gt;這個轉變也反映在團隊的運作上。Claude Code 團隊早期會制定六個月的產品路線圖，如今則改為持續迭代，把重心放在「接下來要做什麼」。Cherny 自己也表示，他已超過一年沒有親手寫過一行程式碼。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Boris Cherny 的故事，某種程度上就是 AI 輔助開發這幾年的縮影：從工程師手動撰寫每一行程式碼，到 AI 處理大部分實作、審查與維護，而人類的角色轉向定義問題、提供脈絡與判斷方向。對他而言，限制已不再是程式碼本身，而是我們能想像出什麼。無論你是否完全認同他的觀點，他的實踐都為「未來的軟體工程會是什麼樣子」提供了一個最前線的答案。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>John Schulman：讓 AI 學會「與人對齊」的強化學習先驅</title>
+      <link>https://jinchen0316.github.io/article/john-schulman/</link>
+      <pubDate>Sat, 26 Dec 2026 15:16:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/john-schulman/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從 TRPO、PPO 到 ChatGPT，再到 Thinking Machines Lab 的研究旅程&lt;/strong&gt;&lt;/p&gt;
+&lt;h2&gt;前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;前言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在當代人工智慧的發展史上，有些名字因為公開演講與商業決策而廣為人知，有些名字則深藏在演算法與論文之中，卻影響了整個產業的走向。John Schulman 屬於後者。他是 OpenAI 的共同創辦人之一，提出了強化學習領域最廣為使用的演算法 TRPO 與 PPO，並帶領團隊完成讓 ChatGPT 得以「聽懂人話」的後訓練（post-training）工作。如今，他擔任 Mira Murati 所領導的 Thinking Machines Lab 首席科學家，持續思考一個核心問題：如何讓強大的 AI 系統真正為人所用、與人類的意圖保持一致。&lt;/p&gt;
+&lt;h2&gt;早年與學術養成&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;早年與學術養成&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%97%a9%e5%b9%b4%e8%88%87%e5%ad%b8%e8%a1%93%e9%a4%8a%e6%88%90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Schulman 生於 1987 或 1988 年，在紐約長島的 Great Neck 長大。他在加州理工學院（Caltech）攻讀物理，打下扎實的數學與科學基礎。之後他進入加州大學柏克萊分校攻讀博士，起初對神經科學感興趣，後來轉向機器學習與機器人學，師從強化學習與機器人領域的重要學者 Pieter Abbeel。&lt;/p&gt;
+&lt;p&gt;在柏克萊期間，他的研究聚焦於一個看似簡單卻極其困難的問題：如何讓智慧體透過試誤，穩定且有效率地學會複雜的行為。這段時期的成果，日後成為深度強化學習的基石。&lt;/p&gt;
+&lt;h2&gt;TRPO 與 PPO：改寫強化學習的演算法&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;trpo-與-ppo改寫強化學習的演算法&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#trpo-%e8%88%87-ppo%e6%94%b9%e5%af%ab%e5%bc%b7%e5%8c%96%e5%ad%b8%e7%bf%92%e7%9a%84%e6%bc%94%e7%ae%97%e6%b3%95&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2015 年，Schulman 與 Sergey Levine、Pieter Abbeel、Michael Jordan、Philipp Moritz 等人發表了「信任區域策略最佳化」（Trust Region Policy Optimization，TRPO）。傳統的策略梯度方法常因單次更新幅度過大而使訓練崩潰；TRPO 的核心想法是限制每次策略更新的「步伐」，讓新策略不至於偏離舊策略太遠，從而在理論上保證效能能穩定提升。同一時期，他也提出了廣義優勢估計（Generalized Advantage Estimation，GAE），有效降低了策略梯度估計的變異。&lt;/p&gt;
+&lt;p&gt;然而 TRPO 的計算相當繁複。2017 年，Schulman 在 OpenAI 與同事發表了「近端策略最佳化」（Proximal Policy Optimization，PPO）。PPO 以一個簡潔的「裁剪」（clipping）目標函數，近似達成 TRPO 的穩定效果，卻大幅簡化了實作。正因為簡單、穩健又容易調整，PPO 迅速成為業界與學界的預設選擇，從機器人控制、電玩 AI，到後來大型語言模型的人類回饋強化學習（RLHF），處處可見它的身影。&lt;/p&gt;
+&lt;h2&gt;OpenAI 歲月：從共同創辦到 ChatGPT&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;openai-歲月從共同創辦到-chatgpt&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#openai-%e6%ad%b2%e6%9c%88%e5%be%9e%e5%85%b1%e5%90%8c%e5%89%b5%e8%be%a6%e5%88%b0-chatgpt&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2015 年 12 月，Schulman 與 Sam Altman、Greg Brockman、Ilya Sutskever 等人共同創立 OpenAI。早期他主導強化學習研究，並參與建立 OpenAI Gym 等開放工具，讓研究者得以在統一的環境中比較演算法。&lt;/p&gt;
+&lt;p&gt;隨著語言模型規模不斷擴大，Schulman 的研究重心逐漸轉向「如何讓模型的行為符合人類期待」。他帶領的強化學習團隊將 RLHF 應用於語言模型：先由人類標註者比較模型的不同回答，訓練出一個「獎勵模型」，再以 PPO 等方法微調語言模型，使其更有幫助、更誠實、也更少產生有害內容。這條技術路線促成了 InstructGPT，並在 2022 年底以 ChatGPT 的形式問世，引爆了全球的生成式 AI 熱潮。Schulman 因此常被稱為「ChatGPT 的架構師」之一，不過他本人多次表示，這項成就屬於整個團隊。&lt;/p&gt;
+&lt;p&gt;2024 年 OpenAI 內部的對齊團隊經歷重組後，他也接手了更多與安全、對齊相關的研究責任。&lt;/p&gt;
+&lt;h2&gt;轉換跑道：Anthropic 與 Thinking Machines Lab&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;轉換跑道anthropic-與-thinking-machines-lab&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e8%bd%89%e6%8f%9b%e8%b7%91%e9%81%93anthropic-%e8%88%87-thinking-machines-lab&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2024 年 8 月，Schulman 宣布離開任職近九年的 OpenAI，加入 Anthropic。他公開表示，這個決定出於希望更深入投入 AI 對齊研究、回到第一線動手做研究，而非因為對 OpenAI 有所不滿。&lt;/p&gt;
+&lt;p&gt;然而這段經歷相當短暫。2025 年 2 月，他轉往前 OpenAI 技術長 Mira Murati 創辦的 Thinking Machines Lab，以共同創辦人身分出任首席科學家。這家新創自成立起便吸引了大批來自頂尖 AI 實驗室的研究人員，並獲得高額的種子輪融資。&lt;/p&gt;
+&lt;h2&gt;在 Thinking Machines 的工作&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;在-thinking-machines-的工作&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%9c%a8-thinking-machines-%e7%9a%84%e5%b7%a5%e4%bd%9c&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在 Thinking Machines，Schulman 延續了他對後訓練與強化學習的長期關注，但方向更強調「把客製化的能力交到使用者手上」。2025 年 9 月，實驗室發表研究文章〈LoRA Without Regret〉，探討低秩適應（LoRA）微調在何種條件下能媲美完整微調；同年 10 月，公司推出 Tinker——一個讓研究者與開發者能以較低門檻微調開放權重模型的 API。&lt;/p&gt;
+&lt;p&gt;2026 年，Thinking Machines 進入更活躍的階段。年初，技術長 Barret Zoph 離職回到 OpenAI，由 PyTorch 共同創造者 Soumith Chintala 接任技術長，Schulman 則續任首席科學家。7 月，公司發表題為〈The Future Worth Building Is Human〉的理念宣言，提出「互動模型」（interaction models）的概念，主張 AI 應延伸人類的意志與判斷，而非一味追求完全自主的代理人；同月也發布了首個開放權重模型 Inkling，之後陸續推出 Inkling Small 與 Inkling 2 Mini 等版本。&lt;/p&gt;
+&lt;p&gt;在公開場合，Schulman 對產業中「遞迴自我改進即將到來」的說法保持審慎態度，認為 AI 系統的改進仍需要人類提供的外部迴路與判斷。他也持續關注如何讓模型更誠實、更可靠地陳述事實——這與他早年投入 RLHF 的初衷一脈相承。&lt;/p&gt;
+&lt;h2&gt;研究風格與影響&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;研究風格與影響&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%a0%94%e7%a9%b6%e9%a2%a8%e6%a0%bc%e8%88%87%e5%bd%b1%e9%9f%bf&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;綜觀 Schulman 的研究生涯，可以看出幾個鮮明的特質。第一，他偏好簡潔而實用的方法：PPO 之所以普及，不在於理論最完美，而在於它「夠好用」。第二，他重視理論與工程之間的平衡，既能寫出嚴謹的數學推導，也親自投入大規模系統的實作。第三，他始終把「對齊」視為核心問題——從讓機器人穩定學習，到讓語言模型理解並遵循人類意圖，主軸從未改變。&lt;/p&gt;
+&lt;p&gt;他的貢獻也獲得廣泛肯定，包括入選《MIT Technology Review》的創新者名單，以及獲頒柏克萊加州大學的校友成就獎。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;有人說，Schulman 在短時間內從 OpenAI 到 Anthropic、再到 Thinking Machines，看似頻繁轉換跑道；但若細看他的研究，會發現他關心的問題其實從未改變：如何讓學習中的系統穩定進步，並讓它們的行為與人類的目標相符。在 AI 能力快速躍進的今天，這個問題比以往任何時候都更加重要，而 John Schulman 依然是這個領域中最值得關注的研究者之一。&lt;/p&gt;
+
+      </description>
+    </item>
     
     <item>
       <title>華爾街的定海神針：傑米・戴蒙（Jamie Dimon）</title>

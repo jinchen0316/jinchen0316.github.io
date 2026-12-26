@@ -15,6 +15,361 @@
     
     
     <item>
+      <title>Andrej Karpathy：把人工智慧講給所有人聽的工程師</title>
+      <link>https://jinchen0316.github.io/article/andrej-karpathy/</link>
+      <pubDate>Sat, 26 Dec 2026 15:24:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/andrej-karpathy/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從史丹佛課堂、OpenAI、Tesla 到 Anthropic，一位研究者兼教育者的軌跡&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;在當代人工智慧領域，很少有人能像 Andrej Karpathy 一樣，同時在頂尖研究、產業落地與公眾教育三個戰場都留下深刻印記。他是 OpenAI 的創始成員之一，曾領導 Tesla 自動駕駛的電腦視覺團隊，也是「vibe coding」一詞的發明者；但對無數工程師與學生而言，他最重要的身分或許是一位老師——一位願意從零開始、一行一行寫程式，把神經網路的奧祕拆解給所有人看的老師。&lt;/p&gt;
+&lt;h2&gt;早年與求學：從布拉提斯拉瓦到史丹佛&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;早年與求學從布拉提斯拉瓦到史丹佛&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%97%a9%e5%b9%b4%e8%88%87%e6%b1%82%e5%ad%b8%e5%be%9e%e5%b8%83%e6%8b%89%e6%8f%90%e6%96%af%e6%8b%89%e7%93%a6%e5%88%b0%e5%8f%b2%e4%b8%b9%e4%bd%9b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Karpathy 於 1986 年 10 月 23 日出生於捷克斯洛伐克的布拉提斯拉瓦（今斯洛伐克首都），十五歲時隨家人移居加拿大多倫多。他在多倫多大學取得電腦科學與物理學士學位，期間接觸到深度學習先驅 Geoffrey Hinton 的課程與研究，這段經歷成為他投身神經網路的起點。之後他在英屬哥倫比亞大學取得碩士，再進入史丹佛大學，師從李飛飛教授攻讀博士。&lt;/p&gt;
+&lt;p&gt;博士期間，他的研究聚焦於電腦視覺與自然語言的交會處，例如讓神經網路「看圖說話」、自動為影像產生描述文字。更具影響力的是，他與李飛飛共同設計並主講了史丹佛的 CS231n「卷積神經網路與視覺辨識」課程。這門課很快成為全球最受歡迎的深度學習入門課程之一，講義與錄影在網路上廣為流傳，培育了一整個世代的 AI 工程師。&lt;/p&gt;
+&lt;h2&gt;OpenAI 與 Tesla：從研究室走向真實世界&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;openai-與-tesla從研究室走向真實世界&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#openai-%e8%88%87-tesla%e5%be%9e%e7%a0%94%e7%a9%b6%e5%ae%a4%e8%b5%b0%e5%90%91%e7%9c%9f%e5%af%a6%e4%b8%96%e7%95%8c&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2015 年，Karpathy 成為 OpenAI 的創始研究成員之一，參與了這個後來改變整個產業的組織的早期建設。2017 年，他接受 Elon Musk 的邀請，出任 Tesla 人工智慧總監，負責 Autopilot 的電腦視覺系統。&lt;/p&gt;
+&lt;p&gt;在 Tesla 的五年間，他推動了以攝影機與神經網路為核心的「純視覺」自動駕駛路線，並建立起一套「資料引擎」：從龐大車隊蒐集真實路況、找出模型出錯的情境、標註後再回饋訓練，使系統不斷自我改進。這段經驗讓他深刻體會到，真正困難的往往不是模型架構，而是資料、基礎設施與長尾問題。2022 年他離開 Tesla，2023 年初短暫回到 OpenAI，並於 2024 年初再度離開。&lt;/p&gt;
+&lt;h2&gt;思想家：Software 2.0 與 Software 3.0&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;思想家software-20-與-software-30&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%80%9d%e6%83%b3%e5%ae%b6software-20-%e8%88%87-software-30&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Karpathy 擅長用簡潔的概念框架描述技術典範的轉移。2017 年，他發表〈Software 2.0〉一文，主張神經網路不只是一種工具，而是一種新的寫程式方式：工程師不再手寫每一條規則，而是準備資料、設定目標，讓最佳化演算法「寫出」程式的權重。&lt;/p&gt;
+&lt;p&gt;大型語言模型興起後，他進一步提出「Software 3.0」的說法——自然語言本身成了程式語言，提示詞就是程式。他那句「最熱門的新程式語言是英文」廣為流傳，精準捕捉了這個時代的轉變。&lt;/p&gt;
+&lt;h2&gt;教育者：Zero to Hero 與開源精神&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;教育者zero-to-hero-與開源精神&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%95%99%e8%82%b2%e8%80%85zero-to-hero-%e8%88%87%e9%96%8b%e6%ba%90%e7%b2%be%e7%a5%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;離開大公司後，Karpathy 把大量心力投入公開教學。他在 YouTube 上的「Neural Networks: Zero to Hero」系列，從只有百來行程式的自動微分引擎 micrograd 講起，一路帶觀眾親手實作語言模型，最後從零重建 GPT。他的開源專案如 nanoGPT、llm.c 與 nanochat，以極簡、可讀的程式碼示範如何訓練一個完整的語言模型，成為許多人理解 Transformer 的最佳教材。&lt;/p&gt;
+&lt;p&gt;他的教學風格有幾個鮮明特點：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;從零開始：不依賴高階框架，親手實作每個元件，讓學習者真正理解底層原理。&lt;/li&gt;
+&lt;li&gt;程式碼即講義：用最少、最乾淨的程式碼呈現核心概念。&lt;/li&gt;
+&lt;li&gt;誠實面對細節：不迴避訓練中的陷阱與除錯過程，展示真實的工程思維。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;2024 年 7 月，他創立 Eureka Labs，目標是打造「AI 原生」的學校，讓 AI 助教陪伴每位學生學習，首個規劃中的課程為 LLM101n。&lt;/p&gt;
+&lt;h2&gt;Vibe Coding 與 Agentic Engineering&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;vibe-coding-與-agentic-engineering&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#vibe-coding-%e8%88%87-agentic-engineering&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2025 年 2 月，Karpathy 在社群媒體上隨手創造了「vibe coding」一詞，描述一種完全順著感覺、讓 AI 生成程式碼而幾乎不看細節的開發方式。這個詞迅速爆紅，成為描述 AI 輔助程式設計的代名詞。&lt;/p&gt;
+&lt;p&gt;然而他本人對這股風潮保持清醒。2026 年春天在 Sequoia 的 AI Ascent 活動上，他明確區分了「vibe coding」與「agentic engineering」：前者是下提示然後祈禱，後者則強調規格設計、審查差異與建立評估迴圈。他也坦言，AI 生成的程式碼仍常顯得笨拙，若沒有人類把關，難以直接上線。同年他陸續發表了 autoresearch（讓 AI 代理自主執行模型訓練實驗的專案）與「LLM Wiki」（由語言模型持續維護個人知識庫的模式）等構想。&lt;/p&gt;
+&lt;h2&gt;新篇章：加入 Anthropic&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;新篇章加入-anthropic&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%96%b0%e7%af%87%e7%ab%a0%e5%8a%a0%e5%85%a5-anthropic&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2026 年 5 月 19 日，Karpathy 在 X 上宣布加入 Anthropic，進入由 Nick Joseph 領導的預訓練團隊，並將組建一支運用 Claude 來加速預訓練研究的新團隊。他表示，未來幾年大型語言模型前沿的發展將格外關鍵，因此選擇重返第一線研究。這也使他繼 John Schulman 之後，成為又一位加入 Anthropic 的 OpenAI 創始成員。&lt;/p&gt;
+&lt;h2&gt;結語：讓複雜變得可以理解&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語讓複雜變得可以理解&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e%e8%ae%93%e8%a4%87%e9%9b%9c%e8%ae%8a%e5%be%97%e5%8f%af%e4%bb%a5%e7%90%86%e8%a7%a3&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;回顧 Karpathy 的職涯，最一致的主線也許不是他待過哪家公司，而是他始終相信：再複雜的技術，都可以被拆解、被理解、被親手重建。在一個 AI 能力突飛猛進、多數人只能旁觀的時代，他堅持把黑盒子打開給大家看。無論他接下來在前沿研究中做出什麼成果，他留給世界最珍貴的資產之一，可能正是那些讓成千上萬人第一次真正「看懂」神經網路的課程與程式碼。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>Dan Koe：在 AI 時代重新定義「一人事業」的數位哲學家</title>
+      <link>https://jinchen0316.github.io/article/dan-koe/</link>
+      <pubDate>Sat, 26 Dec 2026 15:23:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/dan-koe/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從自由接案者到數百萬人追隨的創作者，他談的不只是賺錢，而是如何活出一個「屬於自己」的人生&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;如果你曾在 X（Twitter）、YouTube 或 Substack 上搜尋過「一人公司」、「個人品牌」或「創作者經濟」，你很可能已經看過 Dan Koe 這個名字。他留著一頭長髮、說話節奏緩慢，影片裡常是極簡的書房與一杯咖啡。他被許多人稱為「數位哲學家」——因為他把商業、寫作、心理學與哲學揉在一起，試圖回答一個古老又現代的問題：在一個快速變動的世界裡，一個普通人該如何找到方向，並靠自己的興趣過活？&lt;/p&gt;
+&lt;h2&gt;從平凡起點出發&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;從平凡起點出發&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%be%9e%e5%b9%b3%e5%87%a1%e8%b5%b7%e9%bb%9e%e5%87%ba%e7%99%bc&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Dan Koe 的故事之所以吸引人，是因為它的起點並不特別。他早年從自由接案做起，嘗試過各種網路賺錢的方式，也經歷過與室友擠在狹小公寓、對未來毫無把握的日子。他沒有名校背景、沒有創投資金，也沒有一支團隊。&lt;/p&gt;
+&lt;p&gt;他做的事情其實很單純：持續學習、持續寫作，並把自己學到的東西公開分享。隨著時間累積，這些內容替他吸引了大量讀者，最後演變成電子報 The Koe Letter、Podcast The Koe Cast、線上課程，以及一本名為《The Art of Focus》的書。他至今仍以「一人事業」的形式經營，這本身就是他理念最有力的證明。&lt;/p&gt;
+&lt;h2&gt;核心理念一：一人事業（One-Person Business）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;核心理念一一人事業one-person-business&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%a0%b8%e5%bf%83%e7%90%86%e5%bf%b5%e4%b8%80%e4%b8%80%e4%ba%ba%e4%ba%8b%e6%a5%adone-person-business&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Dan Koe 最廣為人知的概念是「一人事業」。他認為，網路與數位工具已經大幅降低了創業門檻，一個人只要擁有技能、觀點與一群信任他的受眾，就能建立一門可持續的生意，而不必經營傳統意義上的公司。&lt;/p&gt;
+&lt;p&gt;他的典型模式可以簡化為三個環節：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;內容：透過寫作與影片分享觀點，吸引對同樣問題感興趣的人。&lt;/li&gt;
+&lt;li&gt;受眾：以電子報等「自己擁有」的管道，與讀者建立長期關係，而不是只依賴演算法。&lt;/li&gt;
+&lt;li&gt;產品：把自己解決問題的經驗整理成數位產品、課程或服務，提供給需要的人。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;這套模式的關鍵不在於規模，而在於槓桿：用最少的人力與時間，創造最大的價值與自由。他常說自己每天只專注工作幾個小時，其餘時間留給閱讀、散步與思考。&lt;/p&gt;
+&lt;h2&gt;核心理念二：專注是這個時代最稀缺的資源&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;核心理念二專注是這個時代最稀缺的資源&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%a0%b8%e5%bf%83%e7%90%86%e5%bf%b5%e4%ba%8c%e5%b0%88%e6%b3%a8%e6%98%af%e9%80%99%e5%80%8b%e6%99%82%e4%bb%a3%e6%9c%80%e7%a8%80%e7%bc%ba%e7%9a%84%e8%b3%87%e6%ba%90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在《The Art of Focus》中，Dan Koe 把焦點從「如何賺錢」拉回到更根本的問題：你的注意力去了哪裡？他認為，現代人之所以感到迷惘，不是因為缺乏機會，而是因為注意力被無止盡的資訊、通知與他人的期待切割得支離破碎。&lt;/p&gt;
+&lt;p&gt;他主張，人應該先釐清自己真正想要的生活樣貌，再讓目標、習慣與工作圍繞它來設計。當一個人擁有清晰的願景，專注就不再是靠意志力硬撐的苦差事，而是自然而然的結果。&lt;/p&gt;
+&lt;h2&gt;核心理念三：寫作是最高槓桿的技能&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;核心理念三寫作是最高槓桿的技能&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%a0%b8%e5%bf%83%e7%90%86%e5%bf%b5%e4%b8%89%e5%af%ab%e4%bd%9c%e6%98%af%e6%9c%80%e9%ab%98%e6%a7%93%e6%a1%bf%e7%9a%84%e6%8a%80%e8%83%bd&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Dan Koe 一再強調，學會寫作會改變你的人生。對他來說，寫作不只是一種表達工具，更是一種思考工具——把模糊的想法寫下來，你才真正理解它。&lt;/p&gt;
+&lt;p&gt;他提出「內容生態系統」的概念：從一個核心想法出發，先寫成一篇深度長文，再拆解成社群貼文、短影片與 Podcast 段落，讓同一份思考在不同平台上反覆發揮價值。這也是他能以極小的時間投入，維持大量內容輸出的原因。&lt;/p&gt;
+&lt;h2&gt;面對 AI：品味與經驗才是護城河&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;面對-ai品味與經驗才是護城河&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e9%9d%a2%e5%b0%8d-ai%e5%93%81%e5%91%b3%e8%88%87%e7%b6%93%e9%a9%97%e6%89%8d%e6%98%af%e8%ad%b7%e5%9f%8e%e6%b2%b3&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;進入 2026 年，Dan Koe 的關注焦點明顯轉向 AI 對工作與創作的衝擊。他在電子報中直言，舊有的資訊型產品正在失效，因為 AI 讓每個人都能快速寫文章、做課程，甚至模仿他人。&lt;/p&gt;
+&lt;p&gt;但他並不悲觀。他認為，當「速度」變得廉價，真正難以複製的會是一個人多年累積的品味、經驗與好奇心。換句話說，未來最有價值的不是會做某件事的人，而是知道什麼值得做、並且能以獨特方式去做的人。他甚至鼓勵擁有多重興趣的人善用這個時期——過去被視為「不夠專一」的特質，在 AI 時代反而可能成為最大的優勢。&lt;/p&gt;
+&lt;h2&gt;值得思考的另一面&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;值得思考的另一面&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%80%bc%e5%be%97%e6%80%9d%e8%80%83%e7%9a%84%e5%8f%a6%e4%b8%80%e9%9d%a2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;當然，Dan Koe 也並非沒有爭議。批評者認為，他所推廣的成功模式帶有一定的倖存者偏差：能靠個人品牌致富的人終究是少數，而許多課程的主題本身就是「如何販賣課程」，形成某種自我循環。此外，「每天只工作兩小時」的生活方式，往往建立在多年高強度累積之上，並不容易被直接複製。&lt;/p&gt;
+&lt;p&gt;因此，閱讀 Dan Koe 的內容時，比較好的態度或許是：把他當成一個提供框架與啟發的思考者，而不是一份保證成功的公式。&lt;/p&gt;
+&lt;h2&gt;我們可以從 Dan Koe 身上學到什麼&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;我們可以從-dan-koe-身上學到什麼&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%88%91%e5%80%91%e5%8f%af%e4%bb%a5%e5%be%9e-dan-koe-%e8%ba%ab%e4%b8%8a%e5%ad%b8%e5%88%b0%e4%bb%80%e9%ba%bc&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ol&gt;
+&lt;li&gt;先想清楚想過什麼樣的生活，再決定要做什麼工作。&lt;/li&gt;
+&lt;li&gt;把學習公開化：分享你正在研究的東西，就是最好的作品集。&lt;/li&gt;
+&lt;li&gt;投資寫作能力，它同時會提升你的思考、溝通與影響力。&lt;/li&gt;
+&lt;li&gt;保護你的注意力，把最好的精力留給最重要的事。&lt;/li&gt;
+&lt;li&gt;在 AI 時代，培養別人無法複製的品味與經驗。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Dan Koe 之所以能引起這麼多人的共鳴，或許不是因為他教了什麼新奇的賺錢技巧，而是因為他說出了許多人心中的不安：穩定的職涯正在消失，標準答案已不再可靠。他給出的回應是——與其等待別人替你規劃人生，不如開始為自己而建造。無論你是否認同他的每一個觀點，這份「掌握自己人生」的邀請，都值得我們認真思考。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>Lenny Rachitsky：把產品智慧變成一門生意的人</title>
+      <link>https://jinchen0316.github.io/article/lenny-rachitsky/</link>
+      <pubDate>Sat, 26 Dec 2026 15:22:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/lenny-rachitsky/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從 Airbnb 成長團隊到百萬訂閱電子報與頂尖科技 Podcast&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;在矽谷的產品經理圈子裡，幾乎沒有人不知道 Lenny Rachitsky 這個名字。他不是大型科技公司的執行長，也沒有推出過家喻戶曉的消費產品，卻憑著一份每週發行的電子報與一檔長篇訪談 Podcast，成為全球產品、成長與職涯領域最具影響力的聲音之一。他的故事本身，就是一堂關於「如何打造產品」的課。&lt;/p&gt;
+&lt;h2&gt;從創業者到 Airbnb 成長負責人&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;從創業者到-airbnb-成長負責人&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%be%9e%e5%89%b5%e6%a5%ad%e8%80%85%e5%88%b0-airbnb-%e6%88%90%e9%95%b7%e8%b2%a0%e8%b2%ac%e4%ba%ba&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Lenny 的職涯起點是創業。他曾共同創辦本地問答服務 Localmind，這家公司後來被 Airbnb 收購，他也因此加入 Airbnb，並在那裡待了約七年。在 Airbnb 期間，他參與並帶領多個成長相關團隊，親身經歷了這家公司從新創走向全球平台的關鍵階段。&lt;/p&gt;
+&lt;p&gt;這段經歷奠定了他日後寫作的核心優勢：他不是從理論出發談產品，而是從真實的成長實驗、團隊管理與商業取捨中提煉方法。這種「做過的人」的視角，正是讀者信任他的原因。&lt;/p&gt;
+&lt;h2&gt;一份從零開始的電子報&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一份從零開始的電子報&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%80%e4%bb%bd%e5%be%9e%e9%9b%b6%e9%96%8b%e5%a7%8b%e7%9a%84%e9%9b%bb%e5%ad%90%e5%a0%b1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;離開 Airbnb 後，Lenny 在 Substack 上創辦了 Lenny&amp;rsquo;s Newsletter。他的定位非常清楚：每週回答讀者關於打造產品、推動成長與加速職涯的問題。與一般意見型專欄不同，他的文章以「深度研究」著稱——大量訪談業界操盤手、蒐集數據、整理框架，讓每篇內容都能直接被拿去用。&lt;/p&gt;
+&lt;p&gt;這份電子報後來成長為百萬級訂閱的規模，網站標示的訂閱人數已超過 120 萬，也是 Substack 上收入最高的付費刊物之一。付費訂閱方案為每月 28 美元或每年 275 美元，另有更高階的 Insider 方案。在 2026 年 3 月的一集節目中，他的妻子 Michelle Rial 反過來訪問他，分享了打造百萬訂閱電子報與頂尖科技 Podcast 背後的故事，包括何時加上付費牆、每週出刊的壓力，以及他如何刻意讓事業「保持小規模」。&lt;/p&gt;
+&lt;h2&gt;Lenny&amp;rsquo;s Podcast：與頂尖產品人的長篇對話&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;lennys-podcast與頂尖產品人的長篇對話&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#lennys-podcast%e8%88%87%e9%a0%82%e5%b0%96%e7%94%a2%e5%93%81%e4%ba%ba%e7%9a%84%e9%95%b7%e7%af%87%e5%b0%8d%e8%a9%b1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在電子報站穩腳步後，Lenny 推出了 Lenny&amp;rsquo;s Podcast，邀請產品、成長、設計與創業領域的頂尖人物進行長篇深度對談。節目風格一如他的文章：問題具體、追問細節、重視可操作的經驗，而非空泛的成功學。&lt;/p&gt;
+&lt;p&gt;這檔節目迅速躋身科技類 Podcast 前段班，據報導其收入甚至已超越電子報本身。如今它更擴展為「Lenny&amp;rsquo;s Podcast Network」，旗下包括由 Claire Vo 主持、專注於 AI 實際應用的《How I AI》等節目。&lt;/p&gt;
+&lt;h2&gt;內容之外的生態系&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;內容之外的生態系&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%85%a7%e5%ae%b9%e4%b9%8b%e5%a4%96%e7%9a%84%e7%94%9f%e6%85%8b%e7%b3%bb&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Lenny 最值得產品人學習的地方，在於他把一份電子報經營成了一整套產品生態系：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;會員專屬社群：付費訂閱者可加入 Slack 社群，每週六還有整理社群精華討論的「Community Wisdom」專刊。&lt;/li&gt;
+&lt;li&gt;Product Pass：付費訂閱附贈數十款產品工具的一年免費使用權，總價值達數萬美元。&lt;/li&gt;
+&lt;li&gt;Lenny&amp;rsquo;s Jobs：連結企業與產品人才的職缺平台。&lt;/li&gt;
+&lt;li&gt;Lennybot：以他累積多年的文章與訪談內容訓練而成的 AI 助手。&lt;/li&gt;
+&lt;li&gt;就業市場報告：定期追蹤科技業產品、工程與設計職缺的變化趨勢。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;他自己也強調，核心價值始終是電子報、Podcast 與社群，其他福利只是錦上添花。這種清楚的主次之分，本身就是優秀產品思維的體現。&lt;/p&gt;
+&lt;h2&gt;擁抱 AI 時代的轉向&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;擁抱-ai-時代的轉向&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%93%81%e6%8a%b1-ai-%e6%99%82%e4%bb%a3%e7%9a%84%e8%bd%89%e5%90%91&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;近兩年，Lenny 的內容明顯向 AI 傾斜。從「每個人都應該更常使用 Claude Code」、「人們實際在 vibe coding 什麼」，到 AI 產品評估（evals）的實務指南，他持續幫助讀者理解 AI 如何改變產品開發的方式。&lt;/p&gt;
+&lt;p&gt;他在 2026 年 11 月發布的科技業就業市場報告中指出：產品經理需求上升、工程職缺成長趨於停滯、設計職缺持續低迷，而最大的 AI 招聘熱潮並不在軟體業。這類以數據說話的觀察，讓他的內容不只是知識分享，更成為業界判斷趨勢的參考座標。&lt;/p&gt;
+&lt;h2&gt;我們能從 Lenny 身上學到什麼&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;我們能從-lenny-身上學到什麼&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%88%91%e5%80%91%e8%83%bd%e5%be%9e-lenny-%e8%ba%ab%e4%b8%8a%e5%ad%b8%e5%88%b0%e4%bb%80%e9%ba%bc&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;持續穩定的輸出：每週固定出刊多年，信任是靠長期累積而來。&lt;/li&gt;
+&lt;li&gt;傾聽使用者：他定期進行讀者調查，並根據回饋調整出刊頻率、邀請更多矽谷以外的來賓，以及為每集節目整理重點摘要。&lt;/li&gt;
+&lt;li&gt;以實用為最高標準：每篇內容都追求讀者「讀完就能用」。&lt;/li&gt;
+&lt;li&gt;小而美的經營哲學：在高速成長中刻意保持精簡團隊，守住品質與個人風格。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Lenny Rachitsky 證明了一件事：在內容爆炸的時代，真正稀缺的不是資訊，而是經過驗證、值得信任的洞見。他把產品經理的工作方法——理解使用者、反覆迭代、專注核心價值——應用在自己的內容事業上，最終打造出一個影響數百萬科技人的平台。對於任何想在產品、成長或創作領域有所建樹的人來說，他既是老師，也是最好的案例。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>Naval Ravikant：在矽谷談財富，也談內心的平靜</title>
+      <link>https://jinchen0316.github.io/article/naval-ravikant/</link>
+      <pubDate>Sat, 26 Dec 2026 15:21:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/naval-ravikant/</guid>
+      <description>
+        
+        
+        &lt;p&gt;在矽谷，談論如何致富的人很多，談論如何快樂的人也不少，但能同時把這兩件事講得清楚、而且讓人願意反覆咀嚼的人，並不多見。Naval Ravikant 正是其中之一。他是創業家、天使投資人、AngelList 的共同創辦人，也是一位在網路上以簡短語句引發廣泛討論的思想者。他的觀點被整理成書、被製成無數筆記與影片，影響了一整代的創業者與上班族。&lt;/p&gt;
+&lt;h2&gt;從移民少年到矽谷創業家&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;從移民少年到矽谷創業家&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%be%9e%e7%a7%bb%e6%b0%91%e5%b0%91%e5%b9%b4%e5%88%b0%e7%9f%bd%e8%b0%b7%e5%89%b5%e6%a5%ad%e5%ae%b6&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Naval 於 1974 年出生於印度新德里，童年時隨家人移民美國，在紐約皇后區長大。家境並不寬裕，他曾提到自己大量的時間都泡在圖書館裡，書本成為他認識世界的主要窗口。後來他考進紐約知名的史岱文森高中（Stuyvesant High School），之後在達特茅斯學院（Dartmouth College）攻讀電腦科學與經濟學。&lt;/p&gt;
+&lt;p&gt;畢業後他投入矽谷，1999 年共同創辦了消費者評論網站 Epinions。這段經歷並不全然美好：公司後來與其他企業合併，創辦團隊認為自己在交易中權益受損，進而與投資方對簿公堂。這次經驗讓他深刻體會到創業者在資本遊戲中的弱勢，也埋下了日後創辦 AngelList 的種子。&lt;/p&gt;
+&lt;h2&gt;AngelList：讓創業者擁有更多籌碼&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;angellist讓創業者擁有更多籌碼&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#angellist%e8%ae%93%e5%89%b5%e6%a5%ad%e8%80%85%e6%93%81%e6%9c%89%e6%9b%b4%e5%a4%9a%e7%b1%8c%e7%a2%bc&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2007 年，Naval 與 Babak Nivi 開設部落格 Venture Hacks，向創業者解釋投資條款、估值與談判技巧，試圖拉平創業者與創投之間的資訊落差。2010 年，這個理念發展成 AngelList——一個連結新創公司與天使投資人的平台。AngelList 後來推出的「Syndicates」等機制，讓一般投資人也能跟隨經驗豐富的領投人參與早期投資，大幅降低了創投的門檻。&lt;/p&gt;
+&lt;p&gt;作為天使投資人，Naval 也早早押注了許多後來家喻戶曉的公司，例如 Twitter 與 Uber。不過，真正讓他的名字走出科技圈的，並不是這些投資成績，而是一串推文。&lt;/p&gt;
+&lt;h2&gt;〈如何致富（而不靠運氣）〉&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;如何致富而不靠運氣&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%a6%82%e4%bd%95%e8%87%b4%e5%af%8c%e8%80%8c%e4%b8%8d%e9%9d%a0%e9%81%8b%e6%b0%a3&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2018 年，Naval 在 Twitter 上發表了一串名為「How to Get Rich (without getting lucky)」的推文。短短數十則推文，濃縮了他對財富的理解，迅速在網路上爆紅。其中幾個核心概念，至今仍被廣泛引用：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;追求財富，而非金錢或地位：財富是在你睡覺時仍能為你賺錢的資產；金錢只是轉移財富的工具，而地位是零和的排名遊戲。&lt;/li&gt;
+&lt;li&gt;專屬知識（Specific Knowledge）：那些無法透過訓練輕易複製、往往源自個人天賦與好奇心的知識。對你來說像玩，對別人來說像工作。&lt;/li&gt;
+&lt;li&gt;槓桿（Leverage）：傳統的槓桿是人力與資本，而新時代的槓桿是程式碼與媒體——它們複製的邊際成本幾乎為零，且不需要任何人的許可。&lt;/li&gt;
+&lt;li&gt;承擔責任（Accountability）：願意以自己的名字承擔風險的人，社會也會回報以信任、聲譽與更大的槓桿。&lt;/li&gt;
+&lt;li&gt;與長期的人玩長期的遊戲：財富、人際關係與知識，所有的回報都來自複利。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;這套框架之所以引起共鳴，是因為它打破了「努力工作就會致富」的單純想像。Naval 指出，出賣時間永遠無法讓人真正富有；關鍵在於擁有股權、找到自己的專屬知識，並善用可以無限放大的槓桿。在一個人人都能寫程式、做內容的時代，這番話給了許多普通人一條看得見的路。&lt;/p&gt;
+&lt;h2&gt;快樂是一種可以練習的技能&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;快樂是一種可以練習的技能&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%bf%ab%e6%a8%82%e6%98%af%e4%b8%80%e7%a8%ae%e5%8f%af%e4%bb%a5%e7%b7%b4%e7%bf%92%e7%9a%84%e6%8a%80%e8%83%bd&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;如果 Naval 只談財富，他或許只是另一位成功的投資人。但他思想中更獨特的一面，是對快樂與內在平靜的探索。他深受斯多葛哲學、佛學與各種冥想傳統的影響，認為快樂並非外在成就的副產品，而是一種可以透過練習培養的技能，就像健身或學習語言一樣。&lt;/p&gt;
+&lt;p&gt;他有一個常被引用的觀點：欲望，就像是你與自己簽下的一份契約，約定在得到想要的東西之前都不快樂。因此，他主張謹慎挑選自己的欲望，一次只專注於一件真正重要的事。他也談閱讀的重要性——與其追逐最新的資訊，不如反覆閱讀經典與基礎科學，打造穩固的思考根基。&lt;/p&gt;
+&lt;p&gt;在他看來，致富與快樂並不衝突，反而是互補的兩個課題：財富解決的是物質層面的問題，讓人擁有時間與自由；但若沒有內在的平靜，再多的財富也無法帶來滿足。&lt;/p&gt;
+&lt;h2&gt;《納瓦爾寶典》與持續的影響力&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;納瓦爾寶典與持續的影響力&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b4%8d%e7%93%a6%e7%88%be%e5%af%b6%e5%85%b8%e8%88%87%e6%8c%81%e7%ba%8c%e7%9a%84%e5%bd%b1%e9%9f%bf%e5%8a%9b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2020 年，作家 Eric Jorgenson 將 Naval 多年來在推文、Podcast 與訪談中的言論整理成《The Almanack of Naval Ravikant》（中文版譯為《納瓦爾寶典》）。這本書分為「財富」與「快樂」兩大部分，並以免費電子書的形式廣為流傳，成為許多人的案頭書。Naval 本人也經營 Podcast，以極度精簡的方式討論財富、幸福與人生選擇。&lt;/p&gt;
+&lt;p&gt;他的表達方式本身就是一種示範：短句、去除修飾、直指核心。這種風格讓他的觀點極易傳播，也讓讀者能在幾秒內讀完一句話，卻花上好幾年去理解它。&lt;/p&gt;
+&lt;h2&gt;結語：一位矽谷哲學家的啟示&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語一位矽谷哲學家的啟示&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e%e4%b8%80%e4%bd%8d%e7%9f%bd%e8%b0%b7%e5%93%b2%e5%ad%b8%e5%ae%b6%e7%9a%84%e5%95%9f%e7%a4%ba&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Naval Ravikant 的魅力，在於他把看似對立的兩件事——積極地創造財富，與平靜地面對內心——放進同一套人生哲學中。他告訴我們，致富不必靠運氣，而是靠判斷力、專屬知識與槓桿；他也提醒我們，快樂不必等到「有一天」，而是此刻就能開始練習的選擇。&lt;/p&gt;
+&lt;p&gt;在這個焦慮與機會並存的時代，Naval 的思想或許無法提供所有答案，但它提供了一個清晰的起點：認識自己、建立長期的價值，並在追求的路上，別忘了照顧好自己的心。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>Elad Gil：矽谷最具影響力的「一人創投」</title>
+      <link>https://jinchen0316.github.io/article/elad-gil/</link>
+      <pubDate>Sat, 26 Dec 2026 15:20:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/elad-gil/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從 Google、Twitter 到 AI 時代的關鍵押注者&lt;/strong&gt;&lt;/p&gt;
+&lt;h2&gt;前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;前言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在矽谷，大多數頂尖投資人背後都有一家龐大的創投機構、一整個合夥人團隊與分析師。Elad Gil 卻是少見的例外：他幾乎以個人身分運作，卻投出了 Airbnb、Stripe、Figma、Coinbase、Anduril、Perplexity 等一連串重量級公司，並在 AI 浪潮中及早押注 OpenAI 與 Anthropic。Forbes 在 2026 年 Midas List 中將他排名第 6，《Forbes》形容他是最多產的「單人創投投資人」之一。&lt;/p&gt;
+&lt;p&gt;他的故事，結合了科學家的嚴謹、創業者的實戰經驗，以及長期寫作所累積的思想影響力。&lt;/p&gt;
+&lt;h2&gt;從生物學博士到科技創業者&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;從生物學博士到科技創業者&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%be%9e%e7%94%9f%e7%89%a9%e5%ad%b8%e5%8d%9a%e5%a3%ab%e5%88%b0%e7%a7%91%e6%8a%80%e5%89%b5%e6%a5%ad%e8%80%85&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Elad Gil 的學術背景並非資訊工程，而是生命科學。他在加州大學聖地牙哥分校攻讀生物與數學，之後取得麻省理工學院（MIT）生物學博士學位。這段訓練讓他習慣以假設、驗證與數據來思考問題，也為他日後跨足基因檢測與醫療領域埋下伏筆。&lt;/p&gt;
+&lt;p&gt;離開學術界後，他加入 Google，參與行動產品與 Google Maps 等早期行動策略，並涉入公司併購相關工作。在 Google 高速成長的階段，他親身觀察到一家公司如何從新創規模擴張為全球巨頭，這成為他日後最核心的專業：協助公司度過「高速成長期」。&lt;/p&gt;
+&lt;h2&gt;創業與 Twitter 時期&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;創業與-twitter-時期&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%89%b5%e6%a5%ad%e8%88%87-twitter-%e6%99%82%e6%9c%9f&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2008 年前後，Gil 創辦了 Mixer Labs，開發地理位置相關的開發者工具。公司於 2009 年被 Twitter 收購，他隨之加入 Twitter，擔任企業策略副總裁，參與 Twitter 早期的地理位置功能、併購與擴張規劃。當時的 Twitter 正處於用戶與組織都急速膨脹的階段，這段經歷讓他對招募、組織設計與規模化管理的難題有了第一手理解。&lt;/p&gt;
+&lt;p&gt;2013 年，他與夥伴共同創辦 Color Genomics（後更名為 Color Health），以平價基因檢測起家，逐步拓展到大規模的公共衛生與癌症篩檢服務。這家公司體現了他把科學背景與科技產品結合的興趣。近年，他也參與共同創立 Brain Co. 等新事業，持續在創業者與投資人兩種身分之間切換。&lt;/p&gt;
+&lt;h2&gt;投資風格：專注、集中、陪伴高速成長&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;投資風格專注集中陪伴高速成長&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%8a%95%e8%b3%87%e9%a2%a8%e6%a0%bc%e5%b0%88%e6%b3%a8%e9%9b%86%e4%b8%ad%e9%99%aa%e4%bc%b4%e9%ab%98%e9%80%9f%e6%88%90%e9%95%b7&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Elad Gil 的投資路徑頗具特色。他早期以天使投資人身分出手，之後逐漸轉向投資已找到產品市場契合（product-market fit）、正要進入爆發成長的公司。他相信，真正決定一家公司成敗的關鍵，往往在於它能否在用戶與營收快速擴張時，同時把組織、文化與管理系統搭建起來。&lt;/p&gt;
+&lt;p&gt;他所累積的投資組合涵蓋金融科技、企業軟體、國防科技與人工智慧等領域。根據 Dealroom 2026 年的統計，他名列天使投資人前 1%，有 60 筆種子投資的公司估值達到 1 億美元以上；他也曾在 2023 年為第三支基金募集超過 10 億美元。對一位幾乎獨立作業的投資人而言，這樣的資金規模與命中率相當罕見。&lt;/p&gt;
+&lt;p&gt;進入 2026 年，他的投資重心明顯集中在 AI 基礎設施與應用層，例如 AI 客服公司 Decagon、AI 法律平台 Harvey、AI 評測工具 Braintrust，以及 Applied Compute、Method Security 等新興公司，同時也跨足航太與國防領域。&lt;/p&gt;
+&lt;h2&gt;思想領袖：《High Growth Handbook》與部落格&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;思想領袖high-growth-handbook與部落格&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%80%9d%e6%83%b3%e9%a0%98%e8%a2%96high-growth-handbook%e8%88%87%e9%83%a8%e8%90%bd%e6%a0%bc&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;除了投資，Gil 也以寫作聞名。2018 年出版的《High Growth Handbook》（中文常譯為《高成長手冊》）彙整了他與 Reid Hoffman、Marc Andreessen、Patrick Collison 等科技領袖的訪談，系統化地討論 CEO 角色、董事會管理、招募高階主管、組織擴張與併購等主題，至今仍是許多新創創辦人的案頭書。&lt;/p&gt;
+&lt;p&gt;他的個人部落格同樣深受矽谷關注。他擅長以簡潔的框架剖析市場結構，例如討論 AI 市場中哪些層級會由大型公司壟斷、哪些層級仍留有新創空間。2026 年 12 月，他發表〈AI 10X in 2027〉一文，預測 AI 能力將在 2027 年大幅加速，並指出「代理人群」（agent swarms）將成為科技公司的常態運作方式，引發廣泛討論。&lt;/p&gt;
+&lt;h2&gt;給創業者與投資人的啟示&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;給創業者與投資人的啟示&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%a6%e5%89%b5%e6%a5%ad%e8%80%85%e8%88%87%e6%8a%95%e8%b3%87%e4%ba%ba%e7%9a%84%e5%95%9f%e7%a4%ba&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;回顧 Elad Gil 的職涯，可以歸納出幾個值得借鏡的特點：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;跨領域背景是優勢：生物學訓練讓他以科學方法審視市場，也讓他能看懂醫療與生技等專業領域。&lt;/li&gt;
+&lt;li&gt;實戰經驗帶來信任：曾在 Google 與 Twitter 經歷高速成長，使他能為創辦人提供具體、可執行的建議。&lt;/li&gt;
+&lt;li&gt;專注於「成長階段」的難題：他不只挑選好公司，更擅長協助公司跨越規模化的組織門檻。&lt;/li&gt;
+&lt;li&gt;以寫作建立影響力：持續公開分享框架與觀點，使他成為創辦人主動尋求的合作對象。&lt;/li&gt;
+&lt;li&gt;及早辨識典範轉移：從行動網路、金融科技到生成式 AI，他屢次在趨勢成形前就下注。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在由大型機構主導的創投世界裡，Elad Gil 證明了一位兼具科學素養、營運經驗與清晰思考的個人，同樣能深刻影響科技產業的走向。隨著 AI 進入加速期，他的投資判斷與公開論述，勢必仍將是觀察矽谷下一步的重要指標。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>Lauren Tan：從 React Compiler 到 AI 代理工程的工程師</title>
+      <link>https://jinchen0316.github.io/article/lauren-tan/</link>
+      <pubDate>Sat, 26 Dec 2026 15:19:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/lauren-tan/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;人物介紹｜網名 poteto&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;在前端工程圈，「poteto」這個名字並不陌生。這是 Lauren Tan 在 GitHub 與 X 上使用的帳號，唸起來就像英文的「potato」。她是 React Compiler 核心團隊成員，曾任職於 Netflix、Meta 與 Cursor，近年則把重心轉向 AI 代理（agent）工程。她的職涯橫跨金融、產品工程、技術管理與編譯器研究，是一位少見同時具備管理經驗與深度技術功力的工程師。&lt;/p&gt;
+&lt;h2&gt;非典型的起點&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;非典型的起點&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e9%9d%9e%e5%85%b8%e5%9e%8b%e7%9a%84%e8%b5%b7%e9%bb%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Lauren Tan 的正式學歷背景是金融，而非電腦科學。然而她很早就投入科技、設計與商業的交會地帶，累積了十多年的經驗。職涯初期，她曾在 DockYard、Homely.com.au 與 Everperform 等公司擔任工程師，同時積極參與開源社群，維護多個廣受使用的 JavaScript 與 Elixir 函式庫。&lt;/p&gt;
+&lt;p&gt;她也發起了開源清單「Hiring Without Whiteboards」，整理不以白板考題面試工程師的公司，反映她對工程文化與招聘公平性的長期關注。&lt;/p&gt;
+&lt;h2&gt;Netflix：從工程師到管理者&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;netflix從工程師到管理者&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#netflix%e5%be%9e%e5%b7%a5%e7%a8%8b%e5%b8%ab%e5%88%b0%e7%ae%a1%e7%90%86%e8%80%85&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在 Netflix，她任職於 UI 工程部門，參與為內容製作工作室（content studio）打造工具，並擔任技術主管與工程經理。這段經歷讓她熟悉大型組織中的前端架構，也奠定她日後在技術與管理角色之間自如切換的基礎。&lt;/p&gt;
+&lt;h2&gt;Meta：六年的 React 歲月&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;meta六年的-react-歲月&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#meta%e5%85%ad%e5%b9%b4%e7%9a%84-react-%e6%ad%b2%e6%9c%88&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2020 年 3 月，Lauren Tan 加入 Meta，在 React 團隊度過約六年。她的 Meta 生涯大致可分為三個階段：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;2020–2021 年：以資深工程師身份主導 React Server Components 在 Meta 內部的原型開發，並為 Relay 的編譯器與執行環境加入相關支援。&lt;/li&gt;
+&lt;li&gt;2021–2022 年：轉任工程經理，帶領並支援 React 團隊。&lt;/li&gt;
+&lt;li&gt;2022–2026 年：重返個人貢獻者角色，投入 React Compiler 的開發。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;在 React Compiler 上，她參與了編譯器內部表示的重寫，將分析方式從語句層級推進到以自訂控制流程圖（CFG）為基礎的表達式層級，並涉及 SSA、提升（hoisting）、驗證、eslint-plugin-react-compiler 與實驗性的編譯器 LSP 等工作，也負責了開源釋出。&lt;/p&gt;
+&lt;p&gt;React Compiler 是一個建置期工具，能自動為 React 元件進行記憶化（memoization），並檢查程式是否符合 React 的規則。它於 2024 年 10 月 21 日發布 Beta 版，並於 2025 年 10 月 7 日推出 1.0 穩定版；Lauren Tan 與 Joe Savona、Mofei Zhang 共同撰寫了 1.0 的發布文章。她也曾在 React Conf 2024 發表 React Compiler 相關演講。&lt;/p&gt;
+&lt;h2&gt;轉向 AI 代理工程&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;轉向-ai-代理工程&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e8%bd%89%e5%90%91-ai-%e4%bb%a3%e7%90%86%e5%b7%a5%e7%a8%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2026 年 3 月中，她離開 Meta，加入 AI 程式編輯器公司 Cursor 擔任技術人員（Member of Technical Staff），據她的公開資料，她在那裡參與推出了 Cursor 3 與 Grok Bot。目前她以首席工程師（Principal Engineer）身份在 xAI／SpaceXAI 開發 Grok Bot，打造能接手任務、自動化工作的 AI 代理。&lt;/p&gt;
+&lt;p&gt;她也以 MIT 授權開源了 pstack，這是一套收錄約 60 個代理技能（agent skills）的工作流程集合，放在 cursor/plugins 專案中，將她自己與 AI 代理協作的方法整理成可重複使用的工具。&lt;/p&gt;
+&lt;h2&gt;核心理念：先建立信任，再擴大規模&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;核心理念先建立信任再擴大規模&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%a0%b8%e5%bf%83%e7%90%86%e5%bf%b5%e5%85%88%e5%bb%ba%e7%ab%8b%e4%bf%a1%e4%bb%bb%e5%86%8d%e6%93%b4%e5%a4%a7%e8%a6%8f%e6%a8%a1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Lauren Tan 在 AI 代理工程上的觀點，與她多年編譯器經驗一脈相承。她主張把約束盡可能「往上推」：凡是能由型別系統、編譯器、lint 規則或單元測試強制執行的事，就不應只寫在給代理的文字提示裡。冗長的提示文字被她視為一種技術債，文字說明只是最後手段。&lt;/p&gt;
+&lt;p&gt;她甚至提出，程式語言的選擇本身就是一種「代理的框架」（agent harness）：越嚴格的編譯器，越能自動攔截代理犯下的錯誤。她預測 2027 年將出現一波新語言、驗證工具與軟體重寫的浪潮。她曾分享，團隊花了約六個月建立 lint 規則、驗證機制與架構，才足以讓代理穩定地交付數以千計的 pull request。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;從金融背景出發，經歷 Netflix 的管理歷練、Meta 的 React 編譯器研究，再到 AI 代理的前線，Lauren Tan 的職涯貫穿著同一條主線：用工具與系統去保證品質，而不是依賴人或模型的自覺。在 AI 正在改寫軟體開發方式的當下，她的經驗為「如何讓代理寫出值得信賴的程式」提供了一套務實而具體的答案。&lt;/p&gt;
+&lt;h3&gt;參考資料&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;參考資料&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%8f%83%e8%80%83%e8%b3%87%e6%96%99&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;React 官方部落格：React Compiler Beta Release（2024）、React Compiler v1.0（2025）&lt;/li&gt;
+&lt;li&gt;QCon San Francisco 2018 講者介紹&lt;/li&gt;
+&lt;li&gt;Cosign 個人資料頁、Turing Post 訪談、DEV Community 關於 pstack 的文章&lt;/li&gt;
+&lt;/ul&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>不無聊的樂觀主義者：Packy McCormick</title>
+      <link>https://jinchen0316.github.io/article/packy-mccormick/</link>
+      <pubDate>Sat, 26 Dec 2026 15:18:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/packy-mccormick/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;一位把科技分析寫成故事、把投資寫成信念的寫作者&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;在充斥著冷硬數據與艱澀術語的科技評論世界裡，Packy McCormick 是一個異數。他的電子報《Not Boring》正如其名，標語是「科技策略、分析與哲學，但不無聊」。他用輕鬆、親切甚至帶點玩笑的口吻，拆解企業策略、產業趨勢與前沿科技，讓大量原本不會閱讀商業分析的人，也願意花半小時讀完一篇萬字長文。&lt;/p&gt;
+&lt;h2&gt;從疫情中誕生的電子報&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;從疫情中誕生的電子報&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%be%9e%e7%96%ab%e6%83%85%e4%b8%ad%e8%aa%95%e7%94%9f%e7%9a%84%e9%9b%bb%e5%ad%90%e5%a0%b1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;《Not Boring》誕生於 2020 年疫情期間。當時 Packy 離開科技新創的工作，開始在 Substack 上定期寫作。他的文章以「深度剖析」（Deep Dive）見長，一篇文章往往完整梳理一家公司的商業模式、競爭優勢與未來可能性。憑藉清晰的框架、大量的圖表與幽默的文風，訂閱人數在短短數年內快速成長，使《Not Boring》成為科技圈最具影響力的獨立刊物之一。&lt;/p&gt;
+&lt;p&gt;他的成功也揭示了創作者經濟的潛力：一個人、一個電子報平台，就能建立足以與傳統媒體抗衡的讀者群。他早期採用的「贊助式深度分析」模式，與企業合作撰寫內容並公開揭露合作關係，也成為許多獨立寫作者參考的營收模式。&lt;/p&gt;
+&lt;h2&gt;從寫作者到投資人&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;從寫作者到投資人&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%be%9e%e5%af%ab%e4%bd%9c%e8%80%85%e5%88%b0%e6%8a%95%e8%b3%87%e4%ba%ba&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;寫作帶來的影響力，自然延伸到投資領域。Packy 創立了創投基金 Not Boring Capital，投資他在寫作中看好的新創公司。這種「寫作者兼投資人」的身份讓他的觀點更具份量：他不只是旁觀評論，而是真正把資金押注在自己相信的未來上。&lt;/p&gt;
+&lt;p&gt;在投資主題上，他特別關注所謂的「垂直整合者」（Vertical Integrators）——那些結合軟體、硬體與實體營運，直接挑戰傳統產業巨頭的公司，橫跨能源、國防、太空、製造與生物科技等領域。這套論述後來也成為《Not Boring》網站上一個獨立的專欄分類。&lt;/p&gt;
+&lt;h2&gt;每週一劑樂觀&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;每週一劑樂觀&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%af%8f%e9%80%b1%e4%b8%80%e5%8a%91%e6%a8%82%e8%a7%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Packy 最鮮明的標籤，或許是他毫不掩飾的科技樂觀主義。他長期經營的專欄〈Weekly Dose of Optimism〉（每週一劑樂觀），每週整理科學突破、新創進展與工程奇蹟。到了 2026 年，這個專欄已累積超過兩百期，從抗癌新藥、核能、機器人到太空探索，提醒讀者：在悲觀的新聞標題之外，世界其實正在以驚人的速度變好。&lt;/p&gt;
+&lt;p&gt;這種樂觀並非天真。在 2026 年 7 月的文章〈AI is Oil, Not God〉中，他主張 AI 更像石油這類強大但可被商品化的資源，而非無所不能的神祇，並表示自己相信市場勝過「鬼故事」。他支持開放權重模型、反對過度的預防原則，立場鮮明，也因此常引發討論與辯論。&lt;/p&gt;
+&lt;h2&gt;2026 年：不無聊的新篇章&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;2026-年不無聊的新篇章&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#2026-%e5%b9%b4%e4%b8%8d%e7%84%a1%e8%81%8a%e7%9a%84%e6%96%b0%e7%af%87%e7%ab%a0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2026 年初，Packy 推出了《Not Boring》的第一個付費產品「not boring world」，加倍投入文字寫作，並強調原本免費提供的內容將維持免費。這一年他的寫作題材依舊廣泛：從探討 AI 投資回報的〈Return on Tokens〉、反思資訊價值的〈Costless Sacrifice〉，到在演講中闡述「差異化是一種道德義務」的〈Riding the Leopard〉，以及回顧百年汽車產業興衰的〈The Shape of Cars to Come〉。他也越來越常與創辦人或專家共同撰文，讓第一線實踐者的觀點直接進入讀者視野。&lt;/p&gt;
+&lt;h2&gt;為什麼值得關注&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;為什麼值得關注&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%82%ba%e4%bb%80%e9%ba%bc%e5%80%bc%e5%be%97%e9%97%9c%e6%b3%a8&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Packy McCormick 的意義，不只在於他寫了哪些公司或投了哪些新創，而在於他示範了一種新的知識工作方式：以真誠的好奇心理解世界，以易讀的文字分享洞見，再以真金白銀為自己的信念背書。在一個習慣唱衰未來的時代，他堅持提出另一個問題——如果事情變得更好，會是什麼樣子？&lt;/p&gt;
+&lt;p&gt;對於想理解科技產業走向、或單純想在資訊洪流中找到一點希望的讀者而言，《Not Boring》或許正是那份「不無聊」的解藥。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>Boris Cherny：讓 AI 寫程式的工程師</title>
+      <link>https://jinchen0316.github.io/article/boris-cherny/</link>
+      <pubDate>Sat, 26 Dec 2026 15:17:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/boris-cherny/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從 TypeScript 作者到 Claude Code 之父&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;在 2025 至 2026 年的 AI 浪潮中，很少有一款開發工具像 Claude Code 一樣，同時改變了工程師的日常工作與一家 AI 公司的發展軌跡。站在這款產品背後的人，是現年 35 歲的工程師 Boris Cherny。他不只打造了一個工具，更親身示範了「人類與 AI 一起寫軟體」可以走到多遠。&lt;/p&gt;
+&lt;h2&gt;從 Meta 到 Anthropic&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;從-meta-到-anthropic&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%be%9e-meta-%e5%88%b0-anthropic&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在加入 Anthropic 之前，Cherny 於 2017 年 11 月至 2024 年 8 月任職於 Meta，最終成為首席軟體工程師（Principal Software Engineer）。他同時也是 2019 年出版的技術書籍《Programming TypeScript》的作者，在前端與型別系統社群中早已小有名氣。&lt;/p&gt;
+&lt;p&gt;來到 Anthropic 後，他在 2024 年動手打造了 Claude Code，並長期領導這項產品。到了 2026 年 11 月，他的職稱已轉為 Anthropic 的應用部門負責人（Head of Applications）。&lt;/p&gt;
+&lt;h2&gt;Claude Code 的誕生與崛起&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;claude-code-的誕生與崛起&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#claude-code-%e7%9a%84%e8%aa%95%e7%94%9f%e8%88%87%e5%b4%9b%e8%b5%b7&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Claude Code 的核心理念很直接：讓模型進入開發者既有的環境，閱讀程式碼庫、使用工具、修改程式，並檢查結果。它在 2025 年 2 月推出後，迅速在矽谷的工程師與非工程師之間走紅，也讓 Anthropic 在職場應用市場取得了早期的立足點。&lt;/p&gt;
+&lt;p&gt;這款工具對 Anthropic 內部的影響同樣驚人。Cherny 表示，Claude Code 剛推出時，Claude 撰寫的程式碼只占公司合併程式碼的個位數百分比；如今這個比例已接近百分之百。Anthropic 甚至只用了 10 天，就以 Claude Code 打造出另一款產品 Claude Cowork——其構想正是來自 Cherny 觀察到許多人把 Claude Code 用在非技術工作上。&lt;/p&gt;
+&lt;h2&gt;工作方式的演變&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;工作方式的演變&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%b7%a5%e4%bd%9c%e6%96%b9%e5%bc%8f%e7%9a%84%e6%bc%94%e8%ae%8a&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Cherny 樂於公開分享自己的工作流程，也幾乎每週在 X 上回覆使用者的問題。2026 年 1 月，他曾表示自己的設定「出奇地樸素」，強調 Claude Code 開箱即用、沒有唯一正確的用法。當時他會在終端機中同時開啟多個 Claude 工作階段，先以規劃模式（plan mode）擬好計畫，再讓模型一次完成實作。&lt;/p&gt;
+&lt;p&gt;不到一年後，他的做法已大幅改變。在 2026 年 12 月分享的 12 個使用習慣中，他提到自己約 95% 的工作都在 Projects 功能中完成，並且幾乎全部在雲端執行、預設開啟自動模式。他會交給 Claude 更大的任務，並安排每週例行工作，例如刪除無用程式碼、修復不穩定的測試、加速建置與更新文件。當 Claude 做出錯誤判斷時，他會反問：Claude 缺少了什麼脈絡，才沒能做得更好？&lt;/p&gt;
+&lt;h2&gt;「軟體奇點」的主張&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;軟體奇點的主張&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e8%bb%9f%e9%ab%94%e5%a5%87%e9%bb%9e%e7%9a%84%e4%b8%bb%e5%bc%b5&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2026 年底，Cherny 提出了一個引人注目的觀點：軟體已經進入「奇點」——也就是開發軟體的速度，已經快過人類規劃該做什麼的速度。他認為，如今一位產品工程師的產出，可以相當於幾年前 10 到 100 位工程師。與傳統奇點理論不同的是，這個版本並不需要比人類更聰明的機器，只需要 AI 能比人類更快地把想法變成可運作的軟體。&lt;/p&gt;
+&lt;p&gt;這個轉變也反映在團隊的運作上。Claude Code 團隊早期會制定六個月的產品路線圖，如今則改為持續迭代，把重心放在「接下來要做什麼」。Cherny 自己也表示，他已超過一年沒有親手寫過一行程式碼。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Boris Cherny 的故事，某種程度上就是 AI 輔助開發這幾年的縮影：從工程師手動撰寫每一行程式碼，到 AI 處理大部分實作、審查與維護，而人類的角色轉向定義問題、提供脈絡與判斷方向。對他而言，限制已不再是程式碼本身，而是我們能想像出什麼。無論你是否完全認同他的觀點，他的實踐都為「未來的軟體工程會是什麼樣子」提供了一個最前線的答案。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
+      <title>John Schulman：讓 AI 學會「與人對齊」的強化學習先驅</title>
+      <link>https://jinchen0316.github.io/article/john-schulman/</link>
+      <pubDate>Sat, 26 Dec 2026 15:16:28 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/john-schulman/</guid>
+      <description>
+        
+        
+        &lt;p&gt;&lt;strong&gt;從 TRPO、PPO 到 ChatGPT，再到 Thinking Machines Lab 的研究旅程&lt;/strong&gt;&lt;/p&gt;
+&lt;h2&gt;前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;前言&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在當代人工智慧的發展史上，有些名字因為公開演講與商業決策而廣為人知，有些名字則深藏在演算法與論文之中，卻影響了整個產業的走向。John Schulman 屬於後者。他是 OpenAI 的共同創辦人之一，提出了強化學習領域最廣為使用的演算法 TRPO 與 PPO，並帶領團隊完成讓 ChatGPT 得以「聽懂人話」的後訓練（post-training）工作。如今，他擔任 Mira Murati 所領導的 Thinking Machines Lab 首席科學家，持續思考一個核心問題：如何讓強大的 AI 系統真正為人所用、與人類的意圖保持一致。&lt;/p&gt;
+&lt;h2&gt;早年與學術養成&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;早年與學術養成&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e6%97%a9%e5%b9%b4%e8%88%87%e5%ad%b8%e8%a1%93%e9%a4%8a%e6%88%90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Schulman 生於 1987 或 1988 年，在紐約長島的 Great Neck 長大。他在加州理工學院（Caltech）攻讀物理，打下扎實的數學與科學基礎。之後他進入加州大學柏克萊分校攻讀博士，起初對神經科學感興趣，後來轉向機器學習與機器人學，師從強化學習與機器人領域的重要學者 Pieter Abbeel。&lt;/p&gt;
+&lt;p&gt;在柏克萊期間，他的研究聚焦於一個看似簡單卻極其困難的問題：如何讓智慧體透過試誤，穩定且有效率地學會複雜的行為。這段時期的成果，日後成為深度強化學習的基石。&lt;/p&gt;
+&lt;h2&gt;TRPO 與 PPO：改寫強化學習的演算法&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;trpo-與-ppo改寫強化學習的演算法&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#trpo-%e8%88%87-ppo%e6%94%b9%e5%af%ab%e5%bc%b7%e5%8c%96%e5%ad%b8%e7%bf%92%e7%9a%84%e6%bc%94%e7%ae%97%e6%b3%95&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2015 年，Schulman 與 Sergey Levine、Pieter Abbeel、Michael Jordan、Philipp Moritz 等人發表了「信任區域策略最佳化」（Trust Region Policy Optimization，TRPO）。傳統的策略梯度方法常因單次更新幅度過大而使訓練崩潰；TRPO 的核心想法是限制每次策略更新的「步伐」，讓新策略不至於偏離舊策略太遠，從而在理論上保證效能能穩定提升。同一時期，他也提出了廣義優勢估計（Generalized Advantage Estimation，GAE），有效降低了策略梯度估計的變異。&lt;/p&gt;
+&lt;p&gt;然而 TRPO 的計算相當繁複。2017 年，Schulman 在 OpenAI 與同事發表了「近端策略最佳化」（Proximal Policy Optimization，PPO）。PPO 以一個簡潔的「裁剪」（clipping）目標函數，近似達成 TRPO 的穩定效果，卻大幅簡化了實作。正因為簡單、穩健又容易調整，PPO 迅速成為業界與學界的預設選擇，從機器人控制、電玩 AI，到後來大型語言模型的人類回饋強化學習（RLHF），處處可見它的身影。&lt;/p&gt;
+&lt;h2&gt;OpenAI 歲月：從共同創辦到 ChatGPT&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;openai-歲月從共同創辦到-chatgpt&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#openai-%e6%ad%b2%e6%9c%88%e5%be%9e%e5%85%b1%e5%90%8c%e5%89%b5%e8%be%a6%e5%88%b0-chatgpt&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2015 年 12 月，Schulman 與 Sam Altman、Greg Brockman、Ilya Sutskever 等人共同創立 OpenAI。早期他主導強化學習研究，並參與建立 OpenAI Gym 等開放工具，讓研究者得以在統一的環境中比較演算法。&lt;/p&gt;
+&lt;p&gt;隨著語言模型規模不斷擴大，Schulman 的研究重心逐漸轉向「如何讓模型的行為符合人類期待」。他帶領的強化學習團隊將 RLHF 應用於語言模型：先由人類標註者比較模型的不同回答，訓練出一個「獎勵模型」，再以 PPO 等方法微調語言模型，使其更有幫助、更誠實、也更少產生有害內容。這條技術路線促成了 InstructGPT，並在 2022 年底以 ChatGPT 的形式問世，引爆了全球的生成式 AI 熱潮。Schulman 因此常被稱為「ChatGPT 的架構師」之一，不過他本人多次表示，這項成就屬於整個團隊。&lt;/p&gt;
+&lt;p&gt;2024 年 OpenAI 內部的對齊團隊經歷重組後，他也接手了更多與安全、對齊相關的研究責任。&lt;/p&gt;
+&lt;h2&gt;轉換跑道：Anthropic 與 Thinking Machines Lab&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;轉換跑道anthropic-與-thinking-machines-lab&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e8%bd%89%e6%8f%9b%e8%b7%91%e9%81%93anthropic-%e8%88%87-thinking-machines-lab&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2024 年 8 月，Schulman 宣布離開任職近九年的 OpenAI，加入 Anthropic。他公開表示，這個決定出於希望更深入投入 AI 對齊研究、回到第一線動手做研究，而非因為對 OpenAI 有所不滿。&lt;/p&gt;
+&lt;p&gt;然而這段經歷相當短暫。2025 年 2 月，他轉往前 OpenAI 技術長 Mira Murati 創辦的 Thinking Machines Lab，以共同創辦人身分出任首席科學家。這家新創自成立起便吸引了大批來自頂尖 AI 實驗室的研究人員，並獲得高額的種子輪融資。&lt;/p&gt;
+&lt;h2&gt;在 Thinking Machines 的工作&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;在-thinking-machines-的工作&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%9c%a8-thinking-machines-%e7%9a%84%e5%b7%a5%e4%bd%9c&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在 Thinking Machines，Schulman 延續了他對後訓練與強化學習的長期關注，但方向更強調「把客製化的能力交到使用者手上」。2025 年 9 月，實驗室發表研究文章〈LoRA Without Regret〉，探討低秩適應（LoRA）微調在何種條件下能媲美完整微調；同年 10 月，公司推出 Tinker——一個讓研究者與開發者能以較低門檻微調開放權重模型的 API。&lt;/p&gt;
+&lt;p&gt;2026 年，Thinking Machines 進入更活躍的階段。年初，技術長 Barret Zoph 離職回到 OpenAI，由 PyTorch 共同創造者 Soumith Chintala 接任技術長，Schulman 則續任首席科學家。7 月，公司發表題為〈The Future Worth Building Is Human〉的理念宣言，提出「互動模型」（interaction models）的概念，主張 AI 應延伸人類的意志與判斷，而非一味追求完全自主的代理人；同月也發布了首個開放權重模型 Inkling，之後陸續推出 Inkling Small 與 Inkling 2 Mini 等版本。&lt;/p&gt;
+&lt;p&gt;在公開場合，Schulman 對產業中「遞迴自我改進即將到來」的說法保持審慎態度，認為 AI 系統的改進仍需要人類提供的外部迴路與判斷。他也持續關注如何讓模型更誠實、更可靠地陳述事實——這與他早年投入 RLHF 的初衷一脈相承。&lt;/p&gt;
+&lt;h2&gt;研究風格與影響&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;研究風格與影響&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%a0%94%e7%a9%b6%e9%a2%a8%e6%a0%bc%e8%88%87%e5%bd%b1%e9%9f%bf&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;綜觀 Schulman 的研究生涯，可以看出幾個鮮明的特質。第一，他偏好簡潔而實用的方法：PPO 之所以普及，不在於理論最完美，而在於它「夠好用」。第二，他重視理論與工程之間的平衡，既能寫出嚴謹的數學推導，也親自投入大規模系統的實作。第三，他始終把「對齊」視為核心問題——從讓機器人穩定學習，到讓語言模型理解並遵循人類意圖，主軸從未改變。&lt;/p&gt;
+&lt;p&gt;他的貢獻也獲得廣泛肯定，包括入選《MIT Technology Review》的創新者名單，以及獲頒柏克萊加州大學的校友成就獎。&lt;/p&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;有人說，Schulman 在短時間內從 OpenAI 到 Anthropic、再到 Thinking Machines，看似頻繁轉換跑道；但若細看他的研究，會發現他關心的問題其實從未改變：如何讓學習中的系統穩定進步，並讓它們的行為與人類的目標相符。在 AI 能力快速躍進的今天，這個問題比以往任何時候都更加重要，而 John Schulman 依然是這個領域中最值得關注的研究者之一。&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
       <title>蘇黎世聯邦理工學院：阿爾卑斯山下的科學殿堂</title>
       <link>https://jinchen0316.github.io/article/eth-zurich/</link>
       <pubDate>Fri, 25 Dec 2026 19:16:24 +0800</pubDate>
@@ -3042,630 +3397,6 @@
 &lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;攝影是科學，也是藝術；是記錄，也是表達。它讓我們留住時間，也讓我們學會觀看。無論手中拿的是昂貴的單眼相機，還是一支普通的手機，真正決定一張照片價值的，始終是按下快門的那個人——他的眼光、他的情感，以及他對這個世界的好奇與溫柔。&lt;/p&gt;
 &lt;p&gt;下一次舉起相機之前，不妨先停下來，深呼吸，好好看一看眼前的光。因為每一道光，都只會出現一次。&lt;/p&gt;
-
-      </description>
-    </item>
-    
-    <item>
-      <title>從車庫到世界：蘋果公司的創新之路</title>
-      <link>https://jinchen0316.github.io/article/apple/</link>
-      <pubDate>Sat, 19 Dec 2026 11:54:40 +0800</pubDate>
-      
-      <guid>https://jinchen0316.github.io/article/apple/</guid>
-      <description>
-        
-        
-        &lt;p&gt;在今天，很難找到一家公司像蘋果（Apple）一樣，深刻地融入人們的日常生活。早晨被 iPhone 的鬧鐘喚醒，通勤時用 AirPods 聽音樂，工作時打開 MacBook，運動時讓 Apple Watch 記錄心率——對全球數十億人而言，Apple 早已不只是一個品牌，而是一種生活方式。然而，這家如今影響力無遠弗屆的科技巨擘，最初只是兩個年輕人在車庫裡的一個夢想。&lt;/p&gt;
-&lt;h2&gt;車庫裡誕生的夢想&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;車庫裡誕生的夢想&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e8%bb%8a%e5%ba%ab%e8%a3%a1%e8%aa%95%e7%94%9f%e7%9a%84%e5%a4%a2%e6%83%b3&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;1976 年，史蒂夫・賈伯斯（Steve Jobs）與史蒂夫・沃茲尼克（Steve Wozniak）在加州創立了 Apple。沃茲尼克是才華洋溢的工程師，賈伯斯則擁有敏銳的商業直覺與對產品的獨特品味。兩人打造的 Apple I 與隨後推出的 Apple II，讓個人電腦第一次走進一般家庭與學校，也讓這家年輕的公司迅速崛起。&lt;/p&gt;
-&lt;p&gt;1984 年，Apple 推出 Macintosh，以圖形化介面與滑鼠取代冰冷的指令列，讓「人人都能使用電腦」成為可能。然而成功並未一路延續。隔年，賈伯斯因內部權力鬥爭離開自己創辦的公司，Apple 也在此後十餘年間陷入產品線混亂、市占下滑的困境，到了 1990 年代中期，甚至一度瀕臨破產。&lt;/p&gt;
-&lt;h2&gt;王者歸來與重新定義產業&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;王者歸來與重新定義產業&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e7%8e%8b%e8%80%85%e6%ad%b8%e4%be%86%e8%88%87%e9%87%8d%e6%96%b0%e5%ae%9a%e7%be%a9%e7%94%a2%e6%a5%ad&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;1997 年，Apple 收購賈伯斯創辦的 NeXT，賈伯斯重返舵手位置，展開大刀闊斧的改革。他砍掉大量產品，只專注做少數真正出色的東西。1998 年色彩繽紛的 iMac 讓 Apple 重新站穩腳步，而接下來的十年，則成為 Apple 改寫科技史的黃金時期。&lt;/p&gt;
-&lt;p&gt;2001 年，iPod 與「把一千首歌放進口袋」的口號，徹底改變了人們聽音樂的方式；隨後的 iTunes Store 更重塑了整個音樂產業的商業模式。2007 年，賈伯斯在舞台上發表初代 iPhone，將手機、音樂播放器與網路裝置合而為一。隔年上線的 App Store，則催生出全新的行動應用程式經濟，讓無數開發者得以靠一支 App 改變世界。2010 年問世的 iPad，又再次開創了平板電腦這個品類。&lt;/p&gt;
-&lt;p&gt;這段時期的 Apple，展現了一種罕見的能力：它往往不是第一個做出某類產品的公司，卻總能把產品做到最好用，進而定義整個產業的標準。&lt;/p&gt;
-&lt;h2&gt;Tim Cook 時代：從創新者到巨擘&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;tim-cook-時代從創新者到巨擘&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#tim-cook-%e6%99%82%e4%bb%a3%e5%be%9e%e5%89%b5%e6%96%b0%e8%80%85%e5%88%b0%e5%b7%a8%e6%93%98&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2011 年，賈伯斯因病辭世，營運長提姆・庫克（Tim Cook）接下執行長一職。當時許多人懷疑，少了賈伯斯的 Apple 是否還能保有創新能力。庫克以不同於前任的方式證明了自己：他以卓越的供應鏈管理能力擴大營運規模，並推出 Apple Watch、AirPods 等新產品，使穿戴裝置成為新的成長引擎。&lt;/p&gt;
-&lt;p&gt;更重要的是，庫克帶領 Apple 從「賣硬體的公司」轉型為「經營生態系的公司」。App Store、iCloud、Apple Music、Apple Pay 與 Apple TV+ 等服務，建立在全球超過 25 億台活躍裝置之上，讓 Apple 在賣出產品之後，仍能持續與使用者維持關係。2020 年，Apple 更讓 Mac 改用自行研發的 Apple Silicon 晶片，在效能與續航上大幅領先，再次展現軟硬體整合的威力。在庫克執掌的十五年間，Apple 成為全球最有價值的企業之一。&lt;/p&gt;
-&lt;h2&gt;Apple 成功的祕密&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;apple-成功的祕密&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#apple-%e6%88%90%e5%8a%9f%e7%9a%84%e7%a5%95%e5%af%86&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;回顧 Apple 近五十年的歷史，可以歸納出幾個貫穿始終的核心特質。&lt;/p&gt;
-&lt;p&gt;第一是對設計與體驗的執著。對 Apple 而言，設計不只是外觀，而是「東西如何運作」。從開箱的觸感到介面的每一個動畫，Apple 都試圖讓科技變得自然而直覺。&lt;/p&gt;
-&lt;p&gt;第二是軟硬體的垂直整合。Apple 同時掌握晶片、作業系統、應用程式與雲端服務，因此能讓 iPhone、Mac、iPad 與 Apple Watch 之間無縫串連。這種整合帶來流暢的使用體驗，也讓使用者一旦進入 Apple 生態系，就很難離開。&lt;/p&gt;
-&lt;p&gt;第三是專注與取捨。賈伯斯曾說，專注就是對其他上百個好點子說「不」。Apple 的產品線始終相對精簡，寧可少做，也要做好。&lt;/p&gt;
-&lt;p&gt;第四是對隱私的堅持。在數據即財富的網路時代，Apple 選擇將「隱私是基本人權」作為品牌承諾，盡可能在裝置端處理個人資料，這也成為它與其他科技巨頭最鮮明的區隔之一。&lt;/p&gt;
-&lt;h2&gt;新時代的挑戰&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;新時代的挑戰&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e6%96%b0%e6%99%82%e4%bb%a3%e7%9a%84%e6%8c%91%e6%88%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2026 年 9 月，Apple 迎來十五年來首次執行長交接。出身硬體工程部門、曾主導 Apple Silicon 等關鍵計畫的約翰・特努斯（John Ternus）接任執行長，庫克則轉任執行董事長。新領導人面對的，是一個與過去截然不同的科技世界。&lt;/p&gt;
-&lt;p&gt;首先是人工智慧的浪潮。在生成式 AI 競賽中，Apple 被普遍認為起步較慢，最終選擇與 Google 合作，以 Gemini 模型為基礎重建 Siri。如何在堅守隱私原則的同時，讓 AI 真正融入使用者的日常體驗，是 Apple 必須回答的課題。其次，各國監管機構對 App Store 的封閉模式日益嚴格，歐盟的《數位市場法》與美國的反壟斷訴訟，都在挑戰 Apple 長期以來的商業模式。此外，中美之間的地緣政治角力與全球零組件成本上漲，也讓 Apple 高度依賴亞洲製造的供應鏈面臨考驗。&lt;/p&gt;
-&lt;p&gt;與此同時，Apple 也持續嘗試開創新局。首款摺疊式手機 iPhone Duo、空間運算裝置 Vision Pro，以及結合健康監測的穿戴裝置，都是它押注未來的方向。這些新產品能否成為「下一個 iPhone」，將決定 Apple 下一個十年的樣貌。&lt;/p&gt;
-&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;從車庫裡的一塊電路板，到口袋裡連結全世界的智慧型手機，Apple 的故事是一部關於創新、失敗與重生的歷史。它曾經瀕臨倒閉，也曾數度改寫產業規則；它的成功不只來自技術，更來自一種信念——科技應該以人為本，讓複雜的事情變得簡單。&lt;/p&gt;
-&lt;p&gt;賈伯斯曾在 2005 年的史丹佛畢業典禮演講中勉勵學生：「求知若飢，虛心若愚（Stay hungry, stay foolish）。」對站在 AI 新時代起點上的 Apple 而言，這句話或許比以往任何時候都更加貼切。&lt;/p&gt;
-
-      </description>
-    </item>
-    
-    <item>
-      <title>伊隆・馬斯克：在爭議中改寫未來的夢想家</title>
-      <link>https://jinchen0316.github.io/article/elon-musk/</link>
-      <pubDate>Sat, 19 Dec 2026 11:29:45 +0800</pubDate>
-      
-      <guid>https://jinchen0316.github.io/article/elon-musk/</guid>
-      <description>
-        
-        
-        &lt;p&gt;在當代科技與商業的舞台上，很少有人能像伊隆・馬斯克（Elon Musk）一樣，同時引發如此強烈的崇拜與批評。他打造了可重複使用的火箭，推動電動車走入主流，並將「移民火星」從科幻小說帶進企業的發展藍圖。然而，他的言行、管理風格與政治參與，也讓他成為全球最具爭議性的人物之一。理解馬斯克，某種程度上就是理解這個時代對創新、財富與權力的複雜情感。&lt;/p&gt;
-&lt;h2&gt;一、從南非少年到矽谷創業家&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一從南非少年到矽谷創業家&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b8%80%e5%be%9e%e5%8d%97%e9%9d%9e%e5%b0%91%e5%b9%b4%e5%88%b0%e7%9f%bd%e8%b0%b7%e5%89%b5%e6%a5%ad%e5%ae%b6&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;馬斯克於1971年出生於南非普勒托利亞。他自幼熱愛閱讀與電腦，據說十二歲時便自行編寫並賣出一款電子遊戲。青年時期，他離開南非，先到加拿大，再轉往美國賓州大學攻讀物理學與經濟學。原本獲准進入史丹佛大學攻讀博士的他，僅僅數天後便決定休學，投身正在萌芽的網際網路浪潮。&lt;/p&gt;
-&lt;p&gt;1995年，他與弟弟共同創立線上城市指南公司 Zip2，並於1999年將其出售。隨後他創立網路金融服務公司 X.com，後來與 Confinity 合併，發展成為家喻戶曉的 PayPal。2002年 eBay 收購 PayPal，讓年僅三十出頭的馬斯克累積了第一桶金，也為他日後更大膽的冒險奠定了基礎。&lt;/p&gt;
-&lt;h2&gt;二、SpaceX：把火箭變成可以重複使用的交通工具&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二spacex把火箭變成可以重複使用的交通工具&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%ba%8cspacex%e6%8a%8a%e7%81%ab%e7%ae%ad%e8%ae%8a%e6%88%90%e5%8f%af%e4%bb%a5%e9%87%8d%e8%a4%87%e4%bd%bf%e7%94%a8%e7%9a%84%e4%ba%a4%e9%80%9a%e5%b7%a5%e5%85%b7&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;2002年，馬斯克創立太空探索技術公司 SpaceX，目標是大幅降低太空運輸的成本，最終讓人類成為「多行星物種」。創業初期困難重重，獵鷹一號火箭連續三次發射失敗，公司一度瀕臨破產。直到2008年第四次發射成功，SpaceX 才成為第一家以自有資金開發的液體燃料火箭送入軌道的私人公司。&lt;/p&gt;
-&lt;p&gt;此後，SpaceX 不斷締造歷史：獵鷹九號一級火箭成功垂直回收並重複使用，改變了整個航太產業的成本結構；載人龍飛船將太空人送往國際太空站，讓美國重新擁有本土載人發射能力；星鏈（Starlink）衛星網路則為偏遠地區與災區提供網路服務。至於巨型火箭「星艦」（Starship），則承載著馬斯克登陸火星的終極夢想。&lt;/p&gt;
-&lt;h2&gt;三、特斯拉：推動電動車革命&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三特斯拉推動電動車革命&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b8%89%e7%89%b9%e6%96%af%e6%8b%89%e6%8e%a8%e5%8b%95%e9%9b%bb%e5%8b%95%e8%bb%8a%e9%9d%a9%e5%91%bd&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;馬斯克並非特斯拉的最初創辦人，但他自2004年起成為主要投資者與董事長，並於2008年出任執行長。在傳統車廠普遍對電動車持保留態度的年代，特斯拉以 Roadster、Model S 等車款證明電動車也能兼具性能、續航與設計感。其後推出的 Model 3 與 Model Y，更讓電動車進入大眾市場。&lt;/p&gt;
-&lt;p&gt;特斯拉的影響遠不止於汽車本身。它推動了電池技術、充電基礎設施與車載軟體更新的發展，也迫使全球車廠加速電動化轉型。不過，特斯拉在自動駕駛技術的宣傳、產品交付時程與工作環境等方面，也長期面臨外界質疑。&lt;/p&gt;
-&lt;h2&gt;四、多元布局：從腦機介面到人工智慧&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四多元布局從腦機介面到人工智慧&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%9b%9b%e5%a4%9a%e5%85%83%e5%b8%83%e5%b1%80%e5%be%9e%e8%85%a6%e6%a9%9f%e4%bb%8b%e9%9d%a2%e5%88%b0%e4%ba%ba%e5%b7%a5%e6%99%ba%e6%85%a7&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;除了 SpaceX 與特斯拉，馬斯克的事業版圖相當廣泛。他參與創立了人工智慧研究機構 OpenAI（後來退出董事會），並創辦了開發腦機介面的 Neuralink、致力於地下隧道運輸的 The Boring Company，以及人工智慧公司 xAI。2022年，他以約440億美元收購社群平台 Twitter，隨後將其更名為「X」，並大幅裁員、改變內容審核政策，引發廣泛討論。&lt;/p&gt;
-&lt;h2&gt;五、爭議與批評&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五爭議與批評&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%ba%94%e7%88%ad%e8%ad%b0%e8%88%87%e6%89%b9%e8%a9%95&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;馬斯克的成功伴隨著大量爭議。他在社群媒體上的發言經常引發風波，有時甚至影響公司股價並招致監管機關調查。他的管理方式以高壓、要求極高著稱，有人視之為推動突破的動力，也有人批評其忽視員工權益。近年來，他日益積極地參與政治，包括在美國政府中擔任與政府效率改革相關的角色，使他的形象更加兩極化。&lt;/p&gt;
-&lt;p&gt;此外，他屢次提出過於樂觀的時程預測——例如自動駕駛與火星任務——也讓批評者認為他擅長製造話題多於兌現承諾。然而支持者則指出，正是這種近乎狂妄的目標設定，才讓許多原本被認為不可能的事情得以實現。&lt;/p&gt;
-&lt;h2&gt;六、結語：如何看待馬斯克&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;六結語如何看待馬斯克&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%85%ad%e7%b5%90%e8%aa%9e%e5%a6%82%e4%bd%95%e7%9c%8b%e5%be%85%e9%a6%ac%e6%96%af%e5%85%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;馬斯克是一位難以簡單定義的人物。他既是工程師、創業家，也是話題製造者與權力玩家。他證明了個人的願景與意志能夠撼動龐大的產業，但他的爭議也提醒我們：當財富、科技與影響力高度集中於少數人手中時，社會需要更審慎的監督與討論。&lt;/p&gt;
-&lt;p&gt;無論喜歡與否，馬斯克都已在電動車、太空探索與網路平台等領域留下深刻的印記。或許最公允的看法是：欣賞他敢於挑戰不可能的勇氣，同時對他的言行保持獨立而批判的思考。畢竟，未來不應只由一個人來書寫。&lt;/p&gt;
-
-      </description>
-    </item>
-    
-    <item>
-      <title>現代電腦網路技術解析：從分層架構到新世代協定</title>
-      <link>https://jinchen0316.github.io/article/computer-networks/</link>
-      <pubDate>Sat, 19 Dec 2026 11:28:19 +0800</pubDate>
-      
-      <guid>https://jinchen0316.github.io/article/computer-networks/</guid>
-      <description>
-        
-        
-        &lt;h2&gt;一、前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一前言&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b8%80%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;電腦網路是現代資訊社會的基礎設施。從瀏覽網頁、視訊會議、雲端運算到物聯網裝置，所有服務都仰賴一套由硬體、協定與軟體共同構成的複雜系統。本文將以分層架構為主軸，依序說明各層的核心技術與運作原理，並探討網路安全與未來發展趨勢。&lt;/p&gt;
-&lt;h2&gt;二、分層架構：OSI 與 TCP/IP 模型&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二分層架構osi-與-tcpip-模型&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%ba%8c%e5%88%86%e5%b1%a4%e6%9e%b6%e6%a7%8bosi-%e8%88%87-tcpip-%e6%a8%a1%e5%9e%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;為了降低設計複雜度，網路系統採用「分層」的概念：每一層只負責特定功能，並透過明確定義的介面為上一層提供服務。最常被引用的兩種模型為 ISO 制定的 OSI 七層模型，以及實際網際網路所採用的 TCP/IP 四層模型。兩者的對應關係如下表：&lt;/p&gt;
-&lt;table&gt;
-	&lt;thead&gt;
-			&lt;tr&gt;
-					&lt;th style=&#34;text-align: left&#34;&gt;OSI 七層模型&lt;/th&gt;
-					&lt;th style=&#34;text-align: left&#34;&gt;TCP/IP 模型&lt;/th&gt;
-					&lt;th style=&#34;text-align: left&#34;&gt;代表協定／技術&lt;/th&gt;
-					&lt;th style=&#34;text-align: left&#34;&gt;資料單位&lt;/th&gt;
-			&lt;/tr&gt;
-	&lt;/thead&gt;
-	&lt;tbody&gt;
-			&lt;tr&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;應用層、表現層、會議層&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;應用層&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;HTTP、DNS、SMTP、TLS&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;訊息（Message）&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;傳輸層&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;傳輸層&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;TCP、UDP、QUIC&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;區段（Segment）／資料包（Datagram）&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;網路層&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;網際網路層&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;IPv4、IPv6、ICMP、OSPF、BGP&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;封包（Packet）&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;資料鏈結層、實體層&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;網路存取層&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;Ethernet、Wi-Fi（IEEE 802.11）、光纖&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;訊框（Frame）／位元（Bit）&lt;/td&gt;
-			&lt;/tr&gt;
-	&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;資料在傳送端由上而下逐層加上標頭（封裝，Encapsulation），在接收端則由下而上逐層剝除（解封裝）。這種設計讓各層可以獨立演進，例如應用程式不需要知道底層是有線網路還是無線網路。&lt;/p&gt;
-&lt;h2&gt;三、實體層與資料鏈結層：從訊號到訊框&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三實體層與資料鏈結層從訊號到訊框&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b8%89%e5%af%a6%e9%ab%94%e5%b1%a4%e8%88%87%e8%b3%87%e6%96%99%e9%8f%88%e7%b5%90%e5%b1%a4%e5%be%9e%e8%a8%8a%e8%99%9f%e5%88%b0%e8%a8%8a%e6%a1%86&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;實體層負責將位元轉換為電訊號、光訊號或無線電波，常見傳輸媒介包括雙絞線、光纖與無線頻譜。資料鏈結層則在同一個區域網路內，以 MAC 位址（48 位元的硬體位址）識別裝置，並將資料組成訊框傳送。&lt;/p&gt;
-&lt;h3&gt;3.1 乙太網路（Ethernet）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;31-乙太網路ethernet&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#31-%e4%b9%99%e5%a4%aa%e7%b6%b2%e8%b7%afethernet&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;乙太網路是目前最普及的有線區域網路技術。早期共享媒介的乙太網路使用 CSMA/CD（載波感測多重存取／碰撞偵測）處理碰撞；現代網路則以交換器（Switch）為核心，採全雙工點對點連線，碰撞問題已基本消失。交換器會學習各埠所連接的 MAC 位址，建立轉送表，只把訊框送往正確的埠。此外，VLAN（IEEE 802.1Q）技術可在同一台實體交換器上切分出多個邏輯網段。&lt;/p&gt;
-&lt;h3&gt;3.2 無線區域網路（Wi-Fi）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;32-無線區域網路wi-fi&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#32-%e7%84%a1%e7%b7%9a%e5%8d%80%e5%9f%9f%e7%b6%b2%e8%b7%afwi-fi&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;無線網路因無法在傳送時偵測碰撞，改用 CSMA/CA（碰撞避免）機制。近年的 Wi-Fi 6／6E 引入 OFDMA 與 MU-MIMO，提升多裝置環境下的效率；Wi-Fi 7（IEEE 802.11be）進一步支援 320 MHz 頻寬與多鏈路操作（MLO），可同時使用多個頻段傳輸以降低延遲。&lt;/p&gt;
-&lt;h2&gt;四、網路層：IP 定址與路由&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四網路層ip-定址與路由&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%9b%9b%e7%b6%b2%e8%b7%af%e5%b1%a4ip-%e5%ae%9a%e5%9d%80%e8%88%87%e8%b7%af%e7%94%b1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;網路層的任務是讓封包跨越多個網路，從來源主機抵達目的主機。其核心是網際網路協定（IP）與路由機制。&lt;/p&gt;
-&lt;h3&gt;4.1 IPv4 與 IPv6&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;41-ipv4-與-ipv6&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#41-ipv4-%e8%88%87-ipv6&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;IPv4 使用 32 位元位址，理論上約有 43 億個位址，早已不敷使用。為延緩枯竭，業界廣泛採用 CIDR（無類別域間路由）以提高位址分配效率，以及 NAT（網路位址轉譯）讓多台私有網路裝置共用一個公有 IP。IPv6 則使用 128 位元位址，從根本上解決位址不足問題，並簡化標頭格式、內建無狀態位址自動設定（SLAAC）功能。&lt;/p&gt;
-&lt;h3&gt;4.2 路由協定&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;42-路由協定&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#42-%e8%b7%af%e7%94%b1%e5%8d%94%e5%ae%9a&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;路由器依據路由表決定封包的下一跳。路由表可由管理者手動設定（靜態路由），也可由路由協定動態學習。路由協定依作用範圍可分為兩類：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;內部閘道協定（IGP）：用於單一自治系統（AS）內部，例如以 Dijkstra 最短路徑演算法為基礎的鏈路狀態協定 OSPF 與 IS-IS。&lt;/li&gt;
-&lt;li&gt;外部閘道協定（EGP）：用於自治系統之間，目前網際網路唯一使用的是 BGP（Border Gateway Protocol）。BGP 屬於路徑向量協定，著重於政策控制而非單純的最短路徑，是串連全球網際網路的關鍵。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;五、傳輸層：TCP 與 UDP&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五傳輸層tcp-與-udp&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%ba%94%e5%82%b3%e8%bc%b8%e5%b1%a4tcp-%e8%88%87-udp&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;傳輸層提供行程對行程（process-to-process）的通訊，並以連接埠號碼（Port）區分同一主機上的不同應用程式。&lt;/p&gt;
-&lt;h3&gt;5.1 TCP：可靠的位元組串流&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;51-tcp可靠的位元組串流&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#51-tcp%e5%8f%af%e9%9d%a0%e7%9a%84%e4%bd%8d%e5%85%83%e7%b5%84%e4%b8%b2%e6%b5%81&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;TCP（Transmission Control Protocol）是連線導向的協定，提供可靠、有序的資料傳輸。其主要機制包括：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;三向交握（Three-way Handshake）：以 SYN、SYN-ACK、ACK 建立連線並同步序號。&lt;/li&gt;
-&lt;li&gt;確認與重傳：接收端回送 ACK，傳送端在逾時或收到重複 ACK 時重傳遺失的資料。&lt;/li&gt;
-&lt;li&gt;流量控制（Flow Control）：透過接收視窗（rwnd）避免傳送端壓垮接收端。&lt;/li&gt;
-&lt;li&gt;壅塞控制（Congestion Control）：透過壅塞視窗（cwnd）避免壓垮網路。傳統演算法包括慢啟動、壅塞避免、快速重傳與快速恢復；Linux 預設的 CUBIC 與 Google 提出、以頻寬與延遲估測為基礎的 BBR 是目前常見的實作。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h3&gt;5.2 UDP：輕量的資料包服務&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;52-udp輕量的資料包服務&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#52-udp%e8%bc%95%e9%87%8f%e7%9a%84%e8%b3%87%e6%96%99%e5%8c%85%e6%9c%8d%e5%8b%99&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;UDP（User Datagram Protocol）是無連線協定，標頭僅 8 位元組，不保證送達與順序。它適合對延遲敏感、可容忍少量遺失的應用，例如 DNS 查詢、即時語音與視訊、線上遊戲，也是 QUIC 協定的承載基礎。&lt;/p&gt;
-&lt;h2&gt;六、應用層：DNS 與 HTTP 的演進&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;六應用層dns-與-http-的演進&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%85%ad%e6%87%89%e7%94%a8%e5%b1%a4dns-%e8%88%87-http-%e7%9a%84%e6%bc%94%e9%80%b2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;6.1 網域名稱系統（DNS）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;61-網域名稱系統dns&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#61-%e7%b6%b2%e5%9f%9f%e5%90%8d%e7%a8%b1%e7%b3%bb%e7%b5%b1dns&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;DNS 將人類易讀的網域名稱（如 &lt;a href=&#34;https://www.example.com&#34;target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;www.example.com&lt;/a&gt;）解析為 IP 位址。它是一個階層式、分散式的資料庫：遞迴解析器依序查詢根伺服器、頂級網域（TLD）伺服器與權威伺服器，並透過快取與 TTL 機制降低查詢負載。為保護隱私與完整性，DNSSEC、DNS over HTTPS（DoH）與 DNS over TLS（DoT）等技術也逐漸普及。&lt;/p&gt;
-&lt;h3&gt;6.2 HTTP 的演進&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;62-http-的演進&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#62-http-%e7%9a%84%e6%bc%94%e9%80%b2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;HTTP 是全球資訊網的核心協定，其演進反映了效能需求的變化：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;HTTP/1.1：引入持久連線（Keep-Alive），但同一連線上的請求必須依序處理，容易產生隊頭阻塞（Head-of-Line Blocking）。&lt;/li&gt;
-&lt;li&gt;HTTP/2：採用二進位分幀與多工（Multiplexing），單一 TCP 連線可並行多個串流，並以 HPACK 壓縮標頭；然而 TCP 層的封包遺失仍會阻塞所有串流。&lt;/li&gt;
-&lt;li&gt;HTTP/3：改以基於 UDP 的 QUIC 協定為傳輸層，每個串流獨立處理遺失，徹底解決傳輸層隊頭阻塞；QUIC 並內建 TLS 1.3，可做到 1-RTT 甚至 0-RTT 建立連線，且支援連線遷移，適合行動裝置在 Wi-Fi 與行動網路間切換。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;七、網路安全&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;七網路安全&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b8%83%e7%b6%b2%e8%b7%af%e5%ae%89%e5%85%a8&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;網路的開放性也帶來各種威脅，安全機制必須貫穿各個層次：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;加密通訊：TLS 1.3 簡化了交握流程、移除不安全的加密套件，並強制提供前向保密（Forward Secrecy）。&lt;/li&gt;
-&lt;li&gt;存取控制：防火牆依據位址、連接埠與連線狀態過濾流量；次世代防火牆（NGFW）更能辨識應用程式並整合入侵防禦（IPS）。&lt;/li&gt;
-&lt;li&gt;零信任架構（Zero Trust）：不再預設內部網路可信，而是對每一次存取持續驗證身分與裝置狀態，遵循「永不信任，持續驗證」原則。&lt;/li&gt;
-&lt;li&gt;DDoS 防護：透過流量清洗中心、Anycast 分散流量與速率限制等方式，抵禦分散式阻斷服務攻擊。&lt;/li&gt;
-&lt;li&gt;後量子密碼學：為因應未來量子電腦可能破解現行公鑰演算法，業界已開始在 TLS 中導入混合式後量子金鑰交換（例如結合 X25519 與 ML-KEM）。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;八、新興趨勢&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;八新興趨勢&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%85%ab%e6%96%b0%e8%88%88%e8%b6%a8%e5%8b%a2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;8.1 軟體定義網路（SDN）與網路功能虛擬化（NFV）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;81-軟體定義網路sdn與網路功能虛擬化nfv&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#81-%e8%bb%9f%e9%ab%94%e5%ae%9a%e7%be%a9%e7%b6%b2%e8%b7%afsdn%e8%88%87%e7%b6%b2%e8%b7%af%e5%8a%9f%e8%83%bd%e8%99%9b%e6%93%ac%e5%8c%96nfv&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;SDN 將控制平面（決定封包怎麼走）與資料平面（實際轉送封包）分離，由集中式控制器以程式化方式管理整個網路，大幅提升彈性與自動化程度。NFV 則將防火牆、負載平衡器等傳統專用硬體功能改以虛擬機器或容器在通用伺服器上執行，降低成本並加速服務部署。&lt;/p&gt;
-&lt;h3&gt;8.2 5G 與邊緣運算&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;82-5g-與邊緣運算&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#82-5g-%e8%88%87%e9%82%8a%e7%b7%a3%e9%81%8b%e7%ae%97&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;5G 行動網路提供三大應用情境：增強型行動寬頻（eMBB）、超可靠低延遲通訊（URLLC）與大規模機器型通訊（mMTC）。搭配網路切片（Network Slicing）技術，營運商可在同一實體網路上為不同應用提供差異化服務品質。邊緣運算（Edge Computing）則將運算資源部署在靠近使用者的位置，縮短延遲，適用於自駕車、工業自動化與擴增實境等場景。&lt;/p&gt;
-&lt;h3&gt;8.3 AI 與網路的雙向融合&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;83-ai-與網路的雙向融合&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#83-ai-%e8%88%87%e7%b6%b2%e8%b7%af%e7%9a%84%e9%9b%99%e5%90%91%e8%9e%8d%e5%90%88&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;一方面，AI 被應用於網路維運（AIOps），用於流量預測、異常偵測與自動化故障排除；另一方面，大型 AI 模型訓練叢集對資料中心網路提出極高要求，推動了 400G／800G 乙太網路、RDMA（RoCE）以及超乙太網路聯盟（Ultra Ethernet Consortium）等新技術的發展。&lt;/p&gt;
-&lt;h2&gt;九、結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;九結語&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b9%9d%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;從實體訊號到應用協定，電腦網路以分層架構將複雜問題拆解為可管理的模組，並在數十年間持續演進。IPv6 的普及、QUIC 與 HTTP/3 的廣泛部署、零信任安全模型，以及 SDN、5G 與 AI 帶來的變革，都顯示網路技術仍處於快速發展之中。理解這些基礎原理與發展脈絡，是設計、維運與保護現代資訊系統不可或缺的能力。&lt;/p&gt;
-
-      </description>
-    </item>
-    
-    <item>
-      <title>精神能量的提升與回復：在耗損的時代，學會為自己充電</title>
-      <link>https://jinchen0316.github.io/article/mental-energy/</link>
-      <pubDate>Sat, 19 Dec 2026 11:27:19 +0800</pubDate>
-      
-      <guid>https://jinchen0316.github.io/article/mental-energy/</guid>
-      <description>
-        
-        
-        &lt;p&gt;你是否有過這樣的經驗：明明睡滿了八小時，醒來卻依然覺得疲憊；週末什麼事都沒做，到了週一反而更提不起勁。這種「累」，往往不是身體的累，而是精神能量的枯竭。在資訊爆炸、節奏緊湊的現代生活中，學會辨識、回復與提升自己的精神能量，已不再是奢侈的自我照顧，而是維持生活品質的基本功。&lt;/p&gt;
-&lt;h2&gt;一、什麼是精神能量&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一什麼是精神能量&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b8%80%e4%bb%80%e9%ba%bc%e6%98%af%e7%b2%be%e7%a5%9e%e8%83%bd%e9%87%8f&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;精神能量可以理解為我們用來專注、思考、做決定、調節情緒與投入人際互動的內在資源。它與體力相關，卻不完全相同。一個人可能體力充沛，卻因為長期焦慮而心神渙散；也可能身體疲倦，內心卻因為做著熱愛的事而感到充實。&lt;/p&gt;
-&lt;p&gt;心理學研究常將這種資源比喻為一個「蓄水池」：每一次的專注、自我克制與情緒壓抑，都會從池中取水；而休息、意義感與正向連結，則會讓水位回升。理解這個比喻的關鍵在於——能量不是固定的，它會流失，也能被補充，甚至能透過長期的練習讓蓄水池本身變得更大。&lt;/p&gt;
-&lt;h2&gt;二、精神能量為何悄悄流失&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二精神能量為何悄悄流失&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%ba%8c%e7%b2%be%e7%a5%9e%e8%83%bd%e9%87%8f%e7%82%ba%e4%bd%95%e6%82%84%e6%82%84%e6%b5%81%e5%a4%b1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;要回復能量，首先得看清它從哪裡漏掉。常見的耗損來源包括：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;過度的決策負擔：從早餐吃什麼到工作上的大小判斷，每一個選擇都在消耗心力。&lt;/li&gt;
-&lt;li&gt;注意力的碎片化：不斷切換於訊息、通知與任務之間，大腦始終無法進入深度狀態。&lt;/li&gt;
-&lt;li&gt;未完成的事：懸而未決的待辦事項與擔憂，會在背景持續佔用心理空間。&lt;/li&gt;
-&lt;li&gt;情緒的壓抑與內耗：反覆咀嚼過去的不愉快、或對未來過度預想，都是無聲的消耗。&lt;/li&gt;
-&lt;li&gt;缺乏意義的忙碌：當行動與內在價值脫節，即使做得不多，也會感到格外疲乏。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;值得注意的是，許多耗損並非來自「做得太多」，而是來自「心不在焉地做」或「一直在想卻沒有做」。&lt;/p&gt;
-&lt;h2&gt;三、回復：休息不只有一種&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三回復休息不只有一種&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b8%89%e5%9b%9e%e5%be%a9%e4%bc%91%e6%81%af%e4%b8%8d%e5%8f%aa%e6%9c%89%e4%b8%80%e7%a8%ae&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;很多人以為休息就是躺著滑手機，但這種被動的放空，往往只是換了一種方式消耗注意力。真正有效的回復，需要對症下藥。我們可以把休息分為幾種類型：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;身體的休息：充足且規律的睡眠、適度的伸展與放鬆，是一切回復的基礎。&lt;/li&gt;
-&lt;li&gt;心智的休息：短暫離開螢幕、散步、凝視窗外，讓大腦從持續運轉中暫停。&lt;/li&gt;
-&lt;li&gt;感官的休息：減少噪音、強光與資訊刺激，給自己一段安靜的時光。&lt;/li&gt;
-&lt;li&gt;情緒的休息：找到可以安心說真話的對象，或透過書寫整理內心感受。&lt;/li&gt;
-&lt;li&gt;社交的休息：辨識哪些關係讓你充電、哪些讓你耗竭，並適度調整相處的比例。&lt;/li&gt;
-&lt;li&gt;創造性的休息：接觸大自然、藝術或音樂，讓心靈重新感受驚奇與美。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;當你感到疲憊時，不妨先問自己：「我缺的是哪一種休息？」答案往往比一場長覺更能直指核心。&lt;/p&gt;
-&lt;h2&gt;四、提升：讓蓄水池變得更大&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四提升讓蓄水池變得更大&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%9b%9b%e6%8f%90%e5%8d%87%e8%ae%93%e8%93%84%e6%b0%b4%e6%b1%a0%e8%ae%8a%e5%be%97%e6%9b%b4%e5%a4%a7&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;回復是把水補回來，提升則是擴大容量。這需要時間與持續的投入，但效果更為深遠。&lt;/p&gt;
-&lt;p&gt;第一，建立穩定的生活節律。規律的作息、飲食與運動，能讓身體與大腦處於可預期的狀態，減少不必要的內在消耗。研究一再顯示，規律運動不僅改善體能，也能提升專注力與情緒韌性。&lt;/p&gt;
-&lt;p&gt;第二，培養專注的能力。透過冥想、正念練習或單一任務的工作方式，訓練注意力回到當下。專注本身會帶來一種平靜的滿足感，這正是精神能量充沛的狀態。&lt;/p&gt;
-&lt;p&gt;第三，連結意義與價值。當我們清楚知道自己為何而做，同樣的付出所帶來的疲累感會大幅降低。定期反思自己重視什麼，並讓日常行動與之對齊，是最根本的能量來源。&lt;/p&gt;
-&lt;p&gt;第四，學會設定界線。懂得拒絕不必要的要求、保護屬於自己的時間，並非自私，而是對自身能量負責的表現。&lt;/p&gt;
-&lt;h2&gt;五、日常可以開始的小練習&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五日常可以開始的小練習&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%ba%94%e6%97%a5%e5%b8%b8%e5%8f%af%e4%bb%a5%e9%96%8b%e5%a7%8b%e7%9a%84%e5%b0%8f%e7%b7%b4%e7%bf%92&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;每天早晨給自己十分鐘不看手機的時間，用來伸展、喝水或靜坐。&lt;/li&gt;
-&lt;li&gt;睡前寫下明天最重要的三件事，把腦中的待辦清空到紙上。&lt;/li&gt;
-&lt;li&gt;工作每五十分鐘起身走動五分鐘，讓大腦有喘息的節點。&lt;/li&gt;
-&lt;li&gt;每週安排一次接觸大自然的活動，哪怕只是在公園裡散步。&lt;/li&gt;
-&lt;li&gt;記錄一週的能量變化，找出讓你充電與耗電的人、事、物。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;精神能量就像一座需要細心照料的花園，不能只在枯萎時才想到澆水。它需要我們日復一日地觀察、修剪與滋養。當我們學會傾聽自己的疲憊，給予恰當的休息，並逐步建立更穩固的內在根基，就能在忙碌的生活中，依然保有清明的思緒、溫柔的情緒，以及前行的力量。&lt;/p&gt;
-&lt;p&gt;從今天開始，不妨溫柔地問自己一句：「我現在的能量如何？我需要的是什麼？」這個簡單的覺察，正是回復與提升的第一步。&lt;/p&gt;
-
-      </description>
-    </item>
-    
-    <item>
-      <title>教育研究生態系：從知識孤島走向共生網絡</title>
-      <link>https://jinchen0316.github.io/article/education-research-ecosystem/</link>
-      <pubDate>Sat, 19 Dec 2026 11:26:19 +0800</pubDate>
-      
-      <guid>https://jinchen0316.github.io/article/education-research-ecosystem/</guid>
-      <description>
-        
-        
-        &lt;h2&gt;前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;前言&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;教育是一項牽動社會未來的長期工程，而教育研究則是支撐這項工程的知識基礎。然而，長久以來，教育研究常被批評為「研究歸研究、教學歸教學」：學術論文堆積如山，課堂現場卻鮮少因此改變。若我們借用生態學的視角，把教育研究視為一個由多元角色、資源流動與互動關係所構成的「生態系」，便能更清楚地看見問題的根源，也更有機會找到讓知識真正落地生根的途徑。&lt;/p&gt;
-&lt;h2&gt;一、何謂教育研究生態系&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一何謂教育研究生態系&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b8%80%e4%bd%95%e8%ac%82%e6%95%99%e8%82%b2%e7%a0%94%e7%a9%b6%e7%94%9f%e6%85%8b%e7%b3%bb&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;自然生態系由生產者、消費者、分解者與環境共同組成，各物種透過能量與物質的循環彼此依存。同樣地，教育研究生態系也包含知識的「生產」、「流通」、「應用」與「回饋」四個環節。研究者產出知識，期刊、研討會與媒體負責傳播，教師與學校將其轉化為教學實踐，而實踐中所遭遇的問題與成果，又回過頭來成為新研究的養分。一個健康的生態系，關鍵不在於任何單一角色的強大，而在於這些環節能否順暢循環、相互滋養。&lt;/p&gt;
-&lt;h2&gt;二、生態系中的主要角色&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二生態系中的主要角色&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%ba%8c%e7%94%9f%e6%85%8b%e7%b3%bb%e4%b8%ad%e7%9a%84%e4%b8%bb%e8%a6%81%e8%a7%92%e8%89%b2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;教育研究生態系的參與者相當多元，各自扮演不可或缺的功能：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;學術研究者：大學與研究機構的學者，負責提出理論、設計研究並建構嚴謹的實證基礎。&lt;/li&gt;
-&lt;li&gt;第一線教育工作者：教師、校長與輔導人員，他們既是研究成果的使用者，也是最貼近問題現場的潛在知識生產者。&lt;/li&gt;
-&lt;li&gt;政策制定者：教育行政機關透過課程綱要、經費分配與評鑑制度，形塑整個生態系的環境條件。&lt;/li&gt;
-&lt;li&gt;學生與家長：教育活動的核心對象，其經驗與聲音應成為研究問題的重要來源。&lt;/li&gt;
-&lt;li&gt;中介與支持系統：包括資助機構、學術出版、教師專業社群、教育科技業者及媒體，負責資源分配與知識轉譯。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;三、當前生態系面臨的失衡&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三當前生態系面臨的失衡&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b8%89%e7%95%b6%e5%89%8d%e7%94%9f%e6%85%8b%e7%b3%bb%e9%9d%a2%e8%87%a8%e7%9a%84%e5%a4%b1%e8%a1%a1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;儘管角色齊備，現行的教育研究生態系卻存在數項結構性的失衡。首先是「研究與實務的斷裂」：學術評鑑制度高度重視期刊論文的數量與影響係數，使研究者傾向追逐容易發表的題目，而非現場最迫切的問題；研究成果又多以艱澀的學術語言寫成，教師難以取得與理解。其次是「單向的知識流動」：知識往往被設想為由大學流向學校，教師的實踐智慧卻很少被視為正當的知識來源。第三是「短期化的資源配置」：計畫型經費多以一至三年為期，難以支持需要長期追蹤的教育改革研究，導致許多成果在計畫結束後便無以為繼。&lt;/p&gt;
-&lt;p&gt;此外，數位科技與人工智慧的快速發展，一方面為教育研究帶來前所未有的大量學習資料與分析工具，另一方面也引發資料隱私、演算法偏誤與研究倫理等新課題。如何在創新與保護之間取得平衡，正考驗著整個生態系的調適能力。&lt;/p&gt;
-&lt;h2&gt;四、建構健康生態系的策略&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四建構健康生態系的策略&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%9b%9b%e5%bb%ba%e6%a7%8b%e5%81%a5%e5%ba%b7%e7%94%9f%e6%85%8b%e7%b3%bb%e7%9a%84%e7%ad%96%e7%95%a5&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;要讓教育研究生態系恢復活力，需要從結構、文化與能力三個層面同步著手：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;建立研究—實務夥伴關係：鼓勵大學與學校形成長期合作的研究夥伴，由雙方共同界定問題、設計方案並檢驗成效，使研究真正回應現場需求。&lt;/li&gt;
-&lt;li&gt;賦權教師成為研究者：推動行動研究、課堂研究與教師專業學習社群，讓教師的實踐經驗能被系統化記錄、分享與累積。&lt;/li&gt;
-&lt;li&gt;強化知識轉譯機制：發展研究摘要、實務指引、開放取用平台與視覺化資料，讓研究成果以易懂、可用的形式抵達使用者手中。&lt;/li&gt;
-&lt;li&gt;改革學術評鑑與資助制度：將社會影響、實務應用與跨域合作納入研究評鑑指標，並提供長期穩定的經費支持。&lt;/li&gt;
-&lt;li&gt;重視開放科學與研究倫理：推動資料共享、研究預先登記與再現性研究，同時建立完善的學生資料保護與 AI 應用倫理規範。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;五、結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五結語&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%ba%94%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;一個健康的生態系，不是由最強壯的物種主宰，而是由多樣的成員在互動中共同維持平衡。教育研究亦然：唯有當研究者願意走進教室，教師有能力參與知識生產，政策制定者以證據為本並提供穩定的支持，學生與家長的聲音被聽見，知識才能在生態系中持續循環、不斷更新。從知識孤島走向共生網絡，不僅是教育研究的轉型方向，更是讓每一位學習者都能受益於更好教育的根本途徑。&lt;/p&gt;
-
-      </description>
-    </item>
-    
-    <item>
-      <title>核能發電技術概論：從核分裂原理到新世代反應爐</title>
-      <link>https://jinchen0316.github.io/article/nuclear-power/</link>
-      <pubDate>Fri, 18 Dec 2026 12:56:32 +0800</pubDate>
-      
-      <guid>https://jinchen0316.github.io/article/nuclear-power/</guid>
-      <description>
-        
-        
-        &lt;h2&gt;一、前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一前言&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b8%80%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;核能發電是利用原子核分裂時釋放的能量產生熱，再經由熱力循環轉換為電能的技術。自1950年代第一批商用核電廠併網以來，核能已成為全球重要的低碳基載電源之一，約占全球發電量的一成左右。本文從物理原理、燃料循環、反應爐系統、安全設計、廢棄物管理到新世代技術，系統性地介紹核能發電的技術全貌。&lt;/p&gt;
-&lt;h2&gt;二、核分裂的物理基礎&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二核分裂的物理基礎&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%ba%8c%e6%a0%b8%e5%88%86%e8%a3%82%e7%9a%84%e7%89%a9%e7%90%86%e5%9f%ba%e7%a4%8e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;2.1 核分裂反應&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;21-核分裂反應&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#21-%e6%a0%b8%e5%88%86%e8%a3%82%e5%8f%8d%e6%87%89&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;當鈾-235（&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msup&gt;&lt;mrow&gt;&lt;/mrow&gt;&lt;mn&gt;235&lt;/mn&gt;&lt;/msup&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;U&lt;/mi&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;{}^{235}\mathrm{U}&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8141em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord&#34;&gt;&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.8141em;&#34;&gt;&lt;span style=&#34;top:-3.063em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;235&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord mathrm&#34;&gt;U&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;）原子核吸收一個熱中子後，會形成處於激發態的鈾-236，並迅速分裂為兩個質量較輕的分裂產物，同時釋放2至3個中子及大量能量。典型反應可表示為：&lt;/p&gt;
-&lt;span class=&#34;katex-display&#34;&gt;&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msup&gt;&lt;mrow&gt;&lt;/mrow&gt;&lt;mn&gt;235&lt;/mn&gt;&lt;/msup&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;U&lt;/mi&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;mo&gt;→&lt;/mo&gt;&lt;msup&gt;&lt;mrow&gt;&lt;/mrow&gt;&lt;mn&gt;236&lt;/mn&gt;&lt;/msup&gt;&lt;msup&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;U&lt;/mi&gt;&lt;mo lspace=&#34;0em&#34; rspace=&#34;0em&#34;&gt;∗&lt;/mo&gt;&lt;/msup&gt;&lt;mo&gt;→&lt;/mo&gt;&lt;mtext&gt;分裂產物（如 &lt;/mtext&gt;&lt;msup&gt;&lt;mrow&gt;&lt;/mrow&gt;&lt;mn&gt;141&lt;/mn&gt;&lt;/msup&gt;&lt;mrow&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;B&lt;/mi&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;a&lt;/mi&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msup&gt;&lt;mrow&gt;&lt;/mrow&gt;&lt;mn&gt;92&lt;/mn&gt;&lt;/msup&gt;&lt;mrow&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;K&lt;/mi&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;r&lt;/mi&gt;&lt;/mrow&gt;&lt;mtext&gt;）&lt;/mtext&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mtext&gt;～&lt;/mtext&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mtext&gt; &lt;/mtext&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mtext&gt;約 &lt;/mtext&gt;&lt;mn&gt;200&lt;/mn&gt;&lt;mtext&gt; &lt;/mtext&gt;&lt;mrow&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;M&lt;/mi&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;e&lt;/mi&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;V&lt;/mi&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;{}^{235}\mathrm{U} + n \rightarrow {}^{236}\mathrm{U}^{*} \rightarrow \text{分裂產物（如 } {}^{141}\mathrm{Ba} + {}^{92}\mathrm{Kr} \text{）} + 2\text{～}3\,n + \text{約 } 200\ \mathrm{MeV}&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.9474em;vertical-align:-0.0833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord&#34;&gt;&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.8641em;&#34;&gt;&lt;span style=&#34;top:-3.113em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;235&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord mathrm&#34;&gt;U&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mbin&#34;&gt;+&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.4306em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34;&gt;n&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;→&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8641em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord&#34;&gt;&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.8641em;&#34;&gt;&lt;span style=&#34;top:-3.113em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;236&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathrm&#34;&gt;U&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.7387em;&#34;&gt;&lt;span style=&#34;top:-3.113em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;∗&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;→&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.9474em;vertical-align:-0.0833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;分裂產物（如&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt; &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord&#34;&gt;&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.8641em;&#34;&gt;&lt;span style=&#34;top:-3.113em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;141&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathrm&#34;&gt;Ba&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mbin&#34;&gt;+&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.9474em;vertical-align:-0.0833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord&#34;&gt;&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.8641em;&#34;&gt;&lt;span style=&#34;top:-3.113em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;92&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathrm&#34;&gt;Kr&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;）&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mbin&#34;&gt;+&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.7667em;vertical-align:-0.0833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;2&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;～&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;3&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.1667em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34;&gt;n&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mbin&#34;&gt;+&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2222em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord text&#34;&gt;&lt;span class=&#34;mord cjk_fallback&#34;&gt;約&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt; &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;200&lt;/span&gt;&lt;span class=&#34;mspace&#34;&gt; &lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathrm&#34; style=&#34;margin-right:0.0139em;&#34;&gt;MeV&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;p&gt;這約200 MeV的能量來自反應前後的質量虧損（&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;E&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;m&lt;/mi&gt;&lt;msup&gt;&lt;mi&gt;c&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;E = mc^2&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6833em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.0576em;&#34;&gt;E&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8141em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord mathnormal&#34;&gt;m&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathnormal&#34;&gt;c&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.8141em;&#34;&gt;&lt;span style=&#34;top:-3.063em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;2&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;），其中約八成以分裂碎片動能形式出現，並在燃料內轉化為熱能。相較之下，燃燒一個碳原子僅釋放約4 eV，兩者相差約五千萬倍，這也是核燃料能量密度極高的根本原因：1公克鈾-235完全分裂所釋放的熱能，約相當於燃燒近3公噸煤。&lt;/p&gt;
-&lt;h3&gt;2.2 連鎖反應與臨界&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;22-連鎖反應與臨界&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#22-%e9%80%a3%e9%8e%96%e5%8f%8d%e6%87%89%e8%88%87%e8%87%a8%e7%95%8c&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;分裂釋放的中子若能再引發其他原子核分裂，便形成連鎖反應。反應爐物理以「有效增殖因數」&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mtext&gt;eff&lt;/mtext&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;k_{\text{eff}}&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8444em;vertical-align:-0.15em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.0315em;&#34;&gt;k&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t vlist-t2&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.3361em;&#34;&gt;&lt;span style=&#34;top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord text mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;eff&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-s&#34;&gt;​&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.15em;&#34;&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; 描述此過程：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mtext&gt;eff&lt;/mtext&gt;&lt;/msub&gt;&lt;mo&gt;&amp;lt;&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;k_{\text{eff}} &amp;lt; 1&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8444em;vertical-align:-0.15em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.0315em;&#34;&gt;k&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t vlist-t2&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.3361em;&#34;&gt;&lt;span style=&#34;top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord text mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;eff&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-s&#34;&gt;​&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.15em;&#34;&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6444em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;：次臨界，中子數逐代減少，反應終止。&lt;/li&gt;
-&lt;li&gt;&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mtext&gt;eff&lt;/mtext&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;k_{\text{eff}} = 1&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8444em;vertical-align:-0.15em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.0315em;&#34;&gt;k&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t vlist-t2&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.3361em;&#34;&gt;&lt;span style=&#34;top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord text mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;eff&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-s&#34;&gt;​&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.15em;&#34;&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6444em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;：臨界，中子數維持穩定，功率恆定，即反應爐正常運轉狀態。&lt;/li&gt;
-&lt;li&gt;&lt;span class=&#34;katex&#34;&gt;&lt;span class=&#34;katex-mathml&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mtext&gt;eff&lt;/mtext&gt;&lt;/msub&gt;&lt;mo&gt;&amp;gt;&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;k_{\text{eff}} &amp;gt; 1&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex-html&#34; aria-hidden=&#34;true&#34;&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.8444em;vertical-align:-0.15em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;&lt;span class=&#34;mord mathnormal&#34; style=&#34;margin-right:0.0315em;&#34;&gt;k&lt;/span&gt;&lt;span class=&#34;msupsub&#34;&gt;&lt;span class=&#34;vlist-t vlist-t2&#34;&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.3361em;&#34;&gt;&lt;span style=&#34;top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;&#34;&gt;&lt;span class=&#34;pstrut&#34; style=&#34;height:2.7em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;katex-sizing reset-size6 size3 mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;&lt;span class=&#34;mord text mtight&#34;&gt;&lt;span class=&#34;mord mtight&#34;&gt;eff&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-s&#34;&gt;​&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;vlist-r&#34;&gt;&lt;span class=&#34;vlist&#34; style=&#34;height:0.15em;&#34;&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mrel&#34;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&#34;mspace&#34; style=&#34;margin-right:0.2778em;&#34;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;katex-base&#34;&gt;&lt;span class=&#34;katex-strut&#34; style=&#34;height:0.6444em;&#34;&gt;&lt;/span&gt;&lt;span class=&#34;mord&#34;&gt;1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;：超臨界，中子數逐代增加，功率上升。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;反應爐之所以能被穩定控制，關鍵在於「緩發中子」。對鈾-235而言，約0.65%的中子並非在分裂瞬間釋出，而是由分裂產物衰變後延遲數秒至數十秒才釋放。只要反應爐在設計上保持於「緩發臨界」而非「瞬發臨界」範圍內，功率變化的時間常數便足夠讓控制系統從容應對。&lt;/p&gt;
-&lt;h3&gt;2.3 中子緩和&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;23-中子緩和&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#23-%e4%b8%ad%e5%ad%90%e7%b7%a9%e5%92%8c&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;分裂產生的快中子能量約為2 MeV，而鈾-235對低能量（約0.025 eV）熱中子的分裂截面大上數百倍。因此多數商用反應爐使用「緩和劑」（如輕水、重水或石墨），透過彈性碰撞將中子減速為熱中子，以提高分裂效率，此類反應爐稱為熱中子反應爐。&lt;/p&gt;
-&lt;h2&gt;三、核燃料與燃料循環&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三核燃料與燃料循環&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b8%89%e6%a0%b8%e7%87%83%e6%96%99%e8%88%87%e7%87%83%e6%96%99%e5%be%aa%e7%92%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;3.1 前端燃料循環&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;31-前端燃料循環&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#31-%e5%89%8d%e7%ab%af%e7%87%83%e6%96%99%e5%be%aa%e7%92%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;天然鈾中鈾-235僅占約0.72%，其餘幾乎為不易被熱中子分裂的鈾-238。輕水式反應爐所用燃料需經以下流程製備：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;採礦與選冶：將鈾礦加工為黃餅（U₃O₈）。&lt;/li&gt;
-&lt;li&gt;轉化：將黃餅轉化為氣態六氟化鈾（UF₆）。&lt;/li&gt;
-&lt;li&gt;濃縮：以氣體離心法將鈾-235豐度提高至約3%～5%（低濃縮鈾）。&lt;/li&gt;
-&lt;li&gt;燃料製造：轉化為二氧化鈾（UO₂）粉末，壓製燒結成陶瓷燃料丸，裝入鋯合金護套製成燃料棒，再組合成燃料束（燃料組件）。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h3&gt;3.2 燃耗與後端循環&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;32-燃耗與後端循環&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#32-%e7%87%83%e8%80%97%e8%88%87%e5%be%8c%e7%ab%af%e5%be%aa%e7%92%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;燃料在爐內運轉約3至6年，其燃耗程度以GWd/tU（每公噸鈾產生的十億瓦日熱能）表示，現代輕水式反應爐的卸出燃耗約為45～60 GWd/tU。用過核燃料中仍含約95%的鈾與約1%的鈽，其處理策略分為兩種：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;開放式循環（直接處置）：用過燃料經冷卻、中期貯存後直接進行最終處置，例如美國、芬蘭、瑞典採行此策略。&lt;/li&gt;
-&lt;li&gt;封閉式循環（再處理）：以PUREX等化學流程分離鈾與鈽，製成混合氧化物（MOX）燃料再利用，可減少高放射性廢棄物體積，例如法國採行此策略。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;四、反應爐系統的基本構成&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四反應爐系統的基本構成&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%9b%9b%e5%8f%8d%e6%87%89%e7%88%90%e7%b3%bb%e7%b5%b1%e7%9a%84%e5%9f%ba%e6%9c%ac%e6%a7%8b%e6%88%90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;無論何種爐型，核反應爐大致由以下核心元件構成：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;燃料：提供可分裂物質，通常為UO₂陶瓷燃料丸。&lt;/li&gt;
-&lt;li&gt;緩和劑：將快中子減速為熱中子（快中子反應爐則不需要）。&lt;/li&gt;
-&lt;li&gt;冷卻劑：將爐心熱量帶出，可為輕水、重水、二氧化碳、氦氣、液態鈉或熔鹽等。&lt;/li&gt;
-&lt;li&gt;控制棒：以碳化硼（B₄C）或銀-銦-鎘合金等強中子吸收材料製成，用以調節功率及緊急停機。&lt;/li&gt;
-&lt;li&gt;反應爐壓力槽：容納爐心與高溫高壓冷卻劑的厚壁鋼製容器。&lt;/li&gt;
-&lt;li&gt;圍阻體：以鋼筋混凝土及鋼襯構成的最後一道實體屏障，防止放射性物質外釋。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;五、主要商用反應爐類型&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五主要商用反應爐類型&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%ba%94%e4%b8%bb%e8%a6%81%e5%95%86%e7%94%a8%e5%8f%8d%e6%87%89%e7%88%90%e9%a1%9e%e5%9e%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;5.1 壓水式反應爐（PWR）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;51-壓水式反應爐pwr&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#51-%e5%a3%93%e6%b0%b4%e5%bc%8f%e5%8f%8d%e6%87%89%e7%88%90pwr&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;壓水式反應爐為全球最普遍的爐型。一次側冷卻水維持在約15.5 MPa的高壓下，使其在約320°C時仍不沸騰；高溫水流經蒸汽產生器，將熱量傳給二次側水並產生蒸汽推動汽輪機。由於一、二次側迴路隔離，帶有放射性的冷卻水不會進入汽機廠房。功率調節除控制棒外，亦利用溶於冷卻水中的硼酸（化學補償）進行長期反應度控制。&lt;/p&gt;
-&lt;h3&gt;5.2 沸水式反應爐（BWR）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;52-沸水式反應爐bwr&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#52-%e6%b2%b8%e6%b0%b4%e5%bc%8f%e5%8f%8d%e6%87%89%e7%88%90bwr&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;沸水式反應爐的冷卻水在約7 MPa、約285°C下直接於爐心內沸騰，產生的蒸汽經汽水分離後直接送往汽輪機，屬直接循環。其系統較簡單、無需蒸汽產生器，但汽機側會有輕微放射性，需納入輻射防護設計。功率除以控制棒調節外，亦可透過調整再循環流量改變爐心空泡比例來控制。&lt;/p&gt;
-&lt;h3&gt;5.3 其他爐型&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;53-其他爐型&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#53-%e5%85%b6%e4%bb%96%e7%88%90%e5%9e%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;表一　主要反應爐類型技術特徵比較&lt;/p&gt;
-&lt;table&gt;
-	&lt;thead&gt;
-			&lt;tr&gt;
-					&lt;th style=&#34;text-align: left&#34;&gt;爐型&lt;/th&gt;
-					&lt;th style=&#34;text-align: left&#34;&gt;緩和劑&lt;/th&gt;
-					&lt;th style=&#34;text-align: left&#34;&gt;冷卻劑&lt;/th&gt;
-					&lt;th style=&#34;text-align: left&#34;&gt;燃料&lt;/th&gt;
-					&lt;th style=&#34;text-align: left&#34;&gt;主要特點&lt;/th&gt;
-			&lt;/tr&gt;
-	&lt;/thead&gt;
-	&lt;tbody&gt;
-			&lt;tr&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;壓水式（PWR）&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;輕水&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;加壓輕水&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;低濃縮UO₂&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;雙迴路、全球最普及&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;沸水式（BWR）&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;輕水&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;沸騰輕水&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;低濃縮UO₂&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;直接循環、系統較簡化&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;加壓重水式（PHWR/CANDU）&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;重水&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;加壓重水&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;天然鈾UO₂&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;可使用天然鈾、不停機換料&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;先進氣冷式（AGR）&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;石墨&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;二氧化碳&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;低濃縮UO₂&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;出口溫度高、熱效率較佳&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;石墨水冷式（RBMK）&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;石墨&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;沸騰輕水&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;低濃縮UO₂&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;早期設計具正空泡係數，車諾比事故爐型&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;鈉冷快中子式（SFR）&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;無&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;液態鈉&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;MOX或金屬燃料&lt;/td&gt;
-					&lt;td style=&#34;text-align: left&#34;&gt;可增殖燃料、提高鈾資源利用率&lt;/td&gt;
-			&lt;/tr&gt;
-	&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;一般輕水式反應爐因蒸汽參數受限，熱效率約為33%～37%，低於現代超超臨界燃煤或複循環燃氣機組，這也是高溫氣冷爐等新設計致力改善的方向。&lt;/p&gt;
-&lt;h2&gt;六、反應度控制與爐心物理&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;六反應度控制與爐心物理&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%85%ad%e5%8f%8d%e6%87%89%e5%ba%a6%e6%8e%a7%e5%88%b6%e8%88%87%e7%88%90%e5%bf%83%e7%89%a9%e7%90%86&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;反應爐的固有安全性很大程度取決於各種反應度回饋係數。良好的設計應使功率上升時自然產生負回饋，抑制功率進一步增加：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;燃料溫度係數（都卜勒效應）：燃料溫度升高時，鈾-238的共振吸收峰變寬，吸收更多中子，產生即時的負回饋。&lt;/li&gt;
-&lt;li&gt;緩和劑溫度係數：輕水溫度升高時密度下降，緩和能力減弱，在輕水式反應爐中通常為負值。&lt;/li&gt;
-&lt;li&gt;空泡係數：冷卻劑中蒸汽泡比例增加時的反應度變化。輕水式反應爐為負值；早期RBMK因石墨緩和設計而呈正值，是車諾比事故的重要成因。&lt;/li&gt;
-&lt;li&gt;氙-135毒化：氙-135具極大的熱中子吸收截面，停機或降載後其濃度會先上升再衰減，影響再起動與功率操作，需在運轉策略中加以考量。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;七、核能安全設計&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;七核能安全設計&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b8%83%e6%a0%b8%e8%83%bd%e5%ae%89%e5%85%a8%e8%a8%ad%e8%a8%88&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;7.1 縱深防禦&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;71-縱深防禦&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#71-%e7%b8%b1%e6%b7%b1%e9%98%b2%e7%a6%a6&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;核能安全以「縱深防禦」為核心理念，透過多層次、相互獨立的防護措施，確保任何單一失效都不會導致嚴重後果。國際原子能總署（IAEA）將其分為五個層次：預防異常運轉、控制異常運轉並偵測故障、以安全系統控制設計基準事故、控制嚴重事故（含減緩爐心損壞後果）、以及減緩大量放射性物質外釋的場外輻射後果（緊急應變）。&lt;/p&gt;
-&lt;h3&gt;7.2 多重實體屏障&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;72-多重實體屏障&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#72-%e5%a4%9a%e9%87%8d%e5%af%a6%e9%ab%94%e5%b1%8f%e9%9a%9c&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;放射性物質與外界之間設有多道實體屏障：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;燃料丸本身的陶瓷基質，可保留大部分分裂產物。&lt;/li&gt;
-&lt;li&gt;鋯合金燃料護套。&lt;/li&gt;
-&lt;li&gt;反應爐冷卻水壓力邊界（壓力槽與一次側管路）。&lt;/li&gt;
-&lt;li&gt;圍阻體。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h3&gt;7.3 衰變熱移除&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;73-衰變熱移除&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#73-%e8%a1%b0%e8%ae%8a%e7%86%b1%e7%a7%bb%e9%99%a4&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;反應爐停機後，分裂產物的放射性衰變仍會持續產生熱量，停機瞬間約為原運轉功率的6%～7%，數小時後仍約有1%。若無法持續移除衰變熱，燃料將過熱甚至熔毀，這正是2011年福島第一核電廠事故的核心問題：地震後反應爐雖已成功停機，但海嘯導致廠內交、直流電源全部喪失，冷卻功能失效。因此，緊急爐心冷卻系統（ECCS）、多樣化備用電源及被動式冷卻設計，皆是現代核電廠安全設計的重點。&lt;/p&gt;
-&lt;h3&gt;7.4 重大事故的教訓&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;74-重大事故的教訓&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#74-%e9%87%8d%e5%a4%a7%e4%ba%8b%e6%95%85%e7%9a%84%e6%95%99%e8%a8%93&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;三哩島事故（1979）：設備故障加上人員誤判，導致部分爐心熔毀，但圍阻體有效阻止大量外釋；促成人因工程、控制室設計與操作員訓練的全面改革。&lt;/li&gt;
-&lt;li&gt;車諾比事故（1986）：RBMK爐型的正空泡係數與控制棒設計缺陷，加上違規測試操作，導致功率暴衝與爐心爆炸；凸顯固有安全設計與安全文化的重要性。&lt;/li&gt;
-&lt;li&gt;福島第一核電廠事故（2011）：超出設計基準的海嘯造成長時間全黑；促使各國強化外部災害評估、多重備援電源、移動式應變設備與氫氣控制措施。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;八、放射性廢棄物管理&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;八放射性廢棄物管理&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%85%ab%e6%94%be%e5%b0%84%e6%80%a7%e5%bb%a2%e6%a3%84%e7%89%a9%e7%ae%a1%e7%90%86&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;核能發電產生的放射性廢棄物依活度與半衰期可分為低放射性、中放射性與高放射性廢棄物。其中高放射性廢棄物（主要為用過核燃料或再處理後的玻璃固化體）體積雖小，但需數萬年以上的隔離。目前的管理方式包括：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;用過燃料池貯存：卸出燃料先於水池中冷卻數年，讓短半衰期核種衰變並降低衰變熱。&lt;/li&gt;
-&lt;li&gt;乾式貯存：以金屬或混凝土護箱進行中期貯存，靠自然對流散熱，被動安全性高。&lt;/li&gt;
-&lt;li&gt;深層地質處置：將廢棄物封裝於多重工程障壁中，埋置於地下數百公尺的穩定岩層。芬蘭Onkalo處置場是全球進度最領先的高放射性廢棄物最終處置設施。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;九、新世代核能技術&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;九新世代核能技術&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b9%9d%e6%96%b0%e4%b8%96%e4%bb%a3%e6%a0%b8%e8%83%bd%e6%8a%80%e8%a1%93&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;9.1 第三代＋反應爐&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;91-第三代反應爐&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#91-%e7%ac%ac%e4%b8%89%e4%bb%a3%e5%8f%8d%e6%87%89%e7%88%90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;第三代＋反應爐如AP1000與EPR，在既有輕水式技術基礎上強化安全性。例如AP1000採用被動式安全系統，事故時可依靠重力、自然循環與壓縮氣體等物理機制，在無交流電源與操作員介入的情況下維持冷卻約72小時；部分設計並增設爐心捕集器，以承接熔融爐心。&lt;/p&gt;
-&lt;h3&gt;9.2 小型模組化反應爐（SMR）&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;92-小型模組化反應爐smr&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#92-%e5%b0%8f%e5%9e%8b%e6%a8%a1%e7%b5%84%e5%8c%96%e5%8f%8d%e6%87%89%e7%88%90smr&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;小型模組化反應爐的單機電功率通常在300 MWe以下，主要元件於工廠模組化製造後運至現場組裝，目標在於降低建廠資本與工期風險。其較小的爐心功率與較大的表面積/體積比，有利於被動移除衰變熱，並可應用於偏遠地區供電、工業製程供熱、海水淡化及產氫等多元用途。&lt;/p&gt;
-&lt;h3&gt;9.3 第四代反應爐&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;93-第四代反應爐&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#93-%e7%ac%ac%e5%9b%9b%e4%bb%a3%e5%8f%8d%e6%87%89%e7%88%90&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;第四代國際論壇（GIF）選定六種具發展潛力的系統，著眼於永續性、經濟性、安全可靠性及防擴散：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;鈉冷快中子反應爐（SFR）&lt;/li&gt;
-&lt;li&gt;鉛冷快中子反應爐（LFR）&lt;/li&gt;
-&lt;li&gt;熔鹽反應爐（MSR）&lt;/li&gt;
-&lt;li&gt;超高溫氣冷反應爐（VHTR）&lt;/li&gt;
-&lt;li&gt;氣冷快中子反應爐（GFR）&lt;/li&gt;
-&lt;li&gt;超臨界水冷反應爐（SCWR）&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;這些設計普遍具有更高的出口溫度（可達500～950°C）、更高的熱效率，以及燃料增殖或嬗變長半衰期核種的能力，有望從根本上改善鈾資源利用率與高放射性廢棄物問題。&lt;/p&gt;
-&lt;h3&gt;9.4 核融合展望&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;94-核融合展望&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#94-%e6%a0%b8%e8%9e%8d%e5%90%88%e5%b1%95%e6%9c%9b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;核融合是將氫的同位素（氘、氚）融合為氦並釋放能量的過程，具有燃料來源豐富、不產生長半衰期高放射性廢棄物等優點。國際熱核融合實驗反應爐（ITER）等計畫正推進磁約束融合研究，但要達成具經濟性的商業發電，仍需克服電漿維持、材料耐中子輻照及氚增殖等重大技術挑戰。&lt;/p&gt;
-&lt;h2&gt;十、經濟性與環境面向&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;十經濟性與環境面向&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%8d%81%e7%b6%93%e6%bf%9f%e6%80%a7%e8%88%87%e7%92%b0%e5%a2%83%e9%9d%a2%e5%90%91&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;核能發電的特性可從以下面向評估：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;低碳排放：依IPCC評估，核能全生命週期碳排放中位數約為每度電12公克二氧化碳當量，與風力相當，遠低於化石燃料。&lt;/li&gt;
-&lt;li&gt;高容量因數：成熟核電機組的容量因數常達90%以上，可提供穩定的基載電力。&lt;/li&gt;
-&lt;li&gt;高能量密度與小土地需求：單位發電量所需的土地面積遠小於多數再生能源。&lt;/li&gt;
-&lt;li&gt;高資本成本：建廠成本高、工期長，發電成本對融資利率與建廠時程十分敏感，近年部分歐美新建計畫出現嚴重延宕與超支。&lt;/li&gt;
-&lt;li&gt;社會接受度：核安疑慮、廢棄物最終處置選址及防擴散議題，仍是核能發展的重要課題。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;十一、結論&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;十一結論&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%8d%81%e4%b8%80%e7%b5%90%e8%ab%96&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;核能發電建立在核分裂的物理原理之上，經過七十餘年的工程發展，已形成成熟的燃料循環、反應爐設計與安全管理體系。歷次重大事故促使業界在固有安全、被動安全與嚴重事故管理上持續精進；而小型模組化反應爐與第四代反應爐等新技術，則試圖解決經濟性、資源利用與廢棄物等長期挑戰。在全球追求淨零排放的背景下，核能作為穩定低碳電源的角色仍受到重視，但其未來發展仍取決於技術、經濟、法規與社會共識之間的平衡。&lt;/p&gt;
-&lt;h2&gt;參考資料&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;參考資料&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%8f%83%e8%80%83%e8%b3%87%e6%96%99&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;International Atomic Energy Agency (IAEA), Safety of Nuclear Power Plants: Design, Specific Safety Requirements No. SSR-2/1.&lt;/li&gt;
-&lt;li&gt;IAEA, Defence in Depth in Nuclear Safety, INSAG-10.&lt;/li&gt;
-&lt;li&gt;IPCC, Climate Change 2014: Mitigation of Climate Change, Annex III.&lt;/li&gt;
-&lt;li&gt;Generation IV International Forum (GIF), Technology Roadmap.&lt;/li&gt;
-&lt;li&gt;Lamarsh, J. R. &amp;amp; Baratta, A. J., Introduction to Nuclear Engineering.&lt;/li&gt;
-&lt;/ul&gt;
-
-      </description>
-    </item>
-    
-    <item>
-      <title>先放開，再收攏：談討論中的發散與收斂</title>
-      <link>https://jinchen0316.github.io/article/divergent-and-convergent-thinking/</link>
-      <pubDate>Fri, 18 Dec 2026 12:55:32 +0800</pubDate>
-      
-      <guid>https://jinchen0316.github.io/article/divergent-and-convergent-thinking/</guid>
-      <description>
-        
-        
-        &lt;p&gt;許多會議開了兩個小時，結束時卻沒有人說得出結論；也有些會議十分鐘就拍板定案，事後才發現遺漏了關鍵選項。這兩種常見的失敗，其實源自同一個問題：參與者沒有意識到，一場好的討論需要經歷兩種截然不同的思考模式——「發散」與「收斂」，並且要在對的時間切換。&lt;/p&gt;
-&lt;p&gt;發散，是盡可能打開可能性，讓想法的數量與多樣性最大化；收斂，是在眾多可能性之中篩選、整合、做出決定。兩者並不衝突，而是一呼一吸的節奏。本文將說明這兩個階段各自的原則與方法，以及如何在兩者之間順利轉換。&lt;/p&gt;
-&lt;h2&gt;一、為什麼要把發散與收斂分開&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一為什麼要把發散與收斂分開&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b8%80%e7%82%ba%e4%bb%80%e9%ba%bc%e8%a6%81%e6%8a%8a%e7%99%bc%e6%95%a3%e8%88%87%e6%94%b6%e6%96%82%e5%88%86%e9%96%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;人的大腦很難同時「產生想法」又「評判想法」。當一個人剛說出點子，旁人立刻指出缺點，發言者就會開始自我審查，其他人也會變得保守。結果是，討論停留在最安全、最平庸的選項上。&lt;/p&gt;
-&lt;p&gt;反過來說，如果只發散不收斂，討論就會變成無止境的腦力激盪，牆上貼滿便利貼，卻沒有任何行動。因此，把兩個階段明確切開，讓所有人知道「現在是在找點子」或「現在是在做選擇」，是提升討論品質最簡單、也最有效的做法。&lt;/p&gt;
-&lt;h2&gt;二、發散：讓想法盡情流動&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二發散讓想法盡情流動&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%ba%8c%e7%99%bc%e6%95%a3%e8%ae%93%e6%83%b3%e6%b3%95%e7%9b%a1%e6%83%85%e6%b5%81%e5%8b%95&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;發散的四個原則&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;發散的四個原則&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e7%99%bc%e6%95%a3%e7%9a%84%e5%9b%9b%e5%80%8b%e5%8e%9f%e5%89%87&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;延遲判斷：在發散階段，禁止批評，也暫緩稱讚。任何評價都會讓人開始揣測「什麼才是正確答案」。&lt;/li&gt;
-&lt;li&gt;以量取質：先追求數量。研究與實務經驗都顯示，好點子往往出現在第二十個、第三十個想法之後。&lt;/li&gt;
-&lt;li&gt;歡迎異想：看似荒謬的點子常能打破框架，即使本身不可行，也可能啟發出可行的變體。&lt;/li&gt;
-&lt;li&gt;接力延伸：鼓勵在別人的想法上加以組合、改良，「是的，而且……」比「不，但是……」更能推動思考。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;常用的發散技巧&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;常用的發散技巧&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%b8%b8%e7%94%a8%e7%9a%84%e7%99%bc%e6%95%a3%e6%8a%80%e5%b7%a7&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;腦力激盪：最經典的方式，適合氣氛開放、成員熟悉彼此的團隊。&lt;/li&gt;
-&lt;li&gt;默寫式腦力激盪（Brainwriting）：每人先安靜寫下想法再分享，可避免少數人主導發言，也讓內向的成員有充分表達的空間。&lt;/li&gt;
-&lt;li&gt;「我們可以如何……？」提問：把問題轉化為開放式問句，例如「我們可以如何讓新進員工更快上手？」，比直接問「該怎麼辦」更能引發多元回答。&lt;/li&gt;
-&lt;li&gt;換位思考：從使用者、競爭對手、新手或外行人的角度重新看問題。&lt;/li&gt;
-&lt;li&gt;反向思考：先問「怎樣做會讓情況變得最糟？」，再把答案反轉，往往能找到意想不到的切入點。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;三、收斂：從多到少，從模糊到清楚&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三收斂從多到少從模糊到清楚&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b8%89%e6%94%b6%e6%96%82%e5%be%9e%e5%a4%9a%e5%88%b0%e5%b0%91%e5%be%9e%e6%a8%a1%e7%b3%8a%e5%88%b0%e6%b8%85%e6%a5%9a&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;收斂的四個原則&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;收斂的四個原則&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e6%94%b6%e6%96%82%e7%9a%84%e5%9b%9b%e5%80%8b%e5%8e%9f%e5%89%87&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;先釐清再判斷：在評價之前，確認大家對每個想法的理解一致，避免因誤解而淘汰好點子。&lt;/li&gt;
-&lt;li&gt;標準先於選擇：先共同訂出評估標準（例如成本、影響力、可行性、時程），再依標準比較，減少「憑感覺」或「看誰聲音大」的決策。&lt;/li&gt;
-&lt;li&gt;保留好想法的精華：被淘汰的方案中，常有值得保留的元素，可以整合進最終方案。&lt;/li&gt;
-&lt;li&gt;明確收尾：收斂的終點是決定與行動，必須說清楚「決定了什麼、誰負責、何時完成」。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;常用的收斂技巧&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;常用的收斂技巧&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%b8%b8%e7%94%a8%e7%9a%84%e6%94%b6%e6%96%82%e6%8a%80%e5%b7%a7&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;親和圖分類：把相似的想法歸成群組並命名，讓大量資訊變得有結構。&lt;/li&gt;
-&lt;li&gt;點數投票：每人分配固定票數，投給最看好的選項，快速看出團隊的共同傾向。&lt;/li&gt;
-&lt;li&gt;影響力／難易度矩陣：把選項放在「影響大小」與「執行難易」兩個軸上，優先處理影響大且容易做到的項目。&lt;/li&gt;
-&lt;li&gt;條件式篩選：先用「必要條件」刪除不合格的選項，再用「加分條件」排序剩下的方案。&lt;/li&gt;
-&lt;li&gt;試行與驗證：當選項難分高下時，不必強求一次定案，可以選出兩、三個方案小規模試做，以結果決定。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;四、掌握轉換的時機&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四掌握轉換的時機&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%9b%9b%e6%8e%8c%e6%8f%a1%e8%bd%89%e6%8f%9b%e7%9a%84%e6%99%82%e6%a9%9f&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;發散與收斂的切換，是討論中最需要技巧的時刻。太早收斂，會錯失更好的選項；太晚收斂，則會讓參與者疲憊、失焦。以下幾個訊號可以作為參考：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;新提出的想法開始與先前的重複，代表發散已接近飽和。&lt;/li&gt;
-&lt;li&gt;參與者的發言速度明顯放緩，或開始自發性地比較選項。&lt;/li&gt;
-&lt;li&gt;預定的時間已到，此時應先收斂出階段性結果，而不是無限延長。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;轉換時，主持人應明確宣告：「接下來我們不再新增想法，開始進行篩選。」這句話看似簡單，卻能讓所有人同步調整思考模式。此外，一場討論不一定只有一次發散與收斂，複雜的議題常需要多輪循環：先發散找出問題的各種面向，收斂出核心問題；再針對核心問題發散解法，最後收斂成行動方案。&lt;/p&gt;
-&lt;h2&gt;五、主持人的角色&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五主持人的角色&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%ba%94%e4%b8%bb%e6%8c%81%e4%ba%ba%e7%9a%84%e8%a7%92%e8%89%b2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在發散階段，主持人要像園丁，營造安全的環境，保護剛冒芽的想法，並適時邀請沉默的人發言。在收斂階段，主持人則要像編輯，協助整理、提醒大家回到標準，並在必要時推動做出決定。好的主持人不急著提出自己的答案，而是專注於讓過程順暢。&lt;/p&gt;
-&lt;h2&gt;六、常見的陷阱&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;六常見的陷阱&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%85%ad%e5%b8%b8%e8%a6%8b%e7%9a%84%e9%99%b7%e9%98%b1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;邊想邊批：發散與收斂混在一起，導致點子還沒說完就被否決。&lt;/li&gt;
-&lt;li&gt;權威定調：主管或資深者太早表態，其他人便不再提出不同意見。&lt;/li&gt;
-&lt;li&gt;假性共識：沒有人反對不等於所有人同意，收斂時應確認每個人的真實想法。&lt;/li&gt;
-&lt;li&gt;只有結論沒有行動：會議結束時缺乏明確的負責人與期限，討論成果便會逐漸消失。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;發散給我們廣度，收斂給我們方向。一場有效的討論，不是讓最會說話的人勝出，而是讓團隊先看見所有的可能，再共同選擇最好的一條路。下次開會時，不妨在開場就說明：「我們先花二十分鐘發散，再用二十分鐘收斂。」這個小小的約定，可能就是討論品質大幅提升的開始。&lt;/p&gt;
-
-      </description>
-    </item>
-    
-    <item>
-      <title>從治理者到協作者：打造共生共榮的政府生態系</title>
-      <link>https://jinchen0316.github.io/article/government-ecosystem/</link>
-      <pubDate>Fri, 18 Dec 2026 12:54:32 +0800</pubDate>
-      
-      <guid>https://jinchen0316.github.io/article/government-ecosystem/</guid>
-      <description>
-        
-        
-        &lt;h2&gt;前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;前言&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在數位轉型、人口結構變遷、氣候危機與地緣政治等多重挑戰交織的時代，政府單靠自身的力量已難以回應社會日益複雜且多元的需求。過去以「由上而下」為主的治理模式，正逐步轉向一種更具開放性與互動性的架構——「政府生態系」（Government Ecosystem）。在這個架構中，政府不再只是政策的制定者與服務的唯一提供者，而是扮演平台、催化者與協調者的角色，與企業、學界、公民社會及民眾共同創造公共價值。&lt;/p&gt;
-&lt;h2&gt;一、什麼是政府生態系&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一什麼是政府生態系&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b8%80%e4%bb%80%e9%ba%bc%e6%98%af%e6%94%bf%e5%ba%9c%e7%94%9f%e6%85%8b%e7%b3%bb&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;「生態系」一詞原本來自生物學，描述的是生物與環境之間相互依存、彼此影響的動態系統。將這個概念引入公共治理，意味著政府應將自身視為一個更大網絡中的節點，而非孤立運作的權力中心。政府生態系強調跨部門、跨層級、跨領域的連結，讓資源、資料、知識與人才能在系統內順暢流動，進而形成自我調節與持續演化的能力。&lt;/p&gt;
-&lt;p&gt;簡言之，政府生態系的核心精神在於：政府提供基礎設施、制度規則與信任機制，讓多元參與者能在其上共同解決公共問題、發展創新服務。&lt;/p&gt;
-&lt;h2&gt;二、政府生態系中的關鍵角色&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二政府生態系中的關鍵角色&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%ba%8c%e6%94%bf%e5%ba%9c%e7%94%9f%e6%85%8b%e7%b3%bb%e4%b8%ad%e7%9a%84%e9%97%9c%e9%8d%b5%e8%a7%92%e8%89%b2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;一個健全的政府生態系，通常由以下幾類角色共同構成：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;中央與地方政府：負責制定政策方向、建立法規框架、提供公共基礎設施，並在跨機關之間扮演整合者。&lt;/li&gt;
-&lt;li&gt;企業與新創團隊：運用技術與商業模式，將公共資料與政策資源轉化為創新產品與服務。&lt;/li&gt;
-&lt;li&gt;學術與研究機構：提供研究證據、培育人才，並協助政策評估與前瞻規劃。&lt;/li&gt;
-&lt;li&gt;公民社會與非營利組織：代表多元群體發聲，填補政府與市場之間的服務缺口，並監督公權力運作。&lt;/li&gt;
-&lt;li&gt;一般民眾：不僅是服務的使用者，更是意見的提供者與共同設計者，透過參與式預算、公共諮詢等管道直接影響政策。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;三、驅動政府生態系的四大支柱&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三驅動政府生態系的四大支柱&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%b8%89%e9%a9%85%e5%8b%95%e6%94%bf%e5%ba%9c%e7%94%9f%e6%85%8b%e7%b3%bb%e7%9a%84%e5%9b%9b%e5%a4%a7%e6%94%af%e6%9f%b1&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3&gt;1. 開放資料與資料治理&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;1-開放資料與資料治理&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#1-%e9%96%8b%e6%94%be%e8%b3%87%e6%96%99%e8%88%87%e8%b3%87%e6%96%99%e6%b2%bb%e7%90%86&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;資料是政府生態系的養分。政府持有大量涵蓋交通、環境、醫療、經濟等領域的資料，若能在保障隱私與資安的前提下以標準化、機器可讀的形式開放，便能大幅降低外部參與者的創新門檻。同時，建立清楚的資料治理機制——包括資料品質、授權規範與個資保護——才能讓資料流通既有效率又值得信賴。&lt;/p&gt;
-&lt;h3&gt;2. 數位公共基礎建設&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;2-數位公共基礎建設&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#2-%e6%95%b8%e4%bd%8d%e5%85%ac%e5%85%b1%e5%9f%ba%e7%a4%8e%e5%bb%ba%e8%a8%ad&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;數位身分認證、電子支付、資料交換平台與共用雲端服務等數位公共基礎建設（Digital Public Infrastructure），就像生態系中的土壤與水源，讓各種服務得以快速建構與串接。透過共通的介面標準（API），政府機關之間以及公私部門之間能減少重複開發，提供民眾「一站式」、「免書證」的便捷體驗。&lt;/p&gt;
-&lt;h3&gt;3. 彈性且前瞻的法規環境&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;3-彈性且前瞻的法規環境&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#3-%e5%bd%88%e6%80%a7%e4%b8%94%e5%89%8d%e7%9e%bb%e7%9a%84%e6%b3%95%e8%a6%8f%e7%92%b0%e5%a2%83&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;創新往往走在法規之前。政府可透過監理沙盒、法規調適平台與定期的法規盤點，在風險可控的範圍內讓新技術與新模式先行試驗，再依據實證結果調整制度。這種「邊做邊學」的治理思維，是生態系保持活力的關鍵。&lt;/p&gt;
-&lt;h3&gt;4. 信任與公共參與&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;4-信任與公共參與&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#4-%e4%bf%a1%e4%bb%bb%e8%88%87%e5%85%ac%e5%85%b1%e5%8f%83%e8%88%87&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;任何生態系的運作都建立在信任之上。政府需要以透明的決策程序、可問責的資料使用方式，以及暢通的參與管道，贏得民眾與合作夥伴的信任。當民眾相信自己的聲音能被聽見、資料能被妥善保護，他們才會願意投入協作，生態系也才能良性循環。&lt;/p&gt;
-&lt;h2&gt;四、政府生態系面臨的挑戰&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四政府生態系面臨的挑戰&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%9b%9b%e6%94%bf%e5%ba%9c%e7%94%9f%e6%85%8b%e7%b3%bb%e9%9d%a2%e8%87%a8%e7%9a%84%e6%8c%91%e6%88%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;儘管願景美好，建構政府生態系仍有不少現實難題：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;組織本位主義：機關之間習於各自為政，資料與預算難以共享，導致「數位孤島」。&lt;/li&gt;
-&lt;li&gt;數位落差：高齡者、偏鄉居民或弱勢族群可能因設備、技能不足而被排除在數位服務之外。&lt;/li&gt;
-&lt;li&gt;資安與隱私風險：系統串接越緊密，一旦遭受攻擊，影響範圍也越大。&lt;/li&gt;
-&lt;li&gt;公私協力的權責界線：當企業參與公共服務，如何確保公共利益優先、避免利益衝突與過度依賴單一廠商，是必須審慎處理的課題。&lt;/li&gt;
-&lt;li&gt;人才與文化轉型：公部門需要具備數位、資料與設計思維的人才，更需要願意嘗試、容許失敗的組織文化。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;五、邁向永續的政府生態系：未來展望&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五邁向永續的政府生態系未來展望&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%ba%94%e9%82%81%e5%90%91%e6%b0%b8%e7%ba%8c%e7%9a%84%e6%94%bf%e5%ba%9c%e7%94%9f%e6%85%8b%e7%b3%bb%e6%9c%aa%e4%be%86%e5%b1%95%e6%9c%9b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;面對上述挑戰，政府可以從以下方向著手：首先，以「民眾需求」為核心重新設計服務流程，打破機關界線，依生命歷程（如出生、就學、就業、退休）整合服務；其次，建立跨機關的資料共享與協作機制，並以明確的治理規範作為保障；再者，持續投資數位包容，確保科技進步的成果能惠及每一位國民；最後，善用人工智慧等新興科技提升治理效能，同時建立相應的倫理原則與風險管理框架。&lt;/p&gt;
-&lt;p&gt;此外，政府生態系也不應侷限於國內。在全球化的時代，跨國的資料流通、標準互通與經驗交流，將使各國政府得以相互學習，共同因應氣候變遷、公共衛生等跨境議題。&lt;/p&gt;
-&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;政府生態系代表的是一種治理典範的轉移：從「政府為民眾做事」，轉變為「政府與民眾一起做事」。在這個生態系中，政府的價值不再取決於掌握多少資源，而在於能否搭建舞台、連結夥伴、激發集體智慧。唯有開放、信任與協作並行，政府生態系才能如同自然界的生態系般，生生不息、持續演化，最終為社會創造更大的公共價值。&lt;/p&gt;
-
-      </description>
-    </item>
-    
-    <item>
-      <title>回到原點：談第一性原理</title>
-      <link>https://jinchen0316.github.io/article/first-principles/</link>
-      <pubDate>Thu, 17 Dec 2026 17:27:00 +0800</pubDate>
-      
-      <guid>https://jinchen0316.github.io/article/first-principles/</guid>
-      <description>
-        
-        
-        &lt;p&gt;&lt;strong&gt;拆解成最基本的事實，再從那裡重新出發&lt;/strong&gt;&lt;/p&gt;
-&lt;h2&gt;前言&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;前言&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%89%8d%e8%a8%80&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;我們每天都在做決定，但大多數決定其實並非真正「想」出來的，而是「比照」出來的：別人怎麼做，我們就怎麼做；過去怎麼做，現在也就怎麼做。這種類比式思考省時省力，在多數情況下也足夠好用。然而，當我們面對真正困難的問題，或想做出前所未有的突破時，類比往往會把我們困在既有的框架裡。此時，我們需要另一種思考工具——第一性原理（First Principles）。&lt;/p&gt;
-&lt;h2&gt;什麼是第一性原理&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;什麼是第一性原理&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e4%bb%80%e9%ba%bc%e6%98%af%e7%ac%ac%e4%b8%80%e6%80%a7%e5%8e%9f%e7%90%86&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;第一性原理的概念可以追溯到古希臘哲學家亞里斯多德。他認為，在任何一個知識體系中，都存在一些最基本的命題或假設，它們無法再從其他命題推導出來，卻是其他一切推論的基礎。這些不可再化約的起點，就是「第一原理」。&lt;/p&gt;
-&lt;p&gt;在物理學中，「從第一原理出發」（ab initio）指的是不依賴經驗參數或既有模型，而是直接從最基本的物理定律推算結果。延伸到日常思考與商業決策，第一性原理思維的意思是：把問題一層層拆解，直到觸及那些確定為真、無法再被質疑的基本事實，再從這些事實出發，重新建構解決方案。&lt;/p&gt;
-&lt;h2&gt;第一性原理與類比思維&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;第一性原理與類比思維&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e7%ac%ac%e4%b8%80%e6%80%a7%e5%8e%9f%e7%90%86%e8%88%87%e9%a1%9e%e6%af%94%e6%80%9d%e7%b6%ad&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;要理解第一性原理，最好的方法是把它和類比思維放在一起比較：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;類比思維問的是：「別人通常怎麼做？」它借用既有經驗，效率高、風險低，但結果往往只是在原有方案上做小幅改良。&lt;/li&gt;
-&lt;li&gt;第一性原理問的是：「這件事在本質上是什麼？哪些是真正不可改變的限制？」它成本較高、需要更多思考，但有機會找到完全不同的路徑。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;打個比方：類比思維像是照著食譜做菜，第一性原理則像是理解食材與烹調的化學原理後，自己設計出一道新菜。前者能穩定地做出好菜，後者才可能發明新的料理。&lt;/p&gt;
-&lt;h2&gt;經典案例：電池與火箭&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;經典案例電池與火箭&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e7%b6%93%e5%85%b8%e6%a1%88%e4%be%8b%e9%9b%bb%e6%b1%a0%e8%88%87%e7%81%ab%e7%ae%ad&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;近年來最常被拿來說明第一性原理的人物，是企業家伊隆・馬斯克（Elon Musk）。他曾在訪談中提到，當時業界普遍認為電池組非常昂貴，每千瓦時要價數百美元，而且「一直都是這麼貴」。若用類比思維，結論就是電動車注定昂貴。&lt;/p&gt;
-&lt;p&gt;但他換了一個問法：電池究竟是由什麼組成的？答案是鈷、鎳、鋁、碳、聚合物與鋼殼等材料。如果直接在商品市場上購買這些原料，成本只是電池售價的一小部分。換句話說，昂貴的不是電池的「本質」，而是現有的製造與組裝方式。這個洞見讓問題從「電池為什麼這麼貴」轉變為「如何更聰明地把這些材料組合起來」。&lt;/p&gt;
-&lt;p&gt;同樣的邏輯也被用在火箭上。火箭的原料成本只占整體售價的很小比例，真正昂貴的是火箭用過即丟的傳統做法。從這個基本事實出發，「可重複使用的火箭」便成為合理而非天方夜譚的目標。&lt;/p&gt;
-&lt;h2&gt;如何實踐第一性原理&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;如何實踐第一性原理&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e5%a6%82%e4%bd%95%e5%af%a6%e8%b8%90%e7%ac%ac%e4%b8%80%e6%80%a7%e5%8e%9f%e7%90%86&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;第一性原理聽起來高深，但可以拆成幾個具體步驟：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;釐清問題與假設：把你對這個問題「以為」的事情全部列出來，並分辨哪些是事實、哪些只是習慣或傳聞。&lt;/li&gt;
-&lt;li&gt;拆解到基本元素：持續追問「為什麼」與「由什麼構成」，直到觸及無法再拆解的事實，例如物理定律、成本結構或人性的基本需求。&lt;/li&gt;
-&lt;li&gt;從基本事實重新建構：暫時拋開既有方案，問自己：「如果只根據這些事實，從零開始設計，我會怎麼做？」&lt;/li&gt;
-&lt;li&gt;驗證與迭代：新方案必須接受現實檢驗。小規模測試、收集回饋，必要時回到第一步修正假設。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;在拆解的過程中，「蘇格拉底式提問」特別有用：這個想法從哪裡來？有什麼證據支持？如果相反的情況成立，會怎樣？這樣的結論會導致什麼後果？透過不斷提問，我們能逐步剝除那些未經檢驗的假設。&lt;/p&gt;
-&lt;h2&gt;第一性原理的限制&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;第一性原理的限制&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e7%ac%ac%e4%b8%80%e6%80%a7%e5%8e%9f%e7%90%86%e7%9a%84%e9%99%90%e5%88%b6&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;第一性原理並非萬靈丹。首先，它非常耗費心力，如果每個小決定都要從頭推導，生活將寸步難行；對於風險低、重複性高的問題，類比與經驗法則往往才是最有效率的選擇。其次，所謂的「基本事實」本身也可能出錯，若拆解時依據的前提有誤，推導出的結論再嚴謹也是建立在沙灘上。最後，從原理推導出可行方案，與真正把方案做出來之間，仍有巨大的執行鴻溝，需要資源、時間與耐心。&lt;/p&gt;
-&lt;p&gt;因此，比較成熟的做法是兩者並用：在日常事務中善用經驗與類比，在關鍵的、值得突破的問題上，才投入心力運用第一性原理。&lt;/p&gt;
-&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;第一性原理的核心，不是某種神祕的天才能力，而是一種願意質疑「理所當然」的態度。當所有人都說「事情本來就是這樣」時，它提醒我們停下來問一句：「真的嗎？最根本的事實是什麼？」許多創新，正是從這個簡單的問題開始的。下次當你遇到看似無解的難題時，不妨試著回到原點，從最基本的事實出發，重新想一遍——答案也許就在那裡。&lt;/p&gt;
 
       </description>
     </item>
