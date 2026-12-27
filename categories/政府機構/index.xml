@@ -5,7 +5,7 @@
     <description>Recent content in 政府機構 on Jin Chen</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 19:14:24 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 17:25:23 +0800</lastBuildDate>
     
 	  <atom:link href="https://jinchen0316.github.io/categories/%E6%94%BF%E5%BA%9C%E6%A9%9F%E6%A7%8B/index.xml" rel="self" type="application/rss+xml" />
     
@@ -14,6 +14,104 @@
         
       
     
+    
+    <item>
+      <title>守護餐桌與藥櫃的把關者：認識美國食品藥物管理局（FDA）</title>
+      <link>https://jinchen0316.github.io/article/fda/</link>
+      <pubDate>Sun, 27 Dec 2026 17:25:23 +0800</pubDate>
+      
+      <guid>https://jinchen0316.github.io/article/fda/</guid>
+      <description>
+        
+        
+        &lt;p&gt;當我們打開藥罐、吃下一口食物、接種一劑疫苗，甚至戴上一副隱形眼鏡時，背後往往都有一套嚴謹的安全把關機制。在美國，負責這項任務的機構，就是美國食品藥物管理局（U.S. Food and Drug Administration，簡稱 FDA）。FDA 不僅影響美國三億多人的日常生活，其審查標準更被世界各國視為重要參考，可說是全球公共衛生體系中最具影響力的監管機構之一。&lt;/p&gt;
+&lt;h2&gt;一、從醜聞中誕生：FDA 的歷史沿革&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;一從醜聞中誕生fda-的歷史沿革&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%80%e5%be%9e%e9%86%9c%e8%81%9e%e4%b8%ad%e8%aa%95%e7%94%9ffda-%e7%9a%84%e6%ad%b7%e5%8f%b2%e6%b2%bf%e9%9d%a9&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;FDA 的歷史可追溯至 1906 年美國國會通過的《純淨食品與藥品法》（Pure Food and Drug Act）。當時美國食品業衛生條件惡劣，作家厄普頓・辛克萊（Upton Sinclair）在小說《屠場》（The Jungle）中揭露肉品加工廠的駭人內幕，引發社會譁然，促成了這部法律的誕生。1930 年，負責執法的單位正式定名為「食品藥物管理局」。&lt;/p&gt;
+&lt;p&gt;此後，FDA 的權力多次因公共衛生悲劇而擴大：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;1937 年「磺胺酏劑事件」：一款以有毒溶劑二甘醇調製的藥水造成百餘人死亡，促使國會於 1938 年通過《聯邦食品、藥品和化妝品法》，要求新藥上市前必須證明其安全性。&lt;/li&gt;
+&lt;li&gt;1960 年代「沙利竇邁（Thalidomide）事件」：這款孕吐藥物在歐洲等地造成大量新生兒肢體畸形。FDA 審查官法蘭西絲・凱爾西（Frances Kelsey）因堅持要求更多安全數據而未予核准，使美國幾乎倖免於難。1962 年的修正案隨後規定，新藥不僅須安全，還必須以嚴謹的臨床試驗證明「有效」。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;這段歷史顯示，FDA 的每一次制度演進，幾乎都是以慘痛代價換來的教訓。&lt;/p&gt;
+&lt;h2&gt;二、組織架構與監管範圍&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;二組織架構與監管範圍&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%8c%e7%b5%84%e7%b9%94%e6%9e%b6%e6%a7%8b%e8%88%87%e7%9b%a3%e7%ae%a1%e7%af%84%e5%9c%8d&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;FDA 隸屬於美國衛生及公共服務部（HHS），監管範圍相當廣泛，涵蓋人用與動物用藥品、疫苗及血液製品、醫療器材、大部分食品、化妝品、菸草製品，以及會釋放輻射的電子產品等。常有人形容，美國消費者每花一美元，就有相當可觀的比例落在 FDA 監管的產品上。為了分工管理，FDA 設有多個專責中心，主要如下：&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;單位&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;英文簡稱&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;主要職責&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;藥品評估與研究中心&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;CDER&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;處方藥與非處方藥的審查及監管&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;生物製劑評估與研究中心&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;CBER&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;疫苗、血液製品、細胞與基因治療&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;器材與放射健康中心&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;CDRH&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;醫療器材及輻射電子產品&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;菸草製品中心&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;CTP&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;香菸、電子菸等菸草製品&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;獸醫中心&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;CVM&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;動物用藥、飼料及寵物食品&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;人類食品相關單位&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;—&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;食品安全、營養標示與膳食補充品&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2&gt;三、一顆新藥如何走到病人手中&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;三一顆新藥如何走到病人手中&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%b8%89%e4%b8%80%e9%a1%86%e6%96%b0%e8%97%a5%e5%a6%82%e4%bd%95%e8%b5%b0%e5%88%b0%e7%97%85%e4%ba%ba%e6%89%8b%e4%b8%ad&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;FDA 最為人熟知的工作，是新藥審查。一款新藥從實驗室到藥局，通常需要十年以上的時間，並經歷以下階段：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;臨床前研究：在實驗室與動物身上評估藥物的毒性與作用機轉。&lt;/li&gt;
+&lt;li&gt;提出試驗用新藥申請（IND）：獲 FDA 同意後，才能開始在人體進行試驗。&lt;/li&gt;
+&lt;li&gt;第一期臨床試驗：以少數受試者評估安全性與劑量。&lt;/li&gt;
+&lt;li&gt;第二期臨床試驗：在數百名病人身上初步驗證療效並觀察副作用。&lt;/li&gt;
+&lt;li&gt;第三期臨床試驗：以大規模受試者確認療效與安全性。&lt;/li&gt;
+&lt;li&gt;提出新藥上市申請（NDA）或生物製劑許可申請（BLA）：FDA 審閱全部數據後決定是否核准。&lt;/li&gt;
+&lt;li&gt;上市後監測：藥物上市後仍持續追蹤不良反應，必要時可要求修改仿單甚至下架。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;為了讓重症病人更快獲得治療，FDA 也設計了多種加速機制，例如快速通道（Fast Track）、突破性療法認定（Breakthrough Therapy）、加速核准（Accelerated Approval）與優先審查（Priority Review）。在公共衛生緊急狀況下，FDA 還能發布緊急使用授權（EUA），這項機制在新冠肺炎疫情期間被廣泛運用於疫苗、檢測試劑與治療藥物。&lt;/p&gt;
+&lt;h2&gt;四、常見迷思：「通過 FDA 認證」是真的嗎？&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;四常見迷思通過-fda-認證是真的嗎&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%9b%9b%e5%b8%b8%e8%a6%8b%e8%bf%b7%e6%80%9d%e9%80%9a%e9%81%8e-fda-%e8%aa%8d%e8%ad%89%e6%98%af%e7%9c%9f%e7%9a%84%e5%97%8e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;在台灣的廣告中，經常可以看到「通過美國 FDA 認證」的字眼，但這往往是一種誤解。事實上，FDA 對不同產品的管理方式差異很大：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;處方藥與新藥：須經 FDA「核准」（approved）才能上市，這是最嚴格的一類。&lt;/li&gt;
+&lt;li&gt;醫療器材：依風險分級，高風險器材需要上市前核准，而許多中低風險器材則是經「許可」（cleared），兩者意義並不相同。&lt;/li&gt;
+&lt;li&gt;一般食品與膳食補充品：FDA 並不在上市前逐一審核，業者辦理的「登錄」（registration）也不代表產品獲得 FDA 背書。&lt;/li&gt;
+&lt;li&gt;化妝品：除色素添加物等少數項目外，大多無須上市前核准。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;因此，消費者看到「FDA 認證」字樣時，應多問一句：究竟是「核准」、「許可」，還是僅僅是「登錄」？&lt;/p&gt;
+&lt;h2&gt;五、全球影響力與台灣的對應機構&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;五全球影響力與台灣的對應機構&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e4%ba%94%e5%85%a8%e7%90%83%e5%bd%b1%e9%9f%bf%e5%8a%9b%e8%88%87%e5%8f%b0%e7%81%a3%e7%9a%84%e5%b0%8d%e6%87%89%e6%a9%9f%e6%a7%8b&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;由於美國是全球最大的醫藥市場，FDA 的審查結果常被其他國家作為參考依據，跨國藥廠也多以取得 FDA 核准為重要里程碑。台灣於 2010 年整合相關單位，成立衛生福利部食品藥物管理署（TFDA），負責國內食品、藥品、醫療器材及化粧品的管理，名稱與職能都與美國 FDA 有相似之處。&lt;/p&gt;
+&lt;h2&gt;六、爭議與挑戰&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;六爭議與挑戰&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e5%85%ad%e7%88%ad%e8%ad%b0%e8%88%87%e6%8c%91%e6%88%b0&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;FDA 雖然享有崇高聲譽，卻也長期面對各方批評與挑戰：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;速度與安全的拉鋸：審查太慢，病人可能錯失救命機會；審查太快，又可能讓風險未明的產品上市。&lt;/li&gt;
+&lt;li&gt;利益衝突疑慮：自 1992 年《處方藥使用者付費法》（PDUFA）實施後，藥廠繳納的審查規費成為 FDA 重要經費來源，雖然大幅提升了審查效率，但也引發外界對其獨立性的質疑。&lt;/li&gt;
+&lt;li&gt;加速核准的爭議：部分藥物以替代指標獲得加速核准，後續驗證性試驗卻未能證明實質臨床效益，引發對審查標準的討論。&lt;/li&gt;
+&lt;li&gt;新興科技的監管：人工智慧醫療軟體、細胞與基因治療、個人化醫療等創新產品快速發展，對傳統的審查框架帶來全新考驗。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;結語&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;結語&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#%e7%b5%90%e8%aa%9e&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;從百年前揭露肉品工廠黑幕的小說，到今日審查基因治療與人工智慧醫療器材，FDA 的發展史，正是一部現代社會如何在創新與安全之間尋求平衡的歷史。它並非完美無缺，但其以科學證據為基礎的審查精神，為全球消費者的健康築起了一道重要防線。認識 FDA 的運作方式，也能幫助我們在面對五花八門的產品宣稱時，做出更聰明、更安全的選擇。&lt;/p&gt;
+
+      </description>
+    </item>
     
     <item>
       <title>亞太經濟合作會議：從對話平台到亞太共同體</title>
