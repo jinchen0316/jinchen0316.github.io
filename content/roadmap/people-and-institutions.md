@@ -30,7 +30,7 @@ atlas:
       name: 政府與國際組織
       text: 處理單一國家或企業無法獨自解決的問題。
       links: [{id: political-people, why: 政治人物的決策透過這些機構落實。}, {id: companies, why: 政策與監理會影響企業怎麼經營。}]
-      topics: [{name: 聯準會, article: federal-reserve}, {name: 歐盟, article: european-union}, {name: NASA, article: nasa}, {name: APEC, article: apec}, {name: IMF, article: international-monetary-fund}]
+      topics: [{name: 聯準會, article: federal-reserve}, {name: 歐盟, article: european-union}, {name: NASA, article: nasa}, {name: APEC, article: apec}, {name: IMF, article: international-monetary-fund}, {name: FDA, article: fda}]
   - - id: creators
       name: 寫作者與創作者
       text: 用文字、影片和節目分享想法，影響許多人的人。

@@ -19,7 +19,7 @@ atlas:
     - id: life
       name: 生命科學
       text: 從分子、細胞到大腦，了解生物怎麼運作，是生醫科技的起點。
-      topics: [{name: 分子生物學}, {name: 蛋白質科學, article: protein-science}, {name: 學習與記憶, article: learning-and-memory}]
+      topics: [{name: 分子生物學}, {name: 蛋白質科學, article: protein-science}, {name: 學習與記憶, article: learning-and-memory}, {name: 幹細胞, article: ips-cells}, {name: 外泌體, article: exosomes}, {name: 腫瘤免疫, article: cancer-immunology}]
   - - id: energy
       name: 能源
       text: 把自然界的能量轉成可以使用的電力，並穩定送到需要的地方。
@@ -49,7 +49,7 @@ atlas:
       name: 生醫科技
       text: 把生命科學的知識變成檢測、治療與藥物。
       links: [{id: life, why: 檢測與治療的目標都是基因、蛋白質和細胞。}, {id: ai, why: 定序資料與醫學影像越來越依賴模型分析。}]
-      topics: [{name: 基因定序, article: dna-sequencing}, {name: 體外診斷, article: in-vitro-diagnostics}, {name: 藥物開發}]
+      topics: [{name: 基因定序, article: dna-sequencing}, {name: 體外診斷, article: in-vitro-diagnostics}, {name: 基因編輯, article: crispr}, {name: mRNA, article: mrna-technology}, {name: CAR-T 細胞療法, article: car-t-cell-therapy}, {name: 3D 生物列印, article: 3d-bioprinting}, {name: AI 製藥, article: ai-drug-discovery}, {name: 藥物開發}]
   - - id: cloud
       name: 雲端與維運
       text: 把軟體穩定地部署到大量機器上，並持續更新、監控與擴充。
