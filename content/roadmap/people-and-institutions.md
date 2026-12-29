@@ -20,7 +20,7 @@ atlas:
       name: 學研機構
       text: 培養人才、產生新知識的地方。
       links: [{id: tech-people, why: 許多科技人物和技術都從大學出發。}]
-      topics: [{name: 麻省理工, article: mit}, {name: 史丹佛, article: stanford-university}, {name: 早稻田, article: waseda-university}, {name: 蘇黎世聯邦理工, article: eth-zurich}, {name: INSEAD, article: insead}]
+      topics: [{name: 哈佛, article: harvard-university}, {name: 耶魯, article: yale-university}, {name: 賓州大學, article: university-of-pennsylvania}, {name: 康乃爾, article: cornell-university}, {name: 麻省理工, article: mit}, {name: 史丹佛, article: stanford-university}, {name: 加州大學, article: university-of-california}, {name: 卡內基美隆, article: carnegie-mellon-university}, {name: 牛津, article: university-of-oxford}, {name: 劍橋, article: university-of-cambridge}, {name: 倫敦大學, article: university-of-london}, {name: 倫敦帝國學院, article: imperial-college-london}, {name: 蘇黎世聯邦理工, article: eth-zurich}, {name: INSEAD, article: insead}, {name: 新加坡的大學, article: singapore-universities}, {name: 南洋理工, article: nanyang-technological-university}, {name: 早稻田, article: waseda-university}]
     - id: companies
       name: 企業
       text: 不同公司怎麼找到自己的位置並持續創新。
