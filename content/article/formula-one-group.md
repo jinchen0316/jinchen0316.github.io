@@ -2,7 +2,7 @@
 date: '2026-12-23T20:11:13+08:00'
 draft: false
 title: '從賽道到華爾街：Formula One Group 的商業版圖'
-categories: ['個股']
+categories: ['企業']
 ---
 
 **解析 Liberty Media 如何把一項歐洲賽車運動，打造成全球娛樂與媒體資產**
